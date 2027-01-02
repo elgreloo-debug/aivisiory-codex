@@ -1,0 +1,33 @@
+{
+  "base": "821b836ff7c046fefbd44cb862e0a57d56affbab",
+  "scope": "Chromium, локальные PHP и MySQL. Моделируем HTTP 503, затем отказ 403 на RU и UK или 401 на EN в запросе фильтра по доменам. Проверяем TXT из двух доменов, сброс формы и фокус. Внешние действия не выполнялись.",
+  "sources": {
+    "public/assets/js/live-grid.js": "a7cfb13dd8a65d55daf34620d1b1c14ea1ffe227b5b65875d1cbc7d82eec72ea",
+    "public/assets/js/disavow.js": "5b03dbc42a65c66e4b19227260859de22d51930827afe09226994f53759153c8",
+    "tests/integration/research_history_ui.py": "0544eedaf9dfc34669d26267e52fc311aab1a6b5360cab7b6769a4db847a3ee8"
+  },
+  "before": "AssertionError: confirmation retained after 403",
+  "after": [
+    "PASS disavow 503 then 403 ru",
+    "PASS disavow 503 then 401 en",
+    "PASS disavow 503 then 403 ua"
+  ],
+  "additional": {
+    "firefox": {
+      "scope": "Только раздел 13 на 375 × 812, те же проверки выбора, выгрузки и отказа.",
+      "checks": [
+        "PASS disavow 503 then 403 ru",
+        "PASS disavow 503 then 401 en",
+        "PASS disavow 503 then 403 ua"
+      ]
+    },
+    "webkit": {
+      "scope": "Только раздел 13 на 375 × 812, те же проверки выбора, выгрузки и отказа.",
+      "checks": [
+        "PASS disavow 503 then 403 ru",
+        "PASS disavow 503 then 401 en",
+        "PASS disavow 503 then 403 ua"
+      ]
+    }
+  }
+}

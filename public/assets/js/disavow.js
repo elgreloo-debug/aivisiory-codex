@@ -8,6 +8,27 @@
  const summary=form.querySelector('[data-selection]');
  const confirm=form.elements.namedItem('confirm');
  const selected=new Set([...boxes()].filter(box=>box.checked).map(box=>box.value));
+ // A refusal anywhere in this saved study invalidates its export confirmation.
+ const main=root.closest('main');
+ main.addEventListener('aiv-grid-denied',event=>{
+  selected.clear();
+  confirm.checked=false;
+  const lang=document.documentElement.lang;
+  const [expired,revoked,back]={
+   ru:['Сеанс завершён. Войдите снова.','Доступ к отчёту закрыт. Список доменов очищен.','Вернуться в кабинет'],
+   uk:['Сеанс завершено. Увійдіть знову.','Доступ до звіту закрито. Список доменів очищено.','Повернутися до кабінету'],
+   en:['Your session has expired. Sign in again.','Access to this report has ended. The domain selection has been cleared.','Back to dashboard']
+  }[lang];
+  const notice=document.createElement('p');
+  notice.tabIndex=-1;
+  notice.setAttribute('role','alert');
+  notice.textContent=event.detail.status===401?expired:revoked;
+  const link=document.createElement('a');
+  link.href='/aivisiory/dashboard?lang='+lang;
+  link.textContent=back;
+  main.replaceChildren(notice,link);
+  notice.focus();
+ },{once:true});
  function render(){
   for(const box of boxes())box.checked=selected.has(box.value);
   summary.querySelector('output').textContent=String(selected.size);

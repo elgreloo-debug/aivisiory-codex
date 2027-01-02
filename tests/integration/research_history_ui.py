@@ -137,7 +137,7 @@ with subprocess.Popen([os.environ['PHP_BIN'],'-d','display_errors=stderr','-r',s
                     if kind==21 and lang=='ru':
                         token=page.input_value('#save [name=csrf]')
                         assert page.request.post(route,form={'csrf':token,'label':'test','rows':page.input_value('[name=rows]')}).status==422
-                    if lang=='ru' or kind==10:
+                    if lang=='ru' or kind in (10,13):
                         page.locator('#import summary').click()
                         if kind==21:page.check('[name=owner]')
                         if kind==10:
@@ -330,6 +330,29 @@ with subprocess.Popen([os.environ['PHP_BIN'],'-d','display_errors=stderr','-r',s
                             assert page.request.post(saved.url,form={'confirm':'yes','disavow_json':'["out-000.example"]'}).status==403
                             assert page.request.get(route+'&disavow_fragment=1').status==422
                             assert page.request.get(saved.url.split('#')[0]+'&disavow_fragment=1&grid_fragment=1').status==422
+                            # When a session expires a previously confirmed TXT must not remain downloadable.
+                            boxes.first.check()
+                            review.locator('[name=confirm]').check()
+                            failed=lambda url:'disavow_fragment=1' in url
+                            confirmation=review.locator('[name=confirm]').element_handle()
+                            denial=401 if lang=='en' else 403
+                            for status in (503,denial):
+                                page.route(failed,lambda r:r.fulfill(status=status,body=''),times=1)
+                                with page.expect_response(lambda r:failed(r.url) and r.status==status):
+                                    search.fill('out-'+str(status))
+                                if status==503:
+                                    expect(review.locator('[data-grid]')).not_to_have_attribute('aria-busy','true')
+                                    expect(review.locator('output')).to_have_text('1')
+                                    expect(review.locator('[name=confirm]')).to_be_checked()
+                            expect(boxes).to_have_count(0)
+                            assert not confirmation.evaluate('field=>field.checked'), 'confirmation retained after refusal'
+                            confirmation.dispose()
+                            expect(review.locator('button:has-text("TXT"):enabled')).to_have_count(0)
+                            notice=page.locator('main [role=alert]')
+                            expect(notice).to_be_focused()
+                            expect(notice).to_contain_text({'ru':'Список доменов очищен','ua':'Список доменів очищено','en':'session has expired'}[lang])
+                            expect(page.locator('main form, #results, #disavow-review')).to_have_count(0)
+                            print('PASS disavow 503 then',denial,lang,flush=True)
                             assert page.goto(original).ok
                         if kind==14:
                             page.locator('#schedule summary').click()
