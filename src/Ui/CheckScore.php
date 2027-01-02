@@ -15,7 +15,8 @@ final class CheckScore
         SELECT s.id FROM seo_page_checks s FORCE INDEX (idx_seo_history_scope)
         WHERE s.tenant_id=pu.tenant_id AND s.project_id=pu.project_id AND s.url_id=pu.id
         ORDER BY s.id DESC LIMIT 1
-    ) latest_check ON TRUE LEFT JOIN seo_page_checks c ON c.id=latest_check.id ';
+    ) latest_check ON TRUE LEFT JOIN seo_page_checks c ON c.id=latest_check.id
+        AND c.tenant_id=pu.tenant_id AND c.project_id=pu.project_id AND c.url_id=pu.id ';
 
     public static function badge(array $row,string $lang,bool $project=false):string
     {

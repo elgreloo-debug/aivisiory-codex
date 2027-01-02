@@ -92,6 +92,58 @@ try {
     $passed=\AIVisiory\Dashboard\RecentReports::pageForProject($db,$t,$u,$active,1,20,'','passed');
     if($passed['total']!==2)throw new LogicException('Empty check must not count as passed');
     echo "PASS project-wide current highlights, tie order, rechecks, filters and unrated rows\n";
+    // Mixed URL lengths and same-second rechecks must not reuse the first check.
+    $scope=$f->projects[0];
+    $expected=[];
+    foreach(['/contacts/','/ru/contacts/','/news/','/ru/empty/','/catalog/','/ru/catalog','/catalog/?type=oil','/','/ru'] as $rank=>$path){
+        $url='https://large.example'.$path;
+        $urls->execute([$t,$scope,$url,hash('sha256',$url,true)]);
+        $uid=(int)$db->lastInsertId();
+        foreach([10,$rank] as $issues){
+            $report=['source'=>'LIVE_HTML','url'=>$url,'passed'=>10-$issues,'issues'=>$issues,'checks'=>array_fill(0,10,[])];
+            $check->execute([$t,$scope,$uid,$u,'2026-01-01 12:00:00',$issues,10-$issues,json_encode($report,JSON_THROW_ON_ERROR)]);
+            $expected[$uid]=[(int)$db->lastInsertId(),$issues];
+        }
+    }
+    foreach(['added','site','score','urls','checks'] as $sort){
+        $grid=ProjectRepository::dashboardPage($db,$t,$u,$scope,1,['project_sort'=>$sort]);
+        $metric=array_column($grid['rows'],null,'id')[$scope];
+        if($metric['rated']!=9 || $metric['analysis_count']!=18 || $metric['check_score']!=60)
+            throw new LogicException("Inconsistent latest project score $sort");
+    }
+    foreach(['issues','score','date','url'] as $sort){
+        $seen=[];
+        foreach([1,2,3] as $page){
+            $list=ProjectOverview::pageList($db,$t,$scope,['queue_sort'=>$sort,'queue_page'=>$page]);
+            if($list['counts']['findings']!=36 || $list['counts']['issues']!=8 || $list['counts']['clear']!=1)
+                throw new LogicException("Wrong URL totals $sort");
+            foreach($list['rows'] as $row){
+                [$wanted,$issues]=$expected[$row['id']];
+                if($row['check_id']!=$wanted || $row['issues']!=$issues || $row['score']!=100-10*$issues)
+                    throw new LogicException("Wrong latest check for URL ".$row['id']." ($sort)");
+                $seen[$row['id']]=true;
+            }
+        }
+        if(count($seen)!==9)throw new LogicException("Skipped a URL $sort");
+    }
+    echo "PASS 9 URLs, 18 checks, 5 project sorts and 4 URL sorts\n";
+    $pending='https://large.example/en/catalog/';
+    $urls->execute([$t,$scope,$pending,hash('sha256',$pending,true)]);
+    $pendingId=(int)$db->lastInsertId();
+    $filtered=ProjectOverview::load($db,$t,$u,$scope,'all',1,['queue_search'=>'catalog']);
+    if($filtered['counts']['pending']!=1 || $filtered['counts']['findings']!=15 ||
+        $filtered['stats']['findings']!=36 || $filtered['stats']['checked']!=9 ||
+        array_column($filtered['priority'],'issues')!==[8,7,6])
+        throw new LogicException('Filtered pages changed project-wide priority or counts');
+    $byId=array_column($filtered['rows'],null,'id');
+    if(count($byId)!==4 || !isset($byId[$pendingId]) || $byId[$pendingId]['check_id']!==null ||
+        $byId[$pendingId]['score']!==null || $byId[$pendingId]['issues']!==null)
+        throw new LogicException('A pending language version inherited another URL’s result');
+    foreach($byId as $id=>$row){
+        if($id!==$pendingId && $row['check_id']!=$expected[$id][0])
+            throw new LogicException('Wrong latest check in filtered pages');
+    }
+    echo "PASS pending language version, filtered checks and project priorities\n";
 } finally {
     $f->cleanup();
 }
