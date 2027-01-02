@@ -1,0 +1,106 @@
+{
+  "base": "4bb39a64343e069a6ff739e7d895e6d7a79e35a3",
+  "synthetic": true,
+  "production": false,
+  "test_sha256": "f6dfa4ed774245c286db800f8c21fceeb3f9734668a3de6399eb4a807191c947",
+  "notes": [
+    "Изолированная MySQL. Первая запись подтверждена сервером, ответ прерван тестом до получения браузером. Повторный предпросмотр и подтверждение вручную в тесте дали 0 добавленных записей, в каждом из двух списков один адрес. Повтор остальных 36 сценариев включён в число 45.",
+    "Условия и ограничения браузерных проверок те же, что в verification/workspace-local-b643a4b4/results.json. Дополнительно проверен только сценарий потери ответа."
+  ],
+  "checks": {
+    "php scripts/local_ci.php workspace-ui-chromium": [
+      "PASS chromium ru edited input invalidates completed and pending previews",
+      "PASS chromium ru timeouts release both forms without automatic retries",
+      "PASS chromium ru save preserves next draft and wrong project preview is rejected",
+      "PASS chromium ru lost save response, explicit retry adds zero duplicates",
+      "PASS chromium ru preview recovers and explicit retry shows rate limit",
+      "PASS chromium uk edited input invalidates completed and pending previews",
+      "PASS chromium uk timeouts release both forms without automatic retries",
+      "PASS chromium uk save preserves next draft and wrong project preview is rejected",
+      "PASS chromium uk lost save response, explicit retry adds zero duplicates",
+      "PASS chromium uk preview recovers and explicit retry shows rate limit",
+      "PASS chromium en edited input invalidates completed and pending previews",
+      "PASS chromium en timeouts release both forms without automatic retries",
+      "PASS chromium en save preserves next draft and wrong project preview is rejected",
+      "PASS chromium en lost save response, explicit retry adds zero duplicates",
+      "PASS chromium en preview recovers and explicit retry shows rate limit"
+    ],
+    "php scripts/local_ci.php workspace-ui-firefox": [
+      "PASS firefox ru edited input invalidates completed and pending previews",
+      "PASS firefox ru timeouts release both forms without automatic retries",
+      "PASS firefox ru save preserves next draft and wrong project preview is rejected",
+      "PASS firefox ru lost save response, explicit retry adds zero duplicates",
+      "PASS firefox ru preview recovers and explicit retry shows rate limit",
+      "PASS firefox uk edited input invalidates completed and pending previews",
+      "PASS firefox uk timeouts release both forms without automatic retries",
+      "PASS firefox uk save preserves next draft and wrong project preview is rejected",
+      "PASS firefox uk lost save response, explicit retry adds zero duplicates",
+      "PASS firefox uk preview recovers and explicit retry shows rate limit",
+      "PASS firefox en edited input invalidates completed and pending previews",
+      "PASS firefox en timeouts release both forms without automatic retries",
+      "PASS firefox en save preserves next draft and wrong project preview is rejected",
+      "PASS firefox en lost save response, explicit retry adds zero duplicates",
+      "PASS firefox en preview recovers and explicit retry shows rate limit"
+    ],
+    "php scripts/local_ci.php workspace-ui-webkit": [
+      "PASS webkit ru edited input invalidates completed and pending previews",
+      "PASS webkit ru timeouts release both forms without automatic retries",
+      "PASS webkit ru save preserves next draft and wrong project preview is rejected",
+      "PASS webkit ru lost save response, explicit retry adds zero duplicates",
+      "PASS webkit ru preview recovers and explicit retry shows rate limit",
+      "PASS webkit uk edited input invalidates completed and pending previews",
+      "PASS webkit uk timeouts release both forms without automatic retries",
+      "PASS webkit uk save preserves next draft and wrong project preview is rejected",
+      "PASS webkit uk lost save response, explicit retry adds zero duplicates",
+      "PASS webkit uk preview recovers and explicit retry shows rate limit",
+      "PASS webkit en edited input invalidates completed and pending previews",
+      "PASS webkit en timeouts release both forms without automatic retries",
+      "PASS webkit en save preserves next draft and wrong project preview is rejected",
+      "PASS webkit en lost save response, explicit retry adds zero duplicates",
+      "PASS webkit en preview recovers and explicit retry shows rate limit"
+    ]
+  },
+  "google_reports": {
+    "command": "php scripts/local_ci.php google-reports",
+    "first_ci_failure": 164951667461,
+    "observations": "В первом запуске customer-path WebKit обнаружена ошибка контроля доступа при перехваченном тестовом запросе Search Console для two.test. Два локальных повтора на той же ревизии не воспроизвели ошибку. Внешние Google API не использовались. Причина сбоя CI не установлена.",
+    "runs": {
+      "WebKit Playwright 1.62.0": [
+        "PASS Google edit dates, leap days, full weeks and no verified check ID",
+        "PASS current OAuth ID on authenticated Google Reports route with GA4 and GSC",
+        "PASS Merchant consent, paginated shops and products, exact URL, M11 PHP, 403, isolation, disconnect",
+        "PASS Merchant page brief with GSC and GA4 for the same URL",
+        "PASS rejected duplicate breakdown without polluting exported Google metrics",
+        "PASS report quality, source-specific JSON, short GA4 page, malformed envelope and reset",
+        "PASS traffic sources, exact landing URL, domain and page separation",
+        "PASS user-supplied edits, buffer dates, explicit URL, immediate refresh, partial weeks, time zones, no stale result",
+        "PASS fix comparison, exact URL, periods, missing rows",
+        "PASS saved URLs, all four orders, 23 exact GSC/GA4 targets, stable selected URL after collapse",
+        "PASS new project homepage, empty filtered list, exact URL save and reload",
+        "PASS Pacific month boundaries, leap year, filtered JSON, access recheck on both exports",
+        "PASS 3 pagination cycles, two valid second pages, filtered GSC sites, keyboard tables",
+        "PASS 2 projects, scoped pages, OAuth consent, reports, paging, errors, isolation and disconnect 120 details 87 pages 35",
+        "PASS explicit project GSC comparison, rejected data, scoped MySQL report and both link targets",
+        "PASS one Google consent, scoped discovery, partial grants, fallback and cancellation"
+      ],
+      "WebKit Playwright 1.56.0": [
+        "PASS Google edit dates, leap days, full weeks and no verified check ID",
+        "PASS current OAuth ID on authenticated Google Reports route with GA4 and GSC",
+        "PASS Merchant consent, paginated shops and products, exact URL, M11 PHP, 403, isolation, disconnect",
+        "PASS Merchant page brief with GSC and GA4 for the same URL",
+        "PASS rejected duplicate breakdown without polluting exported Google metrics",
+        "PASS report quality, source-specific JSON, short GA4 page, malformed envelope and reset",
+        "PASS traffic sources, exact landing URL, domain and page separation",
+        "PASS user-supplied edits, buffer dates, explicit URL, immediate refresh, partial weeks, time zones, no stale result",
+        "PASS fix comparison, exact URL, periods, missing rows",
+        "PASS saved URLs, all four orders, 23 exact GSC/GA4 targets, stable selected URL after collapse",
+        "PASS new project homepage, empty filtered list, exact URL save and reload",
+        "PASS Pacific month boundaries, leap year, filtered JSON, access recheck on both exports",
+        "PASS 3 pagination cycles, two valid second pages, filtered GSC sites, keyboard tables",
+        "PASS 2 projects, scoped pages, OAuth consent, reports, paging, errors, isolation and disconnect 120 details 84 pages 35",
+        "PASS explicit project GSC comparison, rejected data, scoped MySQL report and both link targets",
+        "PASS one Google consent, scoped discovery, partial grants, fallback and cancellation"
+      ]
+    }
+  }
+}

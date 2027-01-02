@@ -122,6 +122,35 @@ with subprocess.Popen([os.environ['PHP_BIN'],'-d','display_errors=stderr','tests
                 expect(page.locator('#workflow-message')).to_have_attribute('role','alert')
                 page.unroute('**/url-intake',handle_intake)
                 print('PASS',engine,lang,'save preserves next draft and wrong project preview is rejected',flush=True)
+                # Drop the response only after the real local transaction committed.
+                attempts=[]
+                def lose_response(route):
+                    if 'multipart/form-data' not in route.request.headers.get('content-type',''):
+                        return route.continue_()
+                    reply=route.fetch()
+                    assert reply.ok
+                    attempts.append(reply.json()['saved_count'])
+                    if attempts==[1]:
+                        return route.abort('connectionreset')
+                    route.fulfill(response=reply)
+                preview.click()
+                expect(save).to_be_enabled()
+                page.route('**/url-intake',lose_response)
+                save.click()
+                expect(preview).to_be_enabled()
+                expect(text).to_have_value(second)
+                expect(save).to_be_disabled()
+                expect(page.locator('#workflow-message')).to_have_attribute('role','alert')
+                assert attempts==[1]
+                preview.click()
+                expect(save).to_be_enabled()
+                save.click()
+                expect(preview).to_be_enabled()
+                assert attempts==[1,None,0],attempts
+                expect(shared.locator(f'button[data-url="{second}"]')).to_have_count(1)
+                expect(page.locator(f'#url-list .select-url[data-url="{second}"]')).to_have_count(1)
+                page.unroute('**/url-intake',lose_response)
+                print('PASS',engine,lang,'lost save response, explicit retry adds zero duplicates',flush=True)
                 assert not errors,errors
                 print('PASS',engine,lang,'preview recovers and explicit retry shows rate limit',flush=True)
             browser.close()
