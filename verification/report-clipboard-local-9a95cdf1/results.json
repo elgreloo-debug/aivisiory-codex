@@ -1,0 +1,37 @@
+{
+  "base": "9a95cdf15c01930bbae9e395b4d2c880b0c2f936",
+  "sha256": {
+    "public/assets/js/analysis-workspace.js": "65e28f8af5296917ff6aaf8b812e80015def77cab8339295a49d46c8bd626ab9",
+    "scripts/local_ci.php": "e1022b4f7efa08116a460380edba538df0eddf73706456ba5217d7bca1319672",
+    "tests/integration/report_clipboard.py": "70da44d88a81be5ad7bd503c040eff3fa700d64d86dc671854b70a6ad9527a07"
+  },
+  "before": [
+    "ru network 0 False [0]",
+    "ru local 1435 False [1435]",
+    "uk network 0 False [0]",
+    "uk local 1407 False [1407]",
+    "en network 0 False [0]",
+    "en local 1404 False [1404]"
+  ],
+  "scope": "До исправления в Chromium пустая строка передавалась в тестовый буфер. Формат исходных строк — язык, отчёт, длина плана, скрыта ли кнопка, длины записей. После правки проверены отсутствие записи при активации скрытой кнопки и длина записи для заполненного плана. Использован имитатор буфера в Playwright, без чтения и изменения системного буфера. 375×667, локальная MySQL, Firefox без песочницы контента, WebKit с локальными библиотеками. Не проверялся физический iPhone.",
+  "cases": [
+    "PASS chromium ru network clipboard guard",
+    "PASS chromium ru local clipboard guard",
+    "PASS chromium uk network clipboard guard",
+    "PASS chromium uk local clipboard guard",
+    "PASS chromium en network clipboard guard",
+    "PASS chromium en local clipboard guard",
+    "PASS firefox ru network clipboard guard",
+    "PASS firefox ru local clipboard guard",
+    "PASS firefox uk network clipboard guard",
+    "PASS firefox uk local clipboard guard",
+    "PASS firefox en network clipboard guard",
+    "PASS firefox en local clipboard guard",
+    "PASS webkit ru network clipboard guard",
+    "PASS webkit ru local clipboard guard",
+    "PASS webkit uk network clipboard guard",
+    "PASS webkit uk local clipboard guard",
+    "PASS webkit en network clipboard guard",
+    "PASS webkit en local clipboard guard"
+  ]
+}

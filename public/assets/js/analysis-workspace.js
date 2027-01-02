@@ -429,7 +429,7 @@
    const effect=rec.expected_effect;if(effect&&effect.type==='FORECAST')add(article,'p',(rt.impact||'Expected effect')+': '+(effect.note||rt.unquantified||'Estimate only; no outcome is guaranteed.'));
   }
   add(container,'h3',t.metrics);const metrics=add(container,'dl','','metrics');for(const [key,val] of Object.entries(report.metrics)){const div=add(metrics,'div','');add(div,'dt',c.metrics[key]||key);add(div,'dd',typeof val==='boolean'?(val?t.yes:t.no):(val===''?'—':val));}
-  plan=report.diagnostics?renderDiagnostics(report,container,saved.url_id):report.recommendations.map(r=>[r.priority||r.severity||'—',c.actions[r.action_code]||r.title||r.action||r.action_code||r.check_id||'Recommendation',r.problem||'',r.why||'',...(Array.isArray(r.implementation_steps)?r.implementation_steps:[]),r.suggested_code_or_content||''].filter(Boolean).join(' — ')).join('\n\n');byId('copy-saved-plan').hidden=!plan;
+  plan=report.diagnostics?renderDiagnostics(report,container,saved.url_id):report.recommendations.map(r=>[r.priority||r.severity||'—',c.actions[r.action_code]||r.title||r.action||r.action_code||r.check_id||'Recommendation',r.problem||'',r.why||'',...(Array.isArray(r.implementation_steps)?r.implementation_steps:[]),r.suggested_code_or_content||''].filter(Boolean).join(' — ')).join('\n\n');copyPlan.hidden=!plan.trim();
   const link=byId('report-permalink');link.href=reportUrl(saved.id);link.hidden=false;history.replaceState(null,'',link.href);
  }
  byId('saved-analysis-form').addEventListener('submit',async event=>{
@@ -460,5 +460,10 @@
    await load('reports');
   }catch(_){if(current())show(deadline?.signal.aborted?globalThis.AIVPendingRequests.timeoutText(c.lang):t.save_failed,true,origin);}finally{deadline?.clear();savingPage=false;button.setAttribute('aria-busy','false');button.disabled=!Number(selectedId.value);if(!current()&&message.textContent===t.loading)show('');}
  });
- byId('copy-saved-plan').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(plan);show(t.copied);}catch(_){show(t.copy_error,true);}});
+ const copyPlan=byId('copy-saved-plan');
+ copyPlan.hidden=!plan.trim();
+ copyPlan.addEventListener('click',async()=>{
+  if(!plan.trim())return;
+  try{await navigator.clipboard.writeText(plan);show(t.copied);}catch(_){show(t.copy_error,true);}
+ });
 })();
