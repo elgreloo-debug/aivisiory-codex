@@ -1243,11 +1243,14 @@ function reviewServiceReport(root){
 // Let keyboard users scroll expanded evidence without adding stops to short snippets.
 const serviceContent=q('#service-content');
 if(serviceContent){
-  // The archive heading receives its ID after parsing, so WebKit can miss
-  // native fragment focus. Respect an existing focus and back/forward restores.
-  if(location.hash==='#service-heading'){
+  // Direct report links may lack a fragment. The heading also gets its ID
+  // after parsing, so native fragment navigation alone can miss it in WebKit.
+  const opensReport=()=>location.hash==='#service-heading'||
+    ((!location.hash||location.hash==='#service-content')&&new URLSearchParams(location.search).has('service_report_id'));
+  if(opensReport()){
     window.addEventListener('pageshow',event=>{
-      if(!event.persisted&&location.hash==='#service-heading'&&document.activeElement===document.body){
+      if(event.persisted||performance.getEntriesByType('navigation')[0]?.type==='back_forward'||!opensReport())return;
+      if(document.activeElement===document.body||document.activeElement===serviceContent){
         q('#service-heading',serviceContent)?.focus();
       }
     },{once:true});

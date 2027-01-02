@@ -23,14 +23,24 @@ with subprocess.Popen([os.environ['PHP_BIN'],'-d','display_errors=stderr','tests
                 req=route.request
                 if req.url.startswith(base+'/') and req.method=='GET':
                     return route.continue_()
-                if req.url==base+'/aivisiory/url-intake' and req.method=='POST' and parse_qs(req.post_data or '').get('mode')==['service_pages']:
-                    return route.continue_()
+                if req.url==base+'/aivisiory/url-intake' and req.method=='POST':
+                    fields=parse_qs(req.post_data or '',keep_blank_values=True)
+                    if fields.get('project_id')==[str(project)] and fields.get('mode') in (['service_pages'],['check_availability']):
+                        return route.continue_()
                 errors.append((req.method,urlsplit(req.url).path))
                 route.abort()
             page.route('**/*',guard)
             for lang in ('ru','uk','en'):
                 rid=reports['schema']['id']
-                assert page.goto(f'{base}/aivisiory/analysis-workspace?project_id={project}&service_report_id={rid}&lang={lang}#service-heading').ok
+                report=f'{base}/aivisiory/analysis-workspace?project_id={project}&service_report_id={rid}&lang={lang}'
+                assert page.goto(report+'#page-intake').ok
+                expect(page.locator('#service-heading')).not_to_be_focused()
+                # Reload for a real pageshow event, not a same-document anchor change.
+                page.goto('about:blank')
+                assert page.goto(report+'#service-content').ok
+                expect(page.locator('#service-heading')).to_be_focused()
+                page.goto('about:blank')
+                assert page.goto(report+'#service-heading').ok
                 expect(page.locator('#service-heading')).to_be_focused()
                 expect(page.locator('#client-services a[aria-current]')).to_have_attribute('data-key','schema')
                 page.locator('#service-repeat').click()
