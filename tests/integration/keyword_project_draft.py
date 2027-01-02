@@ -61,6 +61,76 @@ with subprocess.Popen([os.environ['PHP_BIN'],'-d','display_errors=stderr','tests
                 cancel_switch()
                 expect(terms).to_have_value('')
                 terms.fill(saved)
+                # Filtering must not clear keywords chosen under a different filter.
+                sample=dict(name='phrases.txt',mimeType='text/plain',
+                            buffer='Ґанок і єнот\nЁлка и подъезд\nAir filter'.encode())
+                upload=page.locator('#pk-file')
+                preview=page.locator('#pk-preview')
+                search=page.locator('#pk-find')
+                toggle=page.locator('#pk-toggle')
+                selected_terms=page.locator('#pk-candidates input:checked')
+                upload.set_input_files(sample)
+                expect(selected_terms).to_have_count(3)
+                search.fill('ґАНОК')
+                expect(selected_terms).to_have_count(1)
+                expect(page.locator('#pk-summary')).to_contain_text({
+                    'ru':'Выбрано вне фильтра 2','uk':'Вибрано поза фільтром 2','en':'Selected outside filter 2'}[lang])
+                assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
+                toggle.press('Enter')
+                expect(selected_terms).to_have_count(0)
+                search.fill('')
+                expect(selected_terms).to_have_count(2)
+                search.fill('missing')
+                expect(toggle).to_be_disabled()
+                search.fill('Ґанок')
+                toggle.press('Enter')
+                search.fill('')
+                expect(selected_terms).to_have_count(3)
+                expect(terms).to_have_value(saved)
+                assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
+                page.locator('#pk-cancel').click()
+                large=dict(name='limit.txt',mimeType='text/plain',
+                           buffer='\n'.join(f'term-{i:02}' for i in range(55)).encode())
+                upload.set_input_files(large)
+                expect(page.locator('#pk-append')).to_be_enabled()
+                search.fill('term-54')
+                expect(toggle).to_be_disabled()
+                expect(selected_terms).to_have_count(0)
+                search.fill('term-10')
+                toggle.press('Enter')
+                search.fill('term-54')
+                toggle.press('Enter')
+                expect(selected_terms).to_have_count(1)
+                expect(page.locator('#pk-summary')).to_contain_text('49 / 49')
+                page.locator('#pk-append').click()
+                assert terms.input_value().splitlines()==[saved]+[f'term-{i:02}' for i in [*range(10),*range(11,49),54]]
+                terms.fill(saved)
+                print('PASS',engine,lang,'filtered keyword choices preserved, no-match action disabled',flush=True)
+                # Hold a real preview response until another URL is active.
+                page.evaluate("""() => {
+                    const original=window.fetch;
+                    window.fetch=async(url,options)=>{
+                        if(!String(url).includes('page_keywords=1') || options?.method!=='POST')
+                            return original(url,options);
+                        window.fetch=original;
+                        const response=await original(url,options);
+                        const data=await response.json();
+                        return new Promise(resolve=>{
+                            window.releaseImport=()=>resolve(new Response(JSON.stringify(data),{status:response.status}));
+                        });
+                    };
+                }""")
+                upload.set_input_files(sample)
+                page.wait_for_function('()=>!!window.releaseImport')
+                choose(second)
+                page.evaluate('async()=>{window.releaseImport();delete window.releaseImport;await new Promise(requestAnimationFrame)}')
+                expect(preview).to_be_hidden()
+                expect(upload).to_have_value('')
+                expect(terms).to_have_value('')
+                choose(first)
+                expect(terms).to_have_value(saved)
+                expect(preview).to_be_hidden()
+                print('PASS',engine,lang,'late preview discarded after URL switch',flush=True)
                 sample=dict(name='parts.txt',mimeType='text/plain',buffer=b'Brake pads\nAir filter')
                 for _ in range(2):
                     page.locator('#pk-file').set_input_files(sample)

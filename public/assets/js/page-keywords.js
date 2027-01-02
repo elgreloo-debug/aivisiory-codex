@@ -246,6 +246,12 @@
     file.removeAttribute('aria-busy');
     if(clearFile)file.value='';
   }
+  // Scope bulk changes to the search, across preview pages. At most 50
+  // terms can be selected even if the file has thousands of candidates.
+  function matchingChoices(s){
+    const query=canonical(find.value);
+    return [...s.chosen].filter(term=>canonical(term).includes(query));
+  }
   function choices(){
     if(!selection||selection.owner!==active||!current(active))return;
     const s=selection,room=s.room-s.chosen.size;
@@ -253,14 +259,21 @@
     const disabled=!!active.busy||!!active.conflict||!!upload;
     for(const item of candidates.querySelectorAll('input'))item.disabled=disabled||(!item.checked&&room<=0);
     append.disabled=disabled||!s.chosen.size;
-    toggle.disabled=disabled||!s.room||!s.items.length||(!s.chosen.size&&!s.filtered.length);
-    toggle.textContent=s.chosen.size?t('Снять выбор','Зняти вибір','Clear selection'):t('Выбрать первые','Вибрати перші','Select first')+' '+Math.min(s.room,s.filtered.length);
-    by('pk-summary').textContent=[
+    const matching=matchingChoices(s).length;
+    const hidden=s.chosen.size-matching;
+    const available=Math.min(room,s.filtered.length);
+    toggle.disabled=disabled||(!matching&&!available);
+    toggle.textContent=matching
+      ? (canonical(find.value)?t('Снять выбор с найденных фраз','Зняти вибір зі знайдених фраз','Clear matching selections'):t('Снять выбор','Зняти вибір','Clear selection'))
+      : available?t('Выбрать первые','Вибрати перші','Select first')+' '+available:t('Выбрать','Вибрати','Select');
+    const totals=[
       t('Выбрано','Вибрано','Selected')+' '+s.chosen.size+' / '+s.room,
       t('Новых','Нових','New')+' '+s.items.length,
       t('Повторов','Повторів','Duplicates')+' '+s.repeats,
       t('Пропущено','Пропущено','Skipped')+' '+s.data.invalid
-    ].join(' · ');
+    ];
+    if(hidden)totals.push(t('Выбрано вне фильтра','Вибрано поза фільтром','Selected outside filter')+' '+hidden);
+    by('pk-summary').textContent=totals.join(' · ');
     back.disabled=s.start===0;
     next.disabled=s.start+pageSize>=s.filtered.length;
     position.textContent=rows.length?(s.start+1)+'–'+(s.start+rows.length)+' / '+s.filtered.length:'0';
@@ -385,8 +398,14 @@
     drawChoices();
   });
   toggle.addEventListener('click',()=>{
-    if(!selection)return;
-    selection.chosen=selection.chosen.size?new Set():new Set(selection.filtered.slice(0,selection.room));
+    if(!selection||toggle.disabled||selection.owner!==active||!current(active))return;
+    const matching=matchingChoices(selection);
+    if(matching.length){
+      for(const term of matching)selection.chosen.delete(term);
+    }else{
+      const room=selection.room-selection.chosen.size;
+      for(const term of selection.filtered.slice(0,room))selection.chosen.add(term);
+    }
     drawChoices();
   });
   for(const [button,delta] of [[next,pageSize],[back,-pageSize]])button.addEventListener('click',()=>{

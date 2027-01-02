@@ -75,6 +75,10 @@ with subprocess.Popen([os.environ['PHP_BIN'],'-d','display_errors=stderr','tests
                     expect(terms).to_be_enabled()
                     terms.fill('Fuel filter')
                 upload.set_input_files(sample)
+                # While parsing, the hidden append button can already be enabled.
+                # Saving then correctly focuses the file input (covered above).
+                expect(a.locator('#pk-preview')).to_be_visible()
+                expect(upload).not_to_have_attribute('aria-busy','true')
                 expect(a.locator('#pk-append')).to_be_enabled()
                 writes=[]
                 def watch(req):
