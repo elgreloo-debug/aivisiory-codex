@@ -298,7 +298,11 @@ def run():
                 verify_session(api('sessions/'+sid+'.json')['automation_session'],sid,device,ios)
                 if os.getenv('AV_KEYBOARD') in ('yes','both'):
                     import keyboard
-                    keyboard.check(driver,login,paths,LANG,BASE,screenshot,record,save)
+                    if os.getenv('AV_NATIVE_IOS')=='yes':
+                        import native_ios
+                        native_ios.audit(driver,LANG,BASE,screenshot,record,save)
+                    else:
+                        keyboard.check(driver,login,paths,LANG,BASE,screenshot,record,save)
                 if os.getenv('AV_KEYBOARD')=='both':
                     driver.delete_all_cookies()
                 if os.getenv('AV_KEYBOARD')!='yes':
