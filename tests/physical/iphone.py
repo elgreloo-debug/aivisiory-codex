@@ -255,7 +255,7 @@ def run():
         'deviceName':device,'osVersion':ios,'realMobile':'true',
         'local':'true','localIdentifier':identifier,'video':'true',
         'networkLogs':'false','debug':'true','projectName':'AIVisiory',
-        'buildName':os.environ['GITHUB_SHA'],'sessionName':'Кабинет '+LOCALE,'deviceLanguage':LANG,'deviceOrientation':'portrait'})
+        'buildName':os.environ['GITHUB_SHA'],'sessionName':'Кабинет '+LOCALE})
     tunnel=Local()
     with fixture() as (login,paths):
         try:
