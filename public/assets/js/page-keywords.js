@@ -16,6 +16,9 @@
     path:t('Адрес страницы','Адреса сторінки','Page URL')
   };
   const failure=t('Не удалось обновить список. Повторите попытку.','Не вдалося оновити список. Спробуйте ще раз.','Could not refresh the list. Try again.');
+  const uncertain=t('Сохранение не подтверждено. Фразы остались в форме. Повторите сохранение после восстановления связи.',
+    'Збереження не підтверджено. Фрази залишилися у формі. Повторіть збереження після відновлення зв’язку.',
+    'Save not confirmed. Your phrases are still in the form. Save again when reconnected.');
   const auth=t('Проверьте доступ к проекту и войдите снова.','Перевірте доступ до проєкту й увійдіть знову.','Check your project access and sign in again.');
   const conflict=t('Список изменился. Сравните версии перед сохранением.','Список змінився. Порівняйте версії перед збереженням.','The list changed. Compare versions before saving.');
   const draft=t('Есть изменения. Сохраните список для проверки.','Є зміни. Збережіть список для перевірки.','Save your edits to check the phrases.');
@@ -577,6 +580,7 @@
     const epoch=page.epoch;
     if(writing||action==='reload')closePreview();
     cancelRead();
+    page.restored=false;
     page.busy=action;
     controls();
     message(writing?t('Сохраняем…','Зберігаємо…','Saving…'):t('Загружаем…','Завантажуємо…','Loading…'),'busy');
@@ -592,10 +596,14 @@
         terms:field.value
       });
     }
-    let ok=false;
+    const controller=new AbortController();
+    const timer=setTimeout(()=>controller.abort(),15000);
+    config.signal=controller.signal;
+    let ok=false,verify=false;
     try{
       const response=await fetch('/aivisiory/analysis-workspace?'+params,config);
       if(epoch!==page.epoch)return;
+      if(writing&&response.status>=500)throw Error('SAVE_UNCONFIRMED');
       if(!response.ok){
         const denied=[401,403].includes(response.status);
         if(denied)clearDenied(page);
@@ -612,26 +620,44 @@
       const data=await response.json();
       if(epoch!==page.epoch)return;
       validate(data,page);
+      // Restoring the pre-save text is an edit if a newer revision arrives.
+      if(page.restored&&page.data&&!page.edit&&page.data.revision!==data.revision){
+        const value=originalTerms(page.data);
+        if(data.deferred||value!==originalTerms(data))page.edit={value,base:value,revision:page.data.revision};
+      }
       page.data=data;
-      if(writing||action==='reload')page.edit=null;
+      // Only a complete read can confirm a lost response. A keystroke while
+      // waiting replaces page.edit and must never be cleared by this read.
+      const checking=action==='load'&&page.edit?.unconfirmed;
+      const confirmed=checking&&Array.isArray(data.editor)&&data.editor.join('\n')===page.edit.value;
+      if(writing||confirmed||action==='reload')page.edit=null;
+      if(checking&&page.edit)delete page.edit.unconfirmed;
       page.conflict=!!page.edit&&data.revision!==page.edit.revision;
       page.compared=page.conflict&&action==='compare';
       ok=true;
       if(!current(page))return;
       draw(page);
       if(page.conflict)message(conflict,'error');
+      else if(checking&&!confirmed)message(uncertain,'error');
       else if(page.edit)message(draft,'draft');
-      else if(writing)message(t('Список сохранён.','Список збережено.','List saved.'),'success');
+      else if(writing||confirmed)message(t('Список сохранён.','Список збережено.','List saved.'),'success');
       else message();
     }catch{
-      if(epoch===page.epoch&&current(page))message(failure,'error');
+      if(epoch===page.epoch){
+        if(writing&&page.edit){
+          page.edit.unconfirmed=true;
+          verify=navigator.onLine!==false;
+        }
+        if(current(page))message(page.edit?.unconfirmed?uncertain:failure,'error');
+      }
     }finally{
+      clearTimeout(timer);
       page.busy=false;
       const refresh=page.refresh;
       page.refresh=false;
       if(current(page)){
         controls();
-        if(ok&&refresh&&root.open)request(page);
+        if((verify||(ok&&refresh))&&root.open)request(page);
       }
     }
   }
@@ -651,6 +677,7 @@
     if(!active?.data||!current(active)||field.disabled)return;
     if(selection)prepareChoices(selection.data);
     const original=originalTerms(active.data);
+    active.restored=active.busy==='load'&&field.value===original;
     active.edit=field.value===original?null:{value:field.value,base:active.edit?.base??original,revision:active.edit?.revision??active.data.revision};
     if(!active.edit)active.conflict=false;
     if(active.conflict)message(conflict,'error');

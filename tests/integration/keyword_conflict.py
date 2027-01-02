@@ -88,6 +88,73 @@ with subprocess.Popen([os.environ['PHP_BIN'],'-d','display_errors=stderr','tests
                 a.remove_listener('request',watch)
                 assert not writes,writes
                 print('PASS',engine,lang,'preview access denied and explicit choice before save',flush=True)
+                # Drop only the response after a real MySQL commit. Recovery may read, never write.
+                pending='\n'.join(f'{lang} part {i}' for i in range(40))
+                a.evaluate("""() => {
+                  const original=window.fetch;
+                  window.keywordCalls=[];
+                  window.fetch=async (url,options)=>{
+                    if(!String(url).includes('page_keywords=1'))return original(url,options);
+                    window.keywordCalls.push(options.method||'GET');
+                    const response=await original(url,options);
+                    if(options.method==='POST'){
+                      window.committed=(await response.json()).revision;
+                      throw new TypeError('response lost');
+                    }
+                    window.fetch=original;
+                    window.confirmed=(await response.clone().json()).revision;
+                    return response;
+                  };
+                }""")
+                terms.fill(pending)
+                a.click('#pk-save')
+                expect(a.locator('#pk-status')).to_have_attribute('data-state','success',timeout=3500)
+                assert a.evaluate("keywordCalls.join(',')==='POST,GET' && committed===confirmed && confirmed>0")
+                expect(terms).to_have_value(pending)
+                # A request that never reached the server leaves an editable draft.
+                a.evaluate("""() => {
+                  const original=window.fetch;
+                  window.fetch=async(url,options)=>{
+                    if(!String(url).includes('page_keywords=1'))return original(url,options);
+                    if(options.method==='POST')throw new TypeError('offline');
+                    window.fetch=original;
+                    const response=await original(url,options);
+                    window.afterFailure=(await response.clone().json()).revision;
+                    return response;
+                  };
+                }""")
+                terms.fill('Unsent parts')
+                a.click('#pk-save')
+                expect(a.locator('#pk-status')).to_have_attribute('data-state','error')
+                assert a.evaluate('afterFailure===confirmed')
+                expect(terms).to_have_value('Unsent parts')
+                expect(a.locator('#pk-save')).to_be_enabled()
+                # Returning to the old text is also a deliberate edit during verification.
+                a.evaluate("""() => {
+                  const original=window.fetch;
+                  window.fetch=async(url,options)=>{
+                    if(!String(url).includes('page_keywords=1'))return original(url,options);
+                    const response=await original(url,options);
+                    if(options.method==='POST'){await response.json();throw new TypeError('lost');}
+                    window.fetch=original;
+                    return new Promise(resolve=>{window.releaseKeywords=()=>resolve(response);document.body.dataset.verifying='yes'});
+                  };
+                }""")
+                terms.fill('Commit pending '+lang)
+                a.click('#pk-save')
+                expect(a.locator('body')).to_have_attribute('data-verifying','yes')
+                expect(terms).to_be_enabled()
+                changed=pending if lang!='ua' else pending+'\nNew addition'
+                terms.fill(changed)
+                a.evaluate('window.releaseKeywords()')
+                expect(a.locator('#pk-form')).to_have_attribute('aria-busy','false')
+                expect(terms).to_have_value(changed)
+                expect(a.locator('#pk-save')).to_be_disabled()
+                a.get_by_role('button',name=caption).click()
+                expect(a.locator('#pk-saved-copy')).to_have_value('Commit pending '+lang)
+                a.goto('about:blank')
+                opened(a,lang)
+                print('PASS',engine,lang,'lost save response, one read, no extra revision, unsent draft',flush=True)
                 save(a,'Oil filter\nBrake pads')
                 opened(b,lang)
                 saved=save(a,'Oil filter\nAir filter')
