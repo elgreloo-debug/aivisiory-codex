@@ -174,7 +174,7 @@ def check(driver,login,paths,lang,base,shot,record,save):
                 measure('07e-фильтр',term)
                 for sample in events[-2:]:
                     if sample['height']>=115 and sample['scale']==1:
-                        if sample['results']['h']<43 or sample['results']['bottomGap'] < -1:
+                        if sample['results']['h']<43 or sample['results']['bottomGap'] < max(0,sample['dialog']['bottomGap'])-1:
                             raise AssertionError('Не виден первый проект в альбомной ориентации')
             finally:
                 driver.orientation='PORTRAIT'
