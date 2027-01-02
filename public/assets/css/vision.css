@@ -1350,3 +1350,19 @@ body.client-dashboard #dashboard-project-cancel{
     font-size:max(16px,1rem) !important;
   }
 }
+
+/* Keep the native picker and focus ring under a wrapping, non-interactive face. */
+#service-form .av-wrap-choice{display:grid;grid-template-columns:minmax(0,1fr)}
+#service-form .av-wrap-choice > :is(select,.av-choice-value){
+  grid-area:2/1;box-sizing:border-box;align-self:stretch;
+  margin:7px 0 0;width:100%;min-width:0;height:auto;min-height:46px;
+}
+#service-form .av-choice-value{
+  position:relative;pointer-events:none;display:flex;align-items:center;
+  padding:10px 34px 10px 15px;border:1px solid #9395b1;border-radius:8px;
+  background:#fff;color:#202440;font-size:1rem;line-height:1.45;overflow-wrap:anywhere;
+}
+#service-form .av-choice-value::after{
+  content:"";position:absolute;right:13px;top:50%;width:7px;height:7px;
+  border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-70%) rotate(45deg);
+}

@@ -1088,6 +1088,45 @@ if(profileFields){
 // The shop import is only needed for structured data checks. Keep the standard
 // single-file form available when the optional module cannot load.
 const servicePicker=q('#service-select');
+// A closed native select cannot wrap. Keep the actual control as the focus
+// and touch target and give its presentation text as many lines as needed.
+if(servicePicker && profileFields){
+  const showChoice=select=>{
+    if(!select || !select.parentElement.matches('label'))return;
+    let value=select.nextElementSibling;
+    if(!value?.matches('.av-choice-value')){
+      value=node('span','av-choice-value');
+      value.setAttribute('aria-hidden','true');
+      select.after(value);
+      select.parentElement.classList.add('av-wrap-choice');
+    }
+    const text=select.selectedOptions[0]?.textContent.trim()||'';
+    if(value.textContent!==text)value.textContent=text;
+  };
+  // Keep the native option and the visible value in the same language.
+  const branchLabels=new Map([
+    ['Предоставленные keyword-наблюдения','Данные по ключевым словам'],
+    ['Надані keyword-спостереження','Дані за ключовими словами'],
+    ['Импортированные измерения viewport','Загруженные размеры видимой области'],
+    ['Імпортовані вимірювання viewport','Завантажені розміри видимої області']
+  ]);
+  const updateBranch=()=>{
+    const branch=q('#service-input-branch',profileFields);
+    if(!branch)return;
+    for(const option of branch.options){
+      const label=branchLabels.get(option.textContent);
+      if(label)option.textContent=label;
+    }
+    showChoice(branch);
+  };
+  const refreshChoices=()=>{showChoice(servicePicker);updateBranch();};
+  new MutationObserver(updateBranch).observe(profileFields,{childList:true});
+  servicePicker.addEventListener('input',refreshChoices);
+  servicePicker.addEventListener('change',refreshChoices);
+  servicePicker.form?.addEventListener('reset',()=>requestAnimationFrame(refreshChoices));
+  window.addEventListener('pageshow',refreshChoices);
+  refreshChoices();
+}
 if(servicePicker && q('#intake-form') && document.currentScript?.src){
   const moduleUrl=new URL('service-pages.js',document.currentScript.src);
   const retry=node('button','',t('Загрузить страницы проекта повторно','Завантажити сторінки проєкту повторно','Retry loading project pages'));

@@ -1,0 +1,656 @@
+{
+  "base": "ad4f62b5",
+  "viewport": [
+    320,
+    680
+  ],
+  "locales": [
+    "ru",
+    "ua",
+    "en"
+  ],
+  "spacing": [
+    "default",
+    "1.5 line, .12em letter, .16em word, 2em paragraph"
+  ],
+  "before_chromium_risk": [
+    [
+      "ru",
+      0,
+      "keyword_recommendations",
+      [
+        [
+          "short",
+          "service-select",
+          297,
+          233,
+          "Рекомендации по ключевым словам"
+        ]
+      ]
+    ],
+    [
+      "ru",
+      0,
+      "search_intent",
+      [
+        [
+          "short",
+          "service-input-branch",
+          280,
+          233,
+          "Локальный точный поиск по HTML"
+        ]
+      ]
+    ],
+    [
+      "ru",
+      0,
+      "robots_sitemap",
+      [
+        [
+          "short",
+          "service-select",
+          243,
+          233,
+          "Правила обхода и карта сайта"
+        ]
+      ]
+    ],
+    [
+      "ru",
+      0,
+      "decline_detection",
+      [
+        [
+          "short",
+          "service-input-branch",
+          307,
+          233,
+          "Произвольные числовые наблюдения"
+        ]
+      ]
+    ],
+    [
+      "ru",
+      0,
+      "monitoring",
+      [
+        [
+          "short",
+          "service-input-branch",
+          265,
+          233,
+          "Оценить переданные измерения"
+        ]
+      ]
+    ],
+    [
+      "ru",
+      1,
+      "technical_seo",
+      [
+        [
+          "short",
+          "service-input-branch",
+          239,
+          233,
+          "Предоставленный HTML"
+        ]
+      ]
+    ],
+    [
+      "ru",
+      1,
+      "keyword_recommendations",
+      [
+        [
+          "short",
+          "service-select",
+          364,
+          233,
+          "Рекомендации по ключевым словам"
+        ]
+      ]
+    ],
+    [
+      "ru",
+      1,
+      "gsc_queries",
+      [
+        [
+          "short",
+          "service-select",
+          250,
+          233,
+          "Текущие запросы Google"
+        ]
+      ]
+    ],
+    [
+      "ru",
+      1,
+      "search_intent",
+      [
+        [
+          "short",
+          "service-input-branch",
+          347,
+          233,
+          "Локальный точный поиск по HTML"
+        ]
+      ]
+    ],
+    [
+      "ru",
+      1,
+      "mobile",
+      [
+        [
+          "short",
+          "service-select",
+          245,
+          233,
+          "Мобильная оптимизация"
+        ],
+        [
+          "short",
+          "service-input-branch",
+          239,
+          233,
+          "Предоставленный HTML"
+        ]
+      ]
+    ],
+    [
+      "ru",
+      1,
+      "broken_links",
+      [
+        [
+          "short",
+          "service-select",
+          275,
+          233,
+          "Битые ссылки и редиректы"
+        ]
+      ]
+    ],
+    [
+      "ru",
+      1,
+      "robots_sitemap",
+      [
+        [
+          "short",
+          "service-select",
+          307,
+          233,
+          "Правила обхода и карта сайта"
+        ]
+      ]
+    ],
+    [
+      "ru",
+      1,
+      "decline_detection",
+      [
+        [
+          "short",
+          "service-input-branch",
+          373,
+          233,
+          "Произвольные числовые наблюдения"
+        ]
+      ]
+    ],
+    [
+      "ru",
+      1,
+      "growth_opportunities",
+      [
+        [
+          "short",
+          "service-select",
+          266,
+          233,
+          "Новые возможности роста"
+        ]
+      ]
+    ],
+    [
+      "ru",
+      1,
+      "post_fix_impact",
+      [
+        [
+          "short",
+          "service-select",
+          249,
+          233,
+          "Результаты оптимизации"
+        ]
+      ]
+    ],
+    [
+      "ru",
+      1,
+      "monitoring",
+      [
+        [
+          "short",
+          "service-select",
+          276,
+          233,
+          "Мониторинг и уведомления"
+        ],
+        [
+          "short",
+          "service-input-branch",
+          324,
+          233,
+          "Оценить переданные измерения"
+        ]
+      ]
+    ],
+    [
+      "ua",
+      0,
+      "keyword_recommendations",
+      [
+        [
+          "short",
+          "service-select",
+          277,
+          233,
+          "Рекомендації щодо ключових слів"
+        ]
+      ]
+    ],
+    [
+      "ua",
+      0,
+      "search_intent",
+      [
+        [
+          "short",
+          "service-input-branch",
+          278,
+          233,
+          "Локальний точний пошук по HTML"
+        ]
+      ]
+    ],
+    [
+      "ua",
+      0,
+      "ai_page_analysis",
+      [
+        [
+          "short",
+          "service-select",
+          268,
+          233,
+          "Аналіз сторінки за допомогою ШІ"
+        ]
+      ]
+    ],
+    [
+      "ua",
+      0,
+      "robots_sitemap",
+      [
+        [
+          "short",
+          "service-select",
+          244,
+          233,
+          "Правила обходу й карта сайту"
+        ]
+      ]
+    ],
+    [
+      "ua",
+      0,
+      "decline_detection",
+      [
+        [
+          "short",
+          "service-input-branch",
+          265,
+          233,
+          "Довільні числові спостереження"
+        ]
+      ]
+    ],
+    [
+      "ua",
+      1,
+      "keyword_recommendations",
+      [
+        [
+          "short",
+          "service-select",
+          344,
+          233,
+          "Рекомендації щодо ключових слів"
+        ]
+      ]
+    ],
+    [
+      "ua",
+      1,
+      "gsc_queries",
+      [
+        [
+          "short",
+          "service-select",
+          242,
+          233,
+          "Пошукові запити Google"
+        ]
+      ]
+    ],
+    [
+      "ua",
+      1,
+      "search_intent",
+      [
+        [
+          "short",
+          "service-input-branch",
+          346,
+          233,
+          "Локальний точний пошук по HTML"
+        ]
+      ]
+    ],
+    [
+      "ua",
+      1,
+      "ai_page_analysis",
+      [
+        [
+          "short",
+          "service-select",
+          338,
+          233,
+          "Аналіз сторінки за допомогою ШІ"
+        ]
+      ]
+    ],
+    [
+      "ua",
+      1,
+      "mobile",
+      [
+        [
+          "short",
+          "service-select",
+          246,
+          233,
+          "Мобільні спостереження"
+        ]
+      ]
+    ],
+    [
+      "ua",
+      1,
+      "robots_sitemap",
+      [
+        [
+          "short",
+          "service-select",
+          308,
+          233,
+          "Правила обходу й карта сайту"
+        ]
+      ]
+    ],
+    [
+      "ua",
+      1,
+      "decline_detection",
+      [
+        [
+          "short",
+          "service-input-branch",
+          327,
+          233,
+          "Довільні числові спостереження"
+        ]
+      ]
+    ],
+    [
+      "ua",
+      1,
+      "monitoring",
+      [
+        [
+          "short",
+          "service-input-branch",
+          287,
+          233,
+          "Оцінити надані вимірювання"
+        ]
+      ]
+    ],
+    [
+      "en",
+      1,
+      "keyword_recommendations",
+      [
+        [
+          "short",
+          "service-select",
+          259,
+          233,
+          "Keyword recommendations"
+        ],
+        [
+          "short",
+          "service-input-branch",
+          261,
+          233,
+          "URL/topic review workflow"
+        ]
+      ]
+    ],
+    [
+      "en",
+      1,
+      "search_intent",
+      [
+        [
+          "short",
+          "service-input-branch",
+          242,
+          233,
+          "Local exact-match HTML"
+        ]
+      ]
+    ],
+    [
+      "en",
+      1,
+      "conversion_opportunities",
+      [
+        [
+          "short",
+          "service-select",
+          245,
+          233,
+          "Conversion opportunities"
+        ]
+      ]
+    ],
+    [
+      "en",
+      1,
+      "decline_detection",
+      [
+        [
+          "short",
+          "service-input-branch",
+          293,
+          233,
+          "Generic numeric observations"
+        ]
+      ]
+    ],
+    [
+      "en",
+      1,
+      "monitoring",
+      [
+        [
+          "short",
+          "service-input-branch",
+          264,
+          233,
+          "Evaluate supplied readings"
+        ]
+      ]
+    ]
+  ],
+  "after": {
+    "chromium": {
+      "browser": "BROWSER chromium 156.0.8078.79",
+      "passed_layouts": 252,
+      "keyboard_service_locale_pairs": 105,
+      "input_options": {
+        "page_seo": 0,
+        "technical_seo": 3,
+        "metadata": 0,
+        "content": 0,
+        "keyword_recommendations": 2,
+        "gsc_queries": 0,
+        "rank_tracking": 0,
+        "competitor_analysis": 0,
+        "content_gaps": 0,
+        "search_intent": 2,
+        "ai_page_analysis": 0,
+        "geo_readiness": 0,
+        "ai_mentions": 0,
+        "pagespeed": 0,
+        "mobile": 2,
+        "schema": 0,
+        "images": 0,
+        "internal_links": 0,
+        "broken_links": 0,
+        "indexability": 0,
+        "robots_sitemap": 0,
+        "backlinks": 0,
+        "gsc": 0,
+        "ga4": 0,
+        "ctr_opportunities": 0,
+        "ranking_opportunities": 0,
+        "conversion_opportunities": 0,
+        "decline_detection": 2,
+        "growth_opportunities": 0,
+        "action_plan": 0,
+        "fix_verification": 0,
+        "post_fix_impact": 0,
+        "history": 0,
+        "monitoring": 2,
+        "reports": 0
+      }
+    },
+    "firefox": {
+      "browser": "BROWSER firefox 153.0",
+      "passed_layouts": 252,
+      "keyboard_service_locale_pairs": 105,
+      "input_options": {
+        "page_seo": 0,
+        "technical_seo": 3,
+        "metadata": 0,
+        "content": 0,
+        "keyword_recommendations": 2,
+        "gsc_queries": 0,
+        "rank_tracking": 0,
+        "competitor_analysis": 0,
+        "content_gaps": 0,
+        "search_intent": 2,
+        "ai_page_analysis": 0,
+        "geo_readiness": 0,
+        "ai_mentions": 0,
+        "pagespeed": 0,
+        "mobile": 2,
+        "schema": 0,
+        "images": 0,
+        "internal_links": 0,
+        "broken_links": 0,
+        "indexability": 0,
+        "robots_sitemap": 0,
+        "backlinks": 0,
+        "gsc": 0,
+        "ga4": 0,
+        "ctr_opportunities": 0,
+        "ranking_opportunities": 0,
+        "conversion_opportunities": 0,
+        "decline_detection": 2,
+        "growth_opportunities": 0,
+        "action_plan": 0,
+        "fix_verification": 0,
+        "post_fix_impact": 0,
+        "history": 0,
+        "monitoring": 2,
+        "reports": 0
+      }
+    },
+    "webkit": {
+      "browser": "BROWSER webkit 26.5",
+      "passed_layouts": 252,
+      "keyboard_service_locale_pairs": 105,
+      "input_options": {
+        "page_seo": 0,
+        "technical_seo": 3,
+        "metadata": 0,
+        "content": 0,
+        "keyword_recommendations": 2,
+        "gsc_queries": 0,
+        "rank_tracking": 0,
+        "competitor_analysis": 0,
+        "content_gaps": 0,
+        "search_intent": 2,
+        "ai_page_analysis": 0,
+        "geo_readiness": 0,
+        "ai_mentions": 0,
+        "pagespeed": 0,
+        "mobile": 2,
+        "schema": 0,
+        "images": 0,
+        "internal_links": 0,
+        "broken_links": 0,
+        "indexability": 0,
+        "robots_sitemap": 0,
+        "backlinks": 0,
+        "gsc": 0,
+        "ga4": 0,
+        "ctr_opportunities": 0,
+        "ranking_opportunities": 0,
+        "conversion_opportunities": 0,
+        "decline_detection": 2,
+        "growth_opportunities": 0,
+        "action_plan": 0,
+        "fix_verification": 0,
+        "post_fix_impact": 0,
+        "history": 0,
+        "monitoring": 2,
+        "reports": 0
+      }
+    }
+  },
+  "sources": {
+    "public/assets/js/vision.js": "e051bec06affde16ee1cc693aab4703e975189f59db4b6f4b4acf22a5bdab5b3",
+    "public/assets/css/vision.css": "7a0c15bec80dca9494a0ac0c2223b97882c2da2d1c625bf678f3aac543d6dbd8",
+    "tests/integration/service_spacing.py": "c61259cbf1a81605f3be4d111bf6dc99aba15fa6238fb9dd144b507c963cbde2",
+    "tests/integration/service_branch_focus.py": "b2b249928afa7acb651fdcecaa22adbba027197492cd79c6f9fa06764e59048c",
+    "config/services.json": "3756da9b18addefbe78fe184ef6efc7f9031cc5ea3f342fdd9a91367e873338a"
+  },
+  "excluded": [
+    "physical Safari",
+    "screen reader",
+    "PDF/UA",
+    "full service acceptance"
+  ]
+}

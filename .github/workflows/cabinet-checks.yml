@@ -59,6 +59,7 @@ jobs:
           timeout 360s "$RUNNER_TEMP/browser/bin/python" -B tests/integration/cabinet_mutation.py
           timeout 360s "$RUNNER_TEMP/browser/bin/python" -B tests/integration/cabinet_language.py
           timeout 120s "$RUNNER_TEMP/browser/bin/python" -B tests/integration/service_branch_focus.py
+          timeout 300s "$RUNNER_TEMP/browser/bin/python" -B tests/integration/service_spacing.py
           timeout 120s "$RUNNER_TEMP/browser/bin/python" -B tests/integration/grid_focus.py
           timeout 240s "$RUNNER_TEMP/browser/bin/python" -B tests/integration/comparison_picker_browser.py
           timeout 240s "$RUNNER_TEMP/browser/bin/python" -B tests/integration/comparison_history_browser.py
