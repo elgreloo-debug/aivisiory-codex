@@ -98,6 +98,10 @@ def check(driver,login,paths,lang,base,shot,record,save):
         attempt('Двойное касание',lambda:js('mobile: doubleTap',dict(x=rect[0],y=rect[1])))
         snap('буфер-меню')
         key('Cut')
+        if not log[-1].get('count'):
+            key('Select All')
+            time.sleep(.6)
+            key('Cut')
         time.sleep(.45)
         snap('буфер-вырезать')
         if not field.get_property('value'):
@@ -111,13 +115,16 @@ def check(driver,login,paths,lang,base,shot,record,save):
             note('Сверка текста',matches=field.get_property('value')==original)
         snap('до-калькулятора')
         draft=field.get_property('value')
-        attempt('Калькулятор',lambda:js('mobile: activateApp',{'bundleId':'com.apple.calculator'}))
-        try:
-            time.sleep(1)
-            # Keep the calculator display private. Record only the foreground app identity.
-            attempt('Калькулятор на экране',lambda:js('mobile: activeAppInfo',{}).get('bundleId')=='com.apple.calculator')
-        finally:
-            attempt('Возврат в Safari',lambda:js('mobile: activateApp',{'bundleId':'com.apple.mobilesafari'}))
+        for app,label in [('com.apple.calculator','Калькулятор'),('com.apple.Preferences','Настройки')]:
+            try:
+                # Only verify app identity. Do not inspect any settings or personal data.
+                attempt(label,lambda:js('mobile: activateApp',{'bundleId':app}))
+                time.sleep(.8)
+                attempt(label+' на экране',lambda:js('mobile: activeAppInfo',{}).get('bundleId')==app)
+                if log[-1].get('count'):
+                    break
+            finally:
+                attempt('Возврат в Safari',lambda:js('mobile: activateApp',{'bundleId':'com.apple.mobilesafari'}))
         snap('после-калькулятора')
         note('Черновик поиска',preserved=bool(draft) and driver.find_element(By.ID,'domain-search').get_property('value')==draft)
     if js('return screen.width===390 && visualViewport.height<500'):
