@@ -9,16 +9,15 @@ P=pathlib.Path
 with open('docs/CLIENT_QUEUE_RU.csv',encoding='utf-8-sig') as data:
  rows=list(csv.reader(data,delimiter=';'))[1:]
 if len(rows)!=len({r[4] for r in rows}): raise ValueError('Duplicate release criterion')
-titles={'03': 'Кабинет и история',
- '19': 'Ручная проверка и PDF',
- '21': 'Внешние данные и Google',
- '15': 'Технический аудит',
- '16': 'Поиск и аналитика',
- '17': 'Рекомендации и ИИ',
- '18': 'Изменения и отчёты',
- '22': 'VPS и восстановление',
- '24': 'Оплата и возвраты',
- '23': 'Пилот с клиентами'}
+# One pass per shared scenario. Keep the original IDs for saved checkmarks.
+batches=[
+ ('local', 'Кабинет и история', {'03'}, None),
+ ('browser', 'Интерфейс сервисов', {'15','16','17','18'}, 'browser_all_locales'),
+ ('access', 'Доступность сервисов и экспорт', {'15','16','17','18'}, 'accessibility_and_pdfua'),
+ ('manual', 'Диктор, устройства и PDF', {'19'}, None),
+ ('external', 'Внешние данные и Google', {'21'}, None),
+ ('launch', 'Сервер, платежи и пилот', {'22','24','23'}, None),
+]
 meta={'ui:pages': ('Маршруты кабинета',
               'На временной MySQL проверены 29 маршрутов в Chromium, Firefox и WebKit на RU, UK и EN с включённым и выключенным импортом больших таблиц. '
               'Прошли все 522 сочетания, отмена смены домена и блокировка проекта после отзыва прав. '
@@ -235,9 +234,11 @@ browser_caption = score+' 35 сервисов на тестовых данных
 browser_title = 'Автоматические проверки сервисов'
 browser_html = '<h2>'+browser_title+'</h2><p>'+browser_caption+'</p><ul>'+''.join('<li>'+h(line)+'</li>' for line in browser_lines)+'</ul>'
 
-for g,name in titles.items():
- group=[x for x in rows if x[0]==g]
+sections=[]
+for g,name,codes,criterion in batches:
+ group=[x for x in rows if x[0] in codes and (not criterion or x[4].endswith(':'+criterion))]
  if not group:continue
+ sections.append((g,name,len(group)))
  items=[]
  seen=set()
  for x in group:
@@ -254,14 +255,18 @@ for g,name in titles.items():
   items.append(f'<label><input type="checkbox" data-id="{h(k)}"><span>{h(line)}</span></label>')
   if not service:items.append('<p>'+h(note)+'</p>')
   out.append((name,title,line,note,k))
- desc='Для каждого сервиса подтвердить оба пункта. Записать версию браузера, язык, устройство, результат и найденные дефекты.' if g in ['15','16','17','18'] else ''
- out_html=f'<details {"open" if g in ["03","19","21"] else ""}><summary>{name}<b>0 / {len(group)}</b></summary><article><p>{desc}</p>'+''.join(items)+'</article></details>'
+ desc='Запишите версию браузера, язык, устройство и результат отдельно для каждого сервиса.' if criterion else ''
+ out_html=f'<details id="{g}" {"open" if g=="local" else ""}><summary>{name}<b>0 / {len(group)}</b></summary><article><p>{desc}</p>'+''.join(items)+'</article></details>'
 
  blocks.append(out_html)
-if len(out)!=len(rows): raise ValueError('Unmapped checklist section')
+if sorted(item[-1] for item in out)!=sorted(remaining): raise ValueError('Unmapped checklist section')
+guide='Сначала проверяем кабинет. Общие исправления проверяем сразу во всех затронутых сервисах. Устройства и внешние данные учитываем отдельно. Сервер, платежи и пилот идут последними.'
+jump='<nav aria-label="Порядок проверки"><ol>'+''.join(f'<li><a href="#{g}">{h(name)} ({n})</a></li>' for g,name,n in sections)+'</ol></nav>'
 path=P(sys.argv[1])
 with path.with_suffix('.md').open('w') as f:
- print('# AIVisiory · Приёмка кабинета\n\n'+summary+'\n\n## Закрыто по реестру\n',file=f)
+ print('# AIVisiory · Приёмка кабинета\n\n'+summary+'\n\n'+guide+'\n',file=f)
+ for i,(_,name,n) in enumerate(sections,1):print(f'{i}. {name} ({n})', file=f)
+ print('\n## Закрыто по реестру\n',file=f)
  for item in history: print('- [x] '+item,file=f)
  print('\n## '+browser_title+'\n\n'+browser_caption+'\n',file=f)
  for line in browser_lines: print('- '+line,file=f)
@@ -276,7 +281,7 @@ with path.with_suffix('.md').open('w') as f:
   last,prev=g,title
 path.with_suffix('.html').write_text('''<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AIVisiory · Что осталось</title>
 <style>*{box-sizing:border-box}body{margin:0 auto;max-width:930px;font:16px/1.48 system-ui;color:#202440;background:#f3f5fb;padding:clamp(12px,3vw,30px);overflow-wrap:anywhere}header,details{background:white;border:1px solid #dde2f1;border-radius:14px;margin-bottom:12px}header,article{padding:18px}small{color:#5441cb;font-weight:700}h1{font-size:clamp(23px,4vw,32px);margin:10px 0}h3{font-size:17px;border-top:1px solid #e3e6f2;padding-top:15px}p{color:#485473;margin:6px 0 15px;font-size:15px}summary{cursor:pointer;padding:16px;font-weight:700;display:flex;align-items:center;justify-content:space-between;gap:10px}summary:before{content:"+";color:#5240d0}details[open] summary:before{content:"−"}b{margin-left:auto;white-space:nowrap;font-size:14px;color:#5544bf}label{display:flex;align-items:flex-start;gap:12px;padding:11px 8px;background:#f5f6fc;border-radius:8px;margin:5px 0;cursor:pointer;font-weight:550}input{margin:3px 0 0;width:19px;height:19px;flex:none;accent-color:#087455}input:checked+span{color:#067155;text-decoration:line-through}button{font:inherit;cursor:pointer;background:#5947cb;color:#fff;border:0;padding:9px 13px;border-radius:8px}progress{width:100%;accent-color:#087455}article{padding-top:0}p:empty{display:none}nav{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}strong{color:#087455}</style>
-<header><small>AIVisiory.com · Приёмка кабинета</small><h1>Что осталось до запуска</h1><p>'''+h(summary)+'''</p><p>Выполнены 26 прежних локальных задач. Проверки на физическом устройстве и работа с внешними данными учитываются отдельно.</p><strong>Закрыто по реестру · '''+str(len(history))+'''</strong>'''+''.join('<p>✓ '+h(entry)+'</p>' for entry in history)+browser_html+'''<nav><strong id="count" aria-live="polite"></strong><button id="expand">Раскрыть все</button></nav><progress max="'''+str(max(1,len(rows)))+'''"  value="0" aria-label="Личные отметки"></progress><p id="save">Ваши отметки сохраняются только в этом браузере. Официальный реестр они не меняют.</p></header>'''+''.join(blocks)+'''
+<header><small>AIVisiory.com · Приёмка кабинета</small><h1>Что осталось до запуска</h1><p>'''+h(summary)+'''</p><p>'''+h(guide)+'''</p>'''+jump+'''<strong>Закрыто по реестру · '''+str(len(history))+'''</strong>'''+''.join('<p>✓ '+h(entry)+'</p>' for entry in history)+browser_html+'''<nav><strong id="count" aria-live="polite"></strong><button id="expand">Раскрыть все</button></nav><progress max="'''+str(max(1,len(rows)))+'''"  value="0" aria-label="Личные отметки"></progress><p id="save">Ваши отметки сохраняются только в этом браузере. Официальный реестр они не меняют.</p></header>'''+''.join(blocks)+'''
 <script>
 const boxes=Array.from(document.querySelectorAll('input')),groups=Array.from(document.querySelectorAll('details')),key='av-todo-88-e8b4677b';
 function refresh(){
@@ -288,6 +293,15 @@ function refresh(){
 }
 try{const ids=JSON.parse(localStorage.getItem(key)||'[]');boxes.forEach(b=>b.checked=ids.includes(b.dataset.id))}catch{}
 document.addEventListener('change',refresh);
+function reveal(){
+ const group=groups.find(item=>'#'+item.id===location.hash);
+ if(group)group.open=true;
+}
+window.addEventListener('hashchange',reveal);
+document.querySelectorAll('a[href^="#"]').forEach(link=>link.addEventListener('click',()=>{
+ document.getElementById(link.hash.slice(1)).open=true;
+}));
+reveal();
 const btn=document.querySelector('button');
 function update(){btn.textContent=groups.every(d=>d.open)?'Свернуть все':'Раскрыть все'}
 groups.forEach(d=>d.addEventListener('toggle',update));
