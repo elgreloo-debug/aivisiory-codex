@@ -1,13 +1,15 @@
 {
     "object": "service/gsc_queries",
-    "sha": "158494c26ab0ed709eac7e9e3ed25f317a54f496",
-    "reviewer": "Codex · проверка зависимостей и результатов GitHub Actions с контрольным повтором сохранения на MySQL",
+    "sha": "1492aef8b4038ddf943dce08117d75512e724dde",
+    "reviewer": "Codex · локальная сверка разрывов PDF, содержимого и повторных проверок в GitHub Actions",
     "ci": {
-        "sha": "158494c26ab0ed709eac7e9e3ed25f317a54f496",
+        "sha": "1492aef8b4038ddf943dce08117d75512e724dde",
         "status": "PASS",
-        "evidence": "verification/rechecks/158494c26ab0ed709eac7e9e3ed25f317a54f496.json"
+        "evidence": "verification/rechecks/1492aef8b4038ddf943dce08117d75512e724dde.json"
     },
     "sources": {
+        "src/ServiceWorkbench/PdfPagination.php": "18b1c96a19f4029b9bff01147f6f39beb090e351db9ece7a78aba70ef37c86c2",
+        "tests/pdf_tail32.php": "688ec25b1f10c9e8405f83186637c7e84ab25cdd032822328e1881f649ef6e9d",
         "public/assets/js/service-workbench.js": "ecf1db8ac2ddf2a8865ef0dc5cd613a1b8c2200ab3f3adcae94e1bdace565e01",
         "src/ServiceWorkbench/Store.php": "e3275d4cb662356daed7685877b460e97a228fbf01e1f04d93ee1c9bb98a2a7e",
         "src/Research/Menu.php": "ae9dc6774e349f0c9f3b324723c6ba0f7c74ae5df67ad727f4d268cef641c70b",
@@ -74,8 +76,6 @@
         "tests/support/PdfOrder.php": "3bea993729729169c9fc40e15f59ea556a083c3c7af834d91134ba5cba76b6bc",
         "src/ServiceWorkbench/PdfText.php": "46af6abec85f882a37f9843b1487070d4322f1aefe524ae44d4acc65a22e1104",
         "tests/integration/journey32.cjs": "bd30e27c4c218750882ee6e6e645ab1b9bcd79c530127ab29d10877c86f32123",
-        "src/ServiceWorkbench/PdfPagination.php": "6d0da8477cf2d3004a733654b453764b95c122d5e9a76f9af0d8b652da43763c",
-        "tests/pdf_tail32.php": "ab6eaffd8fb9d4ed936d4b9fa5fc58f27b32f718d6673c9e4bfcbfb3243cca8f",
         "tests/pdf_other_modes.php": "5a74b57205d8d2db5cea137c3d9eb7dff4a5778c159ed4a0d3b5293a0cdf7710",
         "tests/pdf_visible_words.php": "86055d5f4f8d4c321dba96a634bc26ebc02dbac9dedd561dd31523760ea952f7",
         "tests/page_factors.php": "c369dc53fc09bea7cdf3cf8a76d04a5058ebf0328ecd152f1cc96fd70a4ae9d6",
@@ -134,47 +134,48 @@
         "verification/rechecks/5ff88a4a538994a7f1adb8173302f3db35744502.json": "817b05fde3bd61f4d264a269c6a2700d8532184191df591103d80f5cf5c6876e",
         "verification/rechecks/0a6eb319b22b95ec3d75d72ea797a14085e7b3fc.json": "9a8762615dfca9fe5eb0e6a67b6edc3077c8d31564c9a9b90eed72159327dddc",
         "verification/rechecks/14f31de39a756bc2d47308da1fee03bc44168be6.json": "774f73f183ef23fb2f430746c47c7c155e74be82bb3e60ec87941ecc15276b79",
-        "verification/rechecks/158494c26ab0ed709eac7e9e3ed25f317a54f496.json": "92fc6209f1a1c9031f0190f6bef7c50753861d9810e93f75e7abeefc1779f1b0"
+        "verification/rechecks/158494c26ab0ed709eac7e9e3ed25f317a54f496.json": "92fc6209f1a1c9031f0190f6bef7c50753861d9810e93f75e7abeefc1779f1b0",
+        "verification/rechecks/1492aef8b4038ddf943dce08117d75512e724dde.json": "7198b28bb2a8d8447cd52cc8ffbf6070795cca4bf1d2ebd815334c429530f235"
     },
     "gates": {
         "persistence_and_access": {
             "status": "PASS",
-            "evidence": "verification/rechecks/158494c26ab0ed709eac7e9e3ed25f317a54f496.json",
+            "evidence": "verification/rechecks/1492aef8b4038ddf943dce08117d75512e724dde.json",
             "recheck_group": "verification/services32-20261218/review.json"
         },
         "invalid_empty_boundary": {
             "status": "PASS",
-            "evidence": "verification/rechecks/158494c26ab0ed709eac7e9e3ed25f317a54f496.json",
+            "evidence": "verification/rechecks/1492aef8b4038ddf943dce08117d75512e724dde.json",
             "recheck_group": "verification/services32-20261218/review.json"
         },
         "row_size_time_limits": {
             "status": "PASS",
-            "evidence": "verification/rechecks/158494c26ab0ed709eac7e9e3ed25f317a54f496.json",
+            "evidence": "verification/rechecks/1492aef8b4038ddf943dce08117d75512e724dde.json",
             "recheck_group": "verification/resilience-20261218/review.json"
         },
         "repeat_cancel_retry": {
             "status": "PASS",
-            "evidence": "verification/rechecks/158494c26ab0ed709eac7e9e3ed25f317a54f496.json",
+            "evidence": "verification/rechecks/1492aef8b4038ddf943dce08117d75512e724dde.json",
             "recheck_group": "verification/resilience-20261218/review.json"
         },
         "complete_specification": {
             "status": "PASS",
-            "evidence": "verification/rechecks/158494c26ab0ed709eac7e9e3ed25f317a54f496.json",
+            "evidence": "verification/rechecks/1492aef8b4038ddf943dce08117d75512e724dde.json",
             "recheck_group": "verification/rules-20261218/review.json"
         },
         "all_branch_oracles": {
             "status": "PASS",
-            "evidence": "verification/rechecks/158494c26ab0ed709eac7e9e3ed25f317a54f496.json",
+            "evidence": "verification/rechecks/1492aef8b4038ddf943dce08117d75512e724dde.json",
             "recheck_group": "verification/rules-20261218/review.json"
         },
         "recommendation_chain": {
             "status": "PASS",
-            "evidence": "verification/rechecks/158494c26ab0ed709eac7e9e3ed25f317a54f496.json",
+            "evidence": "verification/rechecks/1492aef8b4038ddf943dce08117d75512e724dde.json",
             "recheck_group": "verification/rules-20261218/review.json"
         },
         "visual_pdf_and_reading_order": {
             "status": "PASS",
-            "evidence": "verification/rechecks/158494c26ab0ed709eac7e9e3ed25f317a54f496.json",
+            "evidence": "verification/rechecks/1492aef8b4038ddf943dce08117d75512e724dde.json",
             "recheck_group": "verification/tri-20261218/acceptance.md"
         }
     }

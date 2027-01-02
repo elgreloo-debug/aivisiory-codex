@@ -1,13 +1,14 @@
 {
     "object": "factor/P07",
-    "sha": "b15e177746ebb36005f00971848798d927147942",
-    "reviewer": "Codex · повторная проверка после восстановления отчёта и фильтров при входе",
+    "sha": "1492aef8b4038ddf943dce08117d75512e724dde",
+    "reviewer": "Codex · локальная сверка разрывов PDF, содержимого и повторных проверок в GitHub Actions",
     "ci": {
-        "sha": "b15e177746ebb36005f00971848798d927147942",
+        "sha": "1492aef8b4038ddf943dce08117d75512e724dde",
         "status": "PASS",
-        "evidence": "verification/rechecks/b15e177746ebb36005f00971848798d927147942.json"
+        "evidence": "verification/rechecks/1492aef8b4038ddf943dce08117d75512e724dde.json"
     },
     "sources": {
+        "src/ServiceWorkbench/PdfPagination.php": "18b1c96a19f4029b9bff01147f6f39beb090e351db9ece7a78aba70ef37c86c2",
         "public/assets/js/session-tabs.js": "a3964b9a1dc3c65a4985c3dfaad7edd9e0187bdfb6056e0063455249343b662c",
         "public/assets/js/service-workbench.js": "ecf1db8ac2ddf2a8865ef0dc5cd613a1b8c2200ab3f3adcae94e1bdace565e01",
         "public/assets/js/pending-request.js": "6f5b6667c960d2effecdd5a8806cb8dce298959a371e6e96cd3708ffb71ca47a",
@@ -67,7 +68,6 @@
         "src/ServiceWorkbench/GroqExecutionPresentation.php": "e2b75e71e638b834918ae9f07fe3139bb98e6158dc49d1af5907fc9254e6ef48",
         "src/ServiceWorkbench/ImportedNextChecks.php": "36b981a11aafa5c290f05c4dcf66e4fe396e3b20b17334884f4fa36d4c97f02c",
         "src/ServiceWorkbench/Input.php": "824854db22719870e3a9f47b89de3a76b6ca795604375b7be0f8e188804de19d",
-        "src/ServiceWorkbench/PdfPagination.php": "6d0da8477cf2d3004a733654b453764b95c122d5e9a76f9af0d8b652da43763c",
         "src/ServiceWorkbench/PdfText.php": "46af6abec85f882a37f9843b1487070d4322f1aefe524ae44d4acc65a22e1104",
         "src/ServiceWorkbench/PdfUnicodeFont.php": "19f0bc91648bf185bb4d7522eb6022aa05763eae4af47250da276d7ca2bb2bbc",
         "src/ServiceWorkbench/RecommendationValueText.php": "ec30e16bff4757c5877dd336662de9304a865bf472a0b4c328e0510f2bc85a64",
@@ -151,27 +151,28 @@
         "verification/rechecks/14f31de39a756bc2d47308da1fee03bc44168be6.json": "774f73f183ef23fb2f430746c47c7c155e74be82bb3e60ec87941ecc15276b79",
         "verification/rechecks/ca24a5b881861501b556c7cad5d266b632bdbc62.json": "1a3a48bae7128e47a90f20157c5f785e1ad14aa266eded473f2bb193df6a6a76",
         "verification/rechecks/158494c26ab0ed709eac7e9e3ed25f317a54f496.json": "92fc6209f1a1c9031f0190f6bef7c50753861d9810e93f75e7abeefc1779f1b0",
-        "verification/rechecks/b15e177746ebb36005f00971848798d927147942.json": "f8a1e5142d6cd10702426353a745f2c8f5bc4f623d195ee1f98c72c99fa889a3"
+        "verification/rechecks/b15e177746ebb36005f00971848798d927147942.json": "f8a1e5142d6cd10702426353a745f2c8f5bc4f623d195ee1f98c72c99fa889a3",
+        "verification/rechecks/1492aef8b4038ddf943dce08117d75512e724dde.json": "7198b28bb2a8d8447cd52cc8ffbf6070795cca4bf1d2ebd815334c429530f235"
     },
     "gates": {
         "specification": {
             "status": "PASS",
-            "evidence": "verification/rechecks/b15e177746ebb36005f00971848798d927147942.json",
+            "evidence": "verification/rechecks/1492aef8b4038ddf943dce08117d75512e724dde.json",
             "recheck_group": "verification/p05-20261217/acceptance.json"
         },
         "source_contract": {
             "status": "PASS",
-            "evidence": "verification/rechecks/b15e177746ebb36005f00971848798d927147942.json",
+            "evidence": "verification/rechecks/1492aef8b4038ddf943dce08117d75512e724dde.json",
             "recheck_group": "verification/p05-20261217/acceptance.json"
         },
         "algorithm_and_counterexamples": {
             "status": "PASS",
-            "evidence": "verification/rechecks/b15e177746ebb36005f00971848798d927147942.json",
+            "evidence": "verification/rechecks/1492aef8b4038ddf943dce08117d75512e724dde.json",
             "recheck_group": "verification/p05-20261217/acceptance.json"
         },
         "recommendation_ui_pdf_reanalysis": {
             "status": "PASS",
-            "evidence": "verification/rechecks/b15e177746ebb36005f00971848798d927147942.json",
+            "evidence": "verification/rechecks/1492aef8b4038ddf943dce08117d75512e724dde.json",
             "recheck_group": "verification/p05-20261217/acceptance.json"
         }
     }

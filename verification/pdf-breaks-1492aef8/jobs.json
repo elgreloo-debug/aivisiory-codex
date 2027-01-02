@@ -1,0 +1,443 @@
+{
+  ".github/workflows/wallet-recovery.yml": {
+    "id": 53290154001,
+    "attempt": 1,
+    "jobs": [
+      {
+        "id": 165032528148,
+        "name": "faults",
+        "steps": [
+          "Initialize containers",
+          "Verify transaction rollback and replay",
+          "Stop containers"
+        ]
+      }
+    ]
+  },
+  ".github/workflows/seven33.yml": {
+    "id": 53290151540,
+    "attempt": 1,
+    "jobs": [
+      {
+        "id": 165032518542,
+        "name": "dashboard (firefox)",
+        "steps": [
+          "Initialize containers",
+          "Check dashboard and service forms on MySQL",
+          "Stop containers"
+        ]
+      },
+      {
+        "id": 165032518852,
+        "name": "dashboard (chromium)",
+        "steps": [
+          "Initialize containers",
+          "Check dashboard and service forms on MySQL",
+          "Stop containers"
+        ]
+      },
+      {
+        "id": 165032518942,
+        "name": "dashboard (webkit)",
+        "steps": [
+          "Initialize containers",
+          "Check dashboard and service forms on MySQL",
+          "Stop containers"
+        ]
+      }
+    ]
+  },
+  ".github/workflows/services32.yml": {
+    "id": 53290148983,
+    "attempt": 1,
+    "jobs": [
+      {
+        "id": 165032511452,
+        "name": "services32",
+        "steps": [
+          "Initialize containers",
+          "Verify service branches and access on MySQL",
+          "Verify archive, restore and purge through the report API",
+          "Check report briefs and authenticated report navigation",
+          "Stop containers"
+        ]
+      }
+    ]
+  },
+  ".github/workflows/service-rules.yml": {
+    "id": 53290146522,
+    "attempt": 1,
+    "jobs": [
+      {
+        "id": 165032503520,
+        "name": "local-rules",
+        "steps": [
+          "Check report surfaces and local calculations"
+        ]
+      }
+    ]
+  },
+  ".github/workflows/retention-access.yml": {
+    "id": 53290143918,
+    "attempt": 1,
+    "jobs": [
+      {
+        "id": 165032496081,
+        "name": "retention",
+        "steps": [
+          "Initialize containers",
+          "Read-only inventory and access boundaries",
+          "Verify explicit purge and restoration on private sockets",
+          "Check customer routes and guest denial with and without large datasets",
+          "Stop containers"
+        ]
+      }
+    ]
+  },
+  ".github/workflows/queue-alerts.yml": {
+    "id": 53290141152,
+    "attempt": 1,
+    "jobs": [
+      {
+        "id": 165032489181,
+        "name": "local-alerts",
+        "steps": [
+          "Initialize containers",
+          "Exercise queue health and private operator logs",
+          "Exercise full temporary storage without touching host storage",
+          "Stop containers"
+        ]
+      }
+    ]
+  },
+  ".github/workflows/pdf-visual.yml": {
+    "id": 53290138509,
+    "attempt": 1,
+    "jobs": [
+      {
+        "id": 165032479698,
+        "name": "render",
+        "steps": [
+          "Render all input modes and verify text and visible regions",
+          "Keep synthetic reports and manual review form"
+        ]
+      }
+    ]
+  },
+  ".github/workflows/mobile-webkit.yml": {
+    "id": 53290135905,
+    "attempt": 1,
+    "jobs": [
+      {
+        "id": 165032474055,
+        "name": "webkit",
+        "steps": [
+          "Initialize containers",
+          "Install isolated browser driver",
+          "Check mobile workspace on loopback",
+          "Check private proxy backend and session flags (loopback HTTP only)",
+          "Stop containers"
+        ]
+      }
+    ]
+  },
+  ".github/workflows/import-factors.yml": {
+    "id": 53290133087,
+    "attempt": 1,
+    "jobs": [
+      {
+        "id": 165032464055,
+        "name": "imports",
+        "steps": [
+          "Initialize containers",
+          "Compare retained MySQL data with the small report and test mobile grouping",
+          "Stop containers"
+        ]
+      }
+    ]
+  },
+  ".github/workflows/decline-workspace.yml": {
+    "id": 53290130650,
+    "attempt": 1,
+    "jobs": [
+      {
+        "id": 165032457371,
+        "name": "p0-restore",
+        "steps": [
+          "Initialize containers",
+          "Restore encrypted snapshot into a clean disposable schema",
+          "Stop containers"
+        ]
+      },
+      {
+        "id": 165032457674,
+        "name": "decline-workspace (firefox)",
+        "steps": [
+          "Initialize containers",
+          "Check full workspace on loopback",
+          "Stop containers"
+        ]
+      },
+      {
+        "id": 165032457688,
+        "name": "decline-workspace (chrome)",
+        "steps": [
+          "Initialize containers",
+          "Check full workspace on loopback",
+          "Stop containers"
+        ]
+      },
+      {
+        "id": 165032457714,
+        "name": "p0-drills",
+        "steps": [
+          "Initialize containers",
+          "Exercise access limits retention and restore on isolated MySQL",
+          "Check full storage and recovery in private 16 MiB tmpfs",
+          "Stop containers"
+        ]
+      }
+    ]
+  },
+  ".github/workflows/decline-source-ui.yml": {
+    "id": 53290128107,
+    "attempt": 1,
+    "jobs": [
+      {
+        "id": 165032447862,
+        "name": "isolated-forms",
+        "steps": [
+          "Install test dependencies",
+          "Playwright source forms",
+          "Independent system Firefox with GeckoDriver"
+        ]
+      }
+    ]
+  },
+  ".github/workflows/decline-recovery.yml": {
+    "id": 53290125580,
+    "attempt": 1,
+    "jobs": [
+      {
+        "id": 165032442458,
+        "name": "p05-disposable-mysql",
+        "steps": [
+          "Initialize containers",
+          "Prepare disposable P05 relational schema",
+          "Provision authenticated HTTP session fields for disposable P05 fixture",
+          "Exercise saved recommendations through reanalysis",
+          "Check limits, independent clients and supervised recovery",
+          "Stop containers"
+        ]
+      }
+    ]
+  },
+  ".github/workflows/decline-pdf.yml": {
+    "id": 53290123108,
+    "attempt": 1,
+    "jobs": [
+      {
+        "id": 165032435320,
+        "name": "decline-pdf",
+        "steps": [
+          "Check PHP reports with Poppler",
+          "Keep synthetic reports and manual review form"
+        ]
+      }
+    ]
+  },
+  ".github/workflows/decline-acceptance.yml": {
+    "id": 53290120237,
+    "attempt": 1,
+    "jobs": [
+      {
+        "id": 165032427479,
+        "name": "p05-disposable-mysql",
+        "steps": [
+          "Initialize containers",
+          "Prepare disposable P05 relational schema",
+          "Provision authenticated HTTP session fields for disposable P05 fixture",
+          "Install PDF extraction utility for P05",
+          "Local decline contract and numeric oracles",
+          "P05 content save, evidence, replay, invalid rejection and source quality",
+          "Stop containers"
+        ]
+      }
+    ]
+  },
+  ".github/workflows/dashboard-metrics.yml": {
+    "id": 53290117696,
+    "attempt": 1,
+    "jobs": [
+      {
+        "id": 165032420933,
+        "name": "dashboard",
+        "steps": [
+          "Initialize containers",
+          "Check dashboard on MySQL and Chrome",
+          "Stop containers"
+        ]
+      }
+    ]
+  },
+  ".github/workflows/customer-recovery.yml": {
+    "id": 53290114894,
+    "attempt": 2,
+    "jobs": [
+      {
+        "id": 165053470834,
+        "name": "isolated",
+        "steps": [
+          "Check import and provider contracts without credentials",
+          "Test recovery to a transaction boundary and account access on private sockets",
+          "Compare test-only PDF specimens with customer exports"
+        ]
+      }
+    ]
+  },
+  ".github/workflows/customer-path.yml": {
+    "id": 53290112187,
+    "attempt": 1,
+    "jobs": [
+      {
+        "id": 165032404225,
+        "name": "dashboard (webkit)",
+        "steps": [
+          "Initialize containers",
+          "Check customer path and operator permissions on MySQL",
+          "Stop containers"
+        ]
+      },
+      {
+        "id": 165032404491,
+        "name": "dashboard (firefox)",
+        "steps": [
+          "Initialize containers",
+          "Check customer path and operator permissions on MySQL",
+          "Stop containers"
+        ]
+      },
+      {
+        "id": 165032404583,
+        "name": "dashboard (chromium)",
+        "steps": [
+          "Initialize containers",
+          "Check customer path and operator permissions on MySQL",
+          "Stop containers"
+        ]
+      }
+    ]
+  },
+  ".github/workflows/backlinks.yml": {
+    "id": 53290109013,
+    "attempt": 1,
+    "jobs": [
+      {
+        "id": 165032395622,
+        "name": "backlinks (firefox)",
+        "steps": [
+          "Initialize containers",
+          "Check backlink evidence and saved reports",
+          "Stop containers"
+        ]
+      },
+      {
+        "id": 165032396097,
+        "name": "backlinks (chrome)",
+        "steps": [
+          "Initialize containers",
+          "Verify shared retry and refusal handling",
+          "Check backlink evidence and saved reports",
+          "Stop containers"
+        ]
+      }
+    ]
+  },
+  ".github/workflows/journey32.yml": {
+    "id": 53290106149,
+    "attempt": 1,
+    "jobs": [
+      {
+        "id": 165032386675,
+        "name": "dashboard (chromium, ru)",
+        "steps": [
+          "Initialize containers",
+          "Check dashboard and service forms on MySQL",
+          "Stop containers"
+        ]
+      },
+      {
+        "id": 165032386886,
+        "name": "dashboard (webkit, en)",
+        "steps": [
+          "Initialize containers",
+          "Check dashboard and service forms on MySQL",
+          "Stop containers"
+        ]
+      },
+      {
+        "id": 165032386944,
+        "name": "dashboard (firefox, ru)",
+        "steps": [
+          "Initialize containers",
+          "Check dashboard and service forms on MySQL",
+          "Stop containers"
+        ]
+      },
+      {
+        "id": 165032386971,
+        "name": "dashboard (chromium, en)",
+        "steps": [
+          "Initialize containers",
+          "Check dashboard and service forms on MySQL",
+          "Stop containers"
+        ]
+      },
+      {
+        "id": 165032386974,
+        "name": "dashboard (chromium, ua)",
+        "steps": [
+          "Initialize containers",
+          "Check dashboard and service forms on MySQL",
+          "Stop containers"
+        ]
+      },
+      {
+        "id": 165032386986,
+        "name": "dashboard (webkit, ua)",
+        "steps": [
+          "Initialize containers",
+          "Check dashboard and service forms on MySQL",
+          "Stop containers"
+        ]
+      },
+      {
+        "id": 165032386989,
+        "name": "dashboard (webkit, ru)",
+        "steps": [
+          "Initialize containers",
+          "Check dashboard and service forms on MySQL",
+          "Stop containers"
+        ]
+      },
+      {
+        "id": 165032387006,
+        "name": "dashboard (firefox, en)",
+        "steps": [
+          "Initialize containers",
+          "Check dashboard and service forms on MySQL",
+          "Stop containers"
+        ]
+      },
+      {
+        "id": 165032387032,
+        "name": "dashboard (firefox, ua)",
+        "steps": [
+          "Initialize containers",
+          "Check dashboard and service forms on MySQL",
+          "Stop containers"
+        ]
+      }
+    ]
+  }
+}

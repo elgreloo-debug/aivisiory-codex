@@ -39,11 +39,15 @@ def user(address=email):
 binary=subprocess.check_output(['php','-r','echo PHP_BINARY;'],text=True)
 worker=['php','-d','sendmail_path='+binary+' '+str(ROOT/'tests/fixtures/php_mail_sink.php'),'scripts/mail_outbox.php','--send']
 mail_env=dict(os.environ,AIVISIORY_MAIL_TRANSPORT='php',AIVISIORY_MAIL_FROM='no-reply@example.invalid',PHP_MAIL_CAPTURE_DIR=private.name)
+def mail_order(paths):
+ # hrtime(true) filenames change length across powers of ten on young CI hosts.
+ return sorted(paths,key=lambda f:int(f.stem))
+assert [p.stem for p in mail_order(map(pathlib.Path,['10.eml','9.eml']))]==['9','10']
 def export_links():
  p=subprocess.run(worker,cwd=ROOT,env=mail_env,text=True,capture_output=True)
  assert p.returncode==0,p.stderr
  links=[]
- for file in sorted(pathlib.Path(private.name).glob('*.eml')):
+ for file in mail_order(pathlib.Path(private.name).glob('*.eml')):
   message=BytesParser(policy=policy.default).parsebytes(file.read_bytes())
   assert message['From'].addresses[0].addr_spec=='no-reply@example.invalid' and message['Subject']
   assert message.get_content_charset()=='utf-8'
@@ -126,9 +130,9 @@ try:
  for language,subject in [('ru','восстановление пароля'),('uk','відновлення пароля')]:
   php('$address='+json.dumps(email2)+';\\AIVisiory\\Account\\AccountLifecycle::request($db,$address,"reset","'+language+'");echo "true";')
   links=export_links()
-  captured=max(pathlib.Path(private.name).glob('*.eml'),key=lambda f:int(f.stem))
+  captured=mail_order(pathlib.Path(private.name).glob('*.eml'))[-1]
   decoded=BytesParser(policy=policy.default).parsebytes(captured.read_bytes())
-  check('localized PHP mail '+language,str(decoded['Subject'])=='AIVisiory — '+subject and links[-1][1].endswith('lang='+language))
+  check('localized PHP mail '+language,str(decoded['Subject'])=='AIVisiory — '+subject and links[-1][0]==email2 and links[-1][1].endswith('lang='+language))
  # A message from a previous key must not block the next customer's reset.
  before=len(export_links())
  bad_id=php('$db->prepare("INSERT INTO account_mail_outbox(user_id,payload_ciphertext,created_at) VALUES(?,?,UTC_TIMESTAMP())")->execute(['+str(u['id'])+',random_bytes(64)]);echo $db->lastInsertId();')
