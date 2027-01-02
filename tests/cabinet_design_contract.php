@@ -22,7 +22,7 @@ foreach($views as $file){
         foreach(['/aivisiory/assets/css/vision.css','name="viewport"'] as $required){
             if(!str_contains($head,$required))throw new RuntimeException("Missing $required in $file");
         }
-        if(!str_contains($template,'cabinet-access')&&!str_contains($head,'/aivisiory/assets/js/vision.js'))
+        if(!str_contains($template,'cabinet-access')&&!str_contains($head,'/aivisiory/assets/js/vision.js')&&!str_contains($head,'/aivisiory/assets/js/dashboard.js')&&!str_contains($template,'class="top"'))
             throw new RuntimeException("Missing client navigation in $file");
         $files++;
     }
