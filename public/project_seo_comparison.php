@@ -83,8 +83,18 @@ if(($_SERVER['REQUEST_METHOD']??'')==='GET'){
     $hasError=true;http_response_code(404);
    }
   }
-  if(($_GET['error']??null)==='1'&&http_response_code()===200)http_response_code(422);
-  echo ProjectComparisonView::render($projects,$pages,Security::csrfToken(),$locale,$projectId,$report,$hasError,$history,$previousReport,$grid,$snapshot,$pickGrid,$pickSnapshot,$canCompare);
+  $review=null;
+  $token=$_GET['review']??null;
+  if($reportId===null&&is_string($token)&&preg_match('/^[a-f0-9]{32}$/D',$token)){
+   $draft=$_SESSION['comparison_reviews'][$token]??null;
+   if($draft&&$draft['scope']===[$tenant,$user,$projectId]&&$draft['expires']>=time()){
+    $review=ComparisonPagePicker::review($db,$tenant,$projectId,$user,$draft['checks']);
+    unset($_SESSION['comparison_reviews'][$token]);
+    $hasError=false;
+   }
+  }
+  if($review===null&&($_GET['error']??null)==='1'&&http_response_code()===200)http_response_code(422);
+  echo ProjectComparisonView::render($projects,$pages,Security::csrfToken(),$locale,$projectId,$report,$hasError,$history,$previousReport,$grid,$snapshot,$pickGrid,$pickSnapshot,$canCompare,$review);
  }catch(InvalidArgumentException){http_response_code(400);exit;}
  catch(Throwable $e){
   if(Security::errorCode($e)===403){http_response_code(403);exit;}
@@ -115,13 +125,34 @@ try{
   if(!is_array($keywords)||!is_array($competitors))throw new InvalidArgumentException('INVALID_KEYWORDS');
   $result=\AIVisiory\Seo\ProjectScopedKeywordReport::attach($db,$report,$identity['tenant_id'],$project,$identity['user_id'],$target,$others,$keywords,$competitors);
  }else{
+  // Existing API clients may request current links. The cabinet pins every chosen check.
+  if(array_key_exists('comparison_checks',$_POST)){
+   if(!is_string($_POST['comparison_checks']))throw new InvalidArgumentException('INVALID_CHECK_SELECTION');
+   $pinned=[$target=>$check]+ComparisonPagePicker::selectedChecks($others,$_POST['comparison_checks']);
+  }
   $graph=\AIVisiory\Seo\ProjectLinkSnapshotRepository::graph($db,$identity['tenant_id'],$project,$identity['user_id'],array_merge([$target],$others));
   ComparisonPagePicker::assertCurrent($db,$identity['tenant_id'],$project,$identity['user_id'],$target,$check,$others,$graph['snapshot_provenance']['check_id_by_url_id']);
+  foreach($pinned??[] as $id=>$expected){
+   if(($graph['snapshot_provenance']['check_id_by_url_id'][$id]??null)!==$expected)
+    throw new DomainException('COMPARISON_PAGES_CHANGED');
+  }
   $result=\AIVisiory\Seo\ProjectGraphFactorIntegration::attach($report,$graph);
  }
  $stored=\AIVisiory\Seo\ProjectComparisonReportStore::save($db,$identity['tenant_id'],$project,$identity['user_id'],$target,$check,$mode,array_merge([$target],$others),$result);
  if(($_POST['response_format']??null)==='page'){header('Location: /aivisiory/project-seo-comparison?'.http_build_query(['project_id'=>$project,'lang'=>$_POST['lang'],'report_id'=>$stored['report_id']]),true,303);exit;}
  echo json_encode(['status'=>'LOCAL_PROJECT_COMPARISON','charged'=>false,'persisted'=>true,'report_id'=>$stored['report_id'],'replayed'=>$stored['replayed'],'report'=>$result],JSON_UNESCAPED_UNICODE|JSON_INVALID_UTF8_SUBSTITUTE|JSON_THROW_ON_ERROR);
 }catch(InvalidArgumentException|JsonException $e){$redirectPage();http_response_code(422);echo json_encode(['error'=>'INVALID_REQUEST']);}
-catch(DomainException $e){$redirectPage();http_response_code(422);echo json_encode(['error'=>'PROJECT_EVIDENCE_UNAVAILABLE']);}
+catch(DomainException $e){
+ if(isset($pinned)&&($_POST['response_format']??null)==='page'&&
+    in_array($e->getMessage(),['COMPARISON_PAGES_CHANGED','LINK_SNAPSHOT_NOT_FOUND_OR_FORBIDDEN'],true)){
+  // One-use draft per tab. Revalidate membership and resolve URLs from MySQL after the redirect.
+  $token=bin2hex(random_bytes(16));
+  $reviews=array_filter($_SESSION['comparison_reviews']??[],static fn($r)=>$r['expires']>=time());
+  $reviews[$token]=['scope'=>[$identity['tenant_id'],$identity['user_id'],$project],'expires'=>time()+300,'checks'=>$pinned];
+  $_SESSION['comparison_reviews']=array_slice($reviews,-5,null,true);
+  header('Location: /aivisiory/project-seo-comparison?'.http_build_query([
+   'project_id'=>$project,'lang'=>$_POST['lang'],'error'=>1,'review'=>$token]).'#comparison-review',true,303);
+  exit;
+ }
+ $redirectPage();http_response_code(422);echo json_encode(['error'=>'PROJECT_EVIDENCE_UNAVAILABLE']);}
 catch(Throwable $e){$redirectPage();$code=Security::errorCode($e);http_response_code($code===500?503:$code);echo json_encode(['error'=>$code===403?'FORBIDDEN':($code===401?'UNAUTHENTICATED':'COMPARISON_UNAVAILABLE')]);}

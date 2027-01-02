@@ -12,7 +12,12 @@
   const issue = document.getElementById('comparison-issue');
   const submit = form.querySelector('button[type="submit"]');
   const pages = new Map();
-  let goal = null;
+  let review = JSON.parse(form.dataset.review || 'null');
+  delete form.dataset.review;
+  let goal = review?.[0] || null;
+  for (const page of review?.slice(1) || []) {
+    if (page) pages.set(page.id,page);
+  }
   let changed = false;
 
   function read(row) {
@@ -31,10 +36,10 @@
     for (const row of grid.querySelectorAll('tbody tr[data-row-id]')) {
       const page = read(row);
       if (!page) continue;
-      if (!goal) goal = page;
+      if (!goal && !review) goal = page;
       const radio = row.querySelector('[data-pick-target]');
       const box = row.querySelector('[data-pick-page]');
-      radio.checked = goal.id === page.id;
+      radio.checked = goal?.id === page.id;
       radio.disabled = false;
       box.checked = pages.has(page.id);
       box.disabled = radio.checked;
@@ -47,6 +52,8 @@
     // The endpoint expects a JSON array of integers. Keep decimal IDs exact, even above 2^53.
     const ordered = [...pages.keys()].sort((a,b) => b.length - a.length || (a === b ? 0 : a < b ? 1 : -1));
     ids.value = '[' + ordered.join(',') + ']';
+    document.getElementById('comparison-checks').value =
+      '[' + ordered.map(id => pages.get(id).checkId).join(',') + ']';
     count.textContent = pages.size + ' / 25';
     // A grid response only changes the available rows. Rebuilding an unchanged
     // selection would detach the focused remove button during a slow request.
@@ -103,6 +110,8 @@
   // On 401/403 the shared grid clears its result without emitting an update.
   new MutationObserver(() => {
     if (grid.querySelector('[data-grid-count]')) return;
+    document.getElementById('comparison-review')?.remove();
+    review = null;
     pages.clear();
     goal = null;
     sync();

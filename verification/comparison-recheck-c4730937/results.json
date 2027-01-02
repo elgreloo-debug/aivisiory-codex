@@ -1,0 +1,63 @@
+{
+  "base": "c47309376046b6182601ecd8e382971caf5c2347",
+  "scope": "Отдельный сценарий comparison_picker_browser на временной MySQL с 204 URL. Успешная перепроверка дополнительного адреса между выбором и отправкой. Исходный прогон также имел отдельный сбой очистки тестовой таблицы, исправленный в сценарии. Сбои 503, 401 и 403 заданы локально в браузере. Повторный запрос, сортировка, поиск и отправка сравнения обращаются к локальному PHP и MySQL. Физический телефон и внешние сервисы не использованы.",
+  "sources": {
+    "public/project_seo_comparison.php": "ac501b42c66d975a8740844c758e4f0a36fea40e9a20946e77180c85b1da49e9",
+    "src/Seo/ComparisonPagePicker.php": "b887d637aefb94630963fb88363263d91b0d4fe9f7e7196ae0b995e9b5e48ebe",
+    "tests/integration/comparison_page_picker.php": "08fbe917c29983700644bdd1017a7a9096b89dc6cc3750bdf3aff753d03df7e9",
+    "public/assets/js/project-comparison.js": "3e8696d5358e8e6c4acabb85b83b9cd5d0e557ca6cef2f6661d83df4b3405746",
+    "public/assets/js/live-grid.js": "6db41dfab68364e47bdc7241fe784bc76500bdf9e26152a9c7dfa2f40f42517f",
+    "src/Dashboard/ProjectComparisonView.php": "b6466f6fa5245cde76a3562cff25262cc29695eb56353eabc0f7b9489aadb0bc",
+    "tests/integration/comparison_picker_browser.py": "1d712450fcc105117c3e5a47514e7fee282c7e82b5d1bbf5ffdb778ade7472f9",
+    "tests/integration/local_browser_fixture.py": "8e57d6a20c155cbdc83027d33f1abce375e93786947d2565dde15e434a257534"
+  },
+  "before": [
+    "AssertionError: ('chromium', 'ru', 'stale comparison persisted')",
+    "AssertionError: ('firefox', 'ru', 'stale comparison persisted')",
+    "AssertionError: ('webkit', 'ru', 'stale comparison persisted')"
+  ],
+  "after": {
+    "chromium": [
+      "PASS retry chromium ru 1440 503, selection, focus",
+      "PASS recheck chromium ru 1440",
+      "PASS removal and clearance chromium ru 401",
+      "PASS comparison picker ru 1440 204 URLs, target, stable selection, submit",
+      "PASS retry chromium uk 390 503, selection, focus",
+      "PASS recheck chromium uk 390",
+      "PASS removal and clearance chromium uk 403",
+      "PASS comparison picker uk 390 204 URLs, target, stable selection, submit",
+      "PASS retry chromium en 320 503, selection, focus",
+      "PASS recheck chromium en 320",
+      "PASS removal and clearance chromium en 403",
+      "PASS comparison picker en 320 204 URLs, target, stable selection, submit"
+    ],
+    "firefox": [
+      "PASS retry firefox ru 1440 503, selection, focus",
+      "PASS recheck firefox ru 1440",
+      "PASS removal and clearance firefox ru 401",
+      "PASS comparison picker ru 1440 204 URLs, target, stable selection, submit",
+      "PASS retry firefox uk 390 503, selection, focus",
+      "PASS recheck firefox uk 390",
+      "PASS removal and clearance firefox uk 403",
+      "PASS comparison picker uk 390 204 URLs, target, stable selection, submit",
+      "PASS retry firefox en 320 503, selection, focus",
+      "PASS recheck firefox en 320",
+      "PASS removal and clearance firefox en 403",
+      "PASS comparison picker en 320 204 URLs, target, stable selection, submit"
+    ],
+    "webkit": [
+      "PASS retry webkit ru 1440 503, selection, focus",
+      "PASS recheck webkit ru 1440",
+      "PASS removal and clearance webkit ru 401",
+      "PASS comparison picker ru 1440 204 URLs, target, stable selection, submit",
+      "PASS retry webkit uk 390 503, selection, focus",
+      "PASS recheck webkit uk 390",
+      "PASS removal and clearance webkit uk 403",
+      "PASS comparison picker uk 390 204 URLs, target, stable selection, submit",
+      "PASS retry webkit en 320 503, selection, focus",
+      "PASS recheck webkit en 320",
+      "PASS removal and clearance webkit en 403",
+      "PASS comparison picker en 320 204 URLs, target, stable selection, submit"
+    ]
+  }
+}

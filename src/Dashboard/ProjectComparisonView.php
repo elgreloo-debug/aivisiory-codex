@@ -92,7 +92,7 @@ final class ProjectComparisonView {
  }
 
  /** Keep the POST controls outside both GET forms. Search and paging must never send drafts or CSRF values. */
- private static function picker(array $pages,Grid $grid,int $projectId,?int $reportId,?int $snapshot,string $csrf,array $d):string {
+ private static function picker(array $pages,Grid $grid,int $projectId,?int $reportId,?int $snapshot,string $csrf,array $d,?array $review):string {
   $locale=$grid->language();
   [$title,$guide,$remove,$refresh,$noScript,$back]=match($locale){
    'en'=>['Choose pages','Only pages with links from their latest successful check appear here. Run a new analysis if a page is missing. Search keeps your selections.',
@@ -104,12 +104,13 @@ final class ProjectComparisonView {
   };
   $e=static fn(string $s):string=>htmlspecialchars($s,ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8');
   return '<div id="comparison-picker"><h2>'.$title.'</h2><p>'.$guide.'</p>'
-   .'<form method="post" action="/aivisiory/project-seo-comparison" id="project-comparison-form" data-remove="'.$remove
+   .'<form method="post" action="/aivisiory/project-seo-comparison" id="project-comparison-form" data-review="'.$e(json_encode($review,JSON_THROW_ON_ERROR)).'" data-remove="'.$remove
    .'" data-max-message="'.$e($d['select_many']).'" data-min-message="'.$e($d['select_one']).'" data-changed="'.$refresh.'">'
    .'<input type="hidden" name="csrf" value="'.$e($csrf).'"><input type="hidden" name="project_id" value="'.$projectId.'">'
    .'<input type="hidden" name="lang" value="'.$locale.'"><input type="hidden" name="mode" value="links">'
    .'<input type="hidden" name="response_format" value="page">'
    .'<input type="hidden" name="url_id" id="comparison-target" value="">'
+   .'<input type="hidden" name="comparison_checks" id="comparison-checks" value="[]">'
    .'<input type="hidden" name="comparison_ids" id="comparison-ids" value="[]">'
    .'<input type="hidden" name="check_id" id="comparison-check-id" value="">'
    .'<div id="comparison-selection"><p><strong>'.$e($d['target']).'</strong> · <span id="comparison-current" aria-live="polite">—</span></p>'
@@ -121,7 +122,7 @@ final class ProjectComparisonView {
    .'<a href="#comparison-selection">'.$back.'</a><script src="/aivisiory/assets/js/project-comparison.js" defer></script></div>';
  }
 
- public static function render(array $projects,array $pages,string $csrf,string $locale,int $projectId,?array $report=null,bool $hasError=false,array $history=[],?array $previousReport=null,?Grid $grid=null,?int $snapshot=null,?Grid $pickGrid=null,?int $pickSnapshot=null,?bool $canCompare=null):string {
+ public static function render(array $projects,array $pages,string $csrf,string $locale,int $projectId,?array $report=null,bool $hasError=false,array $history=[],?array $previousReport=null,?Grid $grid=null,?int $snapshot=null,?Grid $pickGrid=null,?int $pickSnapshot=null,?bool $canCompare=null,?array $review=null):string {
   if(!in_array($locale,['en','ru','uk'],true))$locale='ru';
   $d=[
    'en'=>['title'=>'Internal link comparison','intro'=>'Compare saved page link snapshots inside this project. Results are limited to the selected pages.','project'=>'Project','target'=>'Page to analyze','comparison'=>'Compare with pages','submit'=>'Analyze selected pages','need_pages'=>'Run or repeat an analysis of at least two pages. Each page needs links saved by its latest check.','limit'=>'Select one to twenty-five other pages. This local analysis does not charge your balance.','select_one'=>'Select at least one other page.','select_many'=>'Select no more than 25 pages.','saved'=>'Saved comparison','reopen'=>'Open saved report','report_id'=>'Report ID','change'=>'Change since previous comparison','previous'=>'Previous','current'=>'Current','a19'=>'Orphan pages — selected sample','incoming'=>'Incoming internal links in sample','captured'=>'Link snapshots captured','sitewide'=>'A zero count applies only to the selected pages; it does not prove a site-wide orphan.','findings'=>'Evidence and recommendations','none'=>'No actionable recommendation was generated from this comparison.','back'=>'Dashboard','workspace'=>'Analysis workspace','source'=>'Source','scope'=>'Scope','error'=>'This request could not be completed. Refresh the page and try again.'],
@@ -131,8 +132,27 @@ final class ProjectComparisonView {
   $e=static fn(mixed $v):string=>htmlspecialchars((string)$v,ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8');
   $projectOptions='';foreach($projects as $p){$id=(int)($p['id']??0);if($id<1)continue;$projectOptions.='<option value="'.$id.'"'.($id===$projectId?' selected':'').'>'.$e($p['hostname']??'').'</option>';}
   $canCompare??=count($pages)>=2;
-  $form=$canCompare?self::picker($pages,$pickGrid??self::pickerGrid([],$locale),$projectId,$report['id']??null,$pickSnapshot,$csrf,$d)
+  $form=$canCompare?self::picker($pages,$pickGrid??self::pickerGrid([],$locale),$projectId,$report['id']??null,$pickSnapshot,$csrf,$d,$review)
    :'<p class="notice">'.$e($d['need_pages']).'</p>';
+  if($review!==null){
+   [$notice,$missing,$targetMissing]=match($locale){
+    'ru'=>['Проверки изменились. Сравнение не сохранено. Проверьте выбор и подтвердите его ещё раз.',
+        'Исключены недоступные страницы','Выберите основную страницу заново.'],
+    'uk'=>['Перевірки змінилися. Порівняння не збережено. Перегляньте вибір і підтвердьте його ще раз.',
+        'Вилучено недоступні сторінки','Виберіть основну сторінку знову.'],
+    'en'=>['Checks changed. The comparison was not saved. Review your selection and confirm again.',
+        'Unavailable pages removed','Choose a new target page.']
+   };
+   $removed=0;
+   $updates='';
+   foreach($review as $entry){
+    if(!$entry)$removed++;
+    elseif($entry['updated'])$updates.='<li class="comparison-url">'.$e($entry['url']).' · #'.$e($entry['checkId']).'</li>';
+   }
+   $form='<div class="notice" id="comparison-review" role="alert" tabindex="-1"><strong>'.$notice.'</strong>'.
+       ($updates?'<ul>'.$updates.'</ul>':'').($removed?'<p>'.$missing.' · '.$removed.'</p>':'').
+       (!$review[0]?'<p>'.$targetMissing.'</p>':'').'</div>'.$form;
+  }
   $saved='';
   $openForm=$projectId>0?'<form method="get" action="/aivisiory/project-seo-comparison"><input type="hidden" name="project_id" value="'.$projectId.'"><input type="hidden" name="lang" value="'.$locale.'"><label for="comparison-report-id">'.$e($d['report_id']).'</label><input id="comparison-report-id" type="number" name="report_id" min="1" required><button type="submit">'.$e($d['reopen']).'</button></form>':'';
   $historyHtml=self::historyTable($history,$grid??self::historyGrid([],$locale),$projectId,$report['id']??null,$snapshot);

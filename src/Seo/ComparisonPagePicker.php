@@ -54,6 +54,35 @@ final class ComparisonPagePicker
         return $q->fetchAll(\PDO::FETCH_ASSOC);
     }
 
+    /** Never silently replace an additional page's pinned check with a newer one. */
+    public static function selectedChecks(array $others, string $json):array
+    {
+        $versions=json_decode($json,false,3,JSON_THROW_ON_ERROR);
+        if(!is_array($versions)||count($versions)!==count($others))
+            throw new \InvalidArgumentException('INVALID_CHECK_SELECTION');
+        foreach($versions as $version)
+            if(!is_int($version)||$version<1)throw new \InvalidArgumentException('INVALID_CHECK_SELECTION');
+        return array_combine($others,$versions);
+    }
+
+    /** Resolve the draft again under current membership. No saved URLs or report content in session. */
+    public static function review(\PDO $db,int $tenant,int $project,int $user,array $checks):array
+    {
+        $ids=array_keys($checks);
+        if(count($ids)<2||count($ids)>26)throw new \InvalidArgumentException('INVALID_SELECTION');
+        $marks=implode(',',array_fill(0,count($ids),'?'));
+        $q=$db->prepare('SELECT pu.id,pu.url,c.id AS check_id '.self::SCOPE." AND pu.id IN ($marks)");
+        $q->execute([$user,$tenant,$project,...$ids]);
+        $current=$q->fetchAll(\PDO::FETCH_UNIQUE|\PDO::FETCH_ASSOC);
+        $pages=[];
+        foreach($checks as $id=>$check){
+            $row=$current[$id]??null;
+            $pages[]=$row?['id'=>(string)$id,'url'=>$row['url'],'checkId'=>(string)$row['check_id'],
+                'updated'=>$check!==(int)$row['check_id']]:null;
+        }
+        return $pages;
+    }
+
     /** Recheck every selected URL, including URLs no longer present in the visible page. */
     public static function assertCurrent(\PDO $db,int $tenant,int $project,int $user,int $target,int $check,array $others,?array $capturedChecks=null):void
     {

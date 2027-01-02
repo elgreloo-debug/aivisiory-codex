@@ -42,13 +42,25 @@ seed = r"""
  $invalidate=static function(int $index)use($check,$ids,$f,$project):void{
    $check->execute([$f->tenant,$project,$ids[$index],$f->user,404,json_encode(['source'=>'HTTP_STATUS_ONLY','http_status'=>404])]);
  };
+ $renew=static function()use($check,$ids,$f,$project,$home,$db):void{
+   $url=$home.'catalogue/filters-001/';
+   $check->execute([$f->tenant,$project,$ids[1],$f->user,200,json_encode(['source'=>'LIVE_HTML','url'=>$url,'http_status'=>200,'issues'=>0,'passed'=>1,'checks'=>[]])]);
+   $latest=(int)$db->lastInsertId();
+   $db->prepare('UPDATE seo_page_link_snapshots SET check_id=?,captured_at=UTC_TIMESTAMP() WHERE tenant_id=? AND project_id=? AND url_id=?')
+      ->execute([$latest,$f->tenant,$project,$ids[1]]);
+ };
  $invalidate(204);
  $db->commit();
 """
 setup = fixture.replace('// CLI_FIXTURE_SETUP', seed).replace('$sid,$csrf,$f->projects[0]', '$sid,$ids,$checks,$project')
+setup = setup.replace("foreach(['service_import_sessions','large_datasets','service_runs']",
+                      "foreach(['project_comparison_reports','seo_page_link_snapshots','seo_page_checks','project_urls']")
 setup = setup.replace("foreach(['service_import_sessions','service_runs']",
                       "foreach(['project_comparison_reports','seo_page_link_snapshots','seo_page_checks','project_urls']")
-setup = setup.replace('  $counts=[];', '  $invalidate(203);$counts=[];')
+setup = setup.replace('while(fgets(STDIN)!==false)', 'while(($command=fgets(STDIN))!==false)')
+setup = setup.replace('  $counts=[];', '''  if(trim($command)==="invalidate")$invalidate(203);
+  if(trim($command)==="renew")$renew();
+  $counts=[];''')
 
 
 def visit(lang, width):
@@ -66,7 +78,7 @@ def visit(lang, width):
     more = grid.locator('button[data-grid-more]')
     expect(rows).to_have_count(20)
     expect(result).to_have_attribute('data-total', '204')
-    expect(target).to_have_value(str(ids[203]))
+    expect(target).to_have_value(rows.first.get_attribute('data-row-id'))
     assert 'filters-204' not in grid.inner_text()
     expect(rows.first.locator('[data-pick-page]')).to_be_disabled()
     assert p.evaluate('document.documentElement.scrollWidth <= innerWidth')
@@ -147,16 +159,41 @@ def visit(lang, width):
         assert len(json.loads(pages.input_value()))==25 and ids[25] in json.loads(pages.input_value())
         expect(issue).to_have_text('')
         assert p.locator('#project-comparison-form').evaluate('f=>f.checkValidity()')
+    # A successful recheck while the picker is open must not silently substitute
+    # newer link evidence for a selected secondary page.
+    previous = pages.input_value()
+    proc.stdin.write('renew\n')
+    proc.stdin.flush()
+    count_before = json.loads(proc.stdout.readline())[0]
+    with p.expect_navigation():
+        p.locator('#project-comparison-form button[type=submit]').click()
+    proc.stdin.write('count\n')
+    proc.stdin.flush()
+    assert json.loads(proc.stdout.readline())[0] == count_before, (engine,lang,'stale comparison persisted')
+    expect(target).to_have_value(str(ids[0]))
+    expect(pages).to_have_value(previous)
+    expect(p.locator('#comparison-review')).to_be_visible()
+    notice = p.locator('#comparison-review')
+    expect(notice).to_contain_text({'ru':'Сравнение не сохранено','uk':'Порівняння не збережено','en':'comparison was not saved'}[lang])
+    expect(notice).to_contain_text('filters-001')
+    assert p.evaluate('document.documentElement.scrollWidth <= innerWidth + 1')
+    again = p.request.get(p.url.split('#')[0])
+    assert again.status == 422 and 'id="comparison-review"' not in again.text()
+    again.dispose()
+    print('PASS recheck',engine,lang,width,flush=True)
     if lang=='en':
         proc.stdin.write('invalidate\n')
         proc.stdin.flush()
         json.loads(proc.stdout.readline())
-    with p.expect_response(lambda r:r.url==path and r.request.method=='POST') as submit:
+    with p.expect_navigation(), p.expect_response(lambda r:r.url==path and r.request.method=='POST') as submit:
         p.locator('#project-comparison-form button[type=submit]').click()
     assert submit.value.status==303
     query = parse_qs(urlsplit(submit.value.headers['location']).query)
     if lang=='en':
         assert query.get('error')==['1'] and 'report_id' not in query
+        expect(notice).to_contain_text('Unavailable pages removed · 1')
+        expect(target).to_have_value(str(ids[0]))
+        expect(pages).to_have_value(f'[{ids[1]}]')
     else:
         assert int(query['report_id'][0])>0
         expect(p.locator('#comparison-result')).to_be_visible()

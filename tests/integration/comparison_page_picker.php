@@ -116,6 +116,12 @@ try {
         try{View::pickerGrid($args,'en');throw new RuntimeException('Accepted invalid picker input');}
         catch(InvalidArgumentException){}
     }
+    checkPicker(Picker::selectedChecks([$ids[3],$ids[1]],'[9007199254740993,1]')===
+        [$ids[3]=>9007199254740993,$ids[1]=>1],'Exact ordered check IDs');
+    foreach(['[]','[1,2]','[1.5]','["2"]','[0]','[-1]','[true]','{"0":1}'] as $badVersion)
+        denyPicker(fn()=>Picker::selectedChecks([$ids[3]],$badVersion),'INVALID_CHECK_SELECTION');
+    $draft=Picker::review($db,$t,$project,$u,[$foreign=>1,$ids[3]=>$checkIds[3]]);
+    checkPicker($draft[0]===null&&$draft[1]['id']===(string)$ids[3]&&!$draft[1]['updated'],'Scoped draft');
     $validate=fn(array $others)=>Picker::assertCurrent($db,$t,$project,$u,$ids[0],$checkIds[0],$others);
     $validate(array_slice($ids,1,25));
     foreach([...array_values($bad),$foreign] as $id)denyPicker(fn()=>$validate([$id]),'COMPARISON_PAGES_CHANGED');
@@ -140,6 +146,8 @@ try {
     Picker::assertCurrent($db,$t,$project,$u,$ids[0],$checkIds[0],[$ids[3]],$captured);
     $nextCapture=$record($project,$ids[3],$urls[3]);
     $store($nextCapture,[]);
+    $draft=Picker::review($db,$t,$project,$u,$captured);
+    checkPicker(!$draft[0]['updated']&&$draft[1]['updated']&&$draft[1]['checkId']===(string)$nextCapture,'Review current check');
     denyPicker(fn()=>$store($repeat,[$urls[0]]),'LINK_SNAPSHOT_WRITE_NOT_CONFIRMED');
     denyPicker(fn()=>Picker::assertCurrent($db,$t,$project,$u,$ids[0],$checkIds[0],[$ids[3]],$captured),'COMPARISON_PAGES_CHANGED');
     $graph=$readGraph();
