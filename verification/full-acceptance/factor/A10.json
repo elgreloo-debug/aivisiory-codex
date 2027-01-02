@@ -1,15 +1,15 @@
 {
     "object": "factor/A10",
-    "reviewer": "Codex · повторная проверка после восстановления отчёта и фильтров при входе",
-    "sha": "b15e177746ebb36005f00971848798d927147942",
+    "reviewer": "Codex · повторная проверка A10, A12 и A13 после защиты от копирования пустого плана",
+    "sha": "00133dfcf36f6375121440ff06e51f3f0d808f39",
     "ci": {
-        "sha": "b15e177746ebb36005f00971848798d927147942",
+        "sha": "00133dfcf36f6375121440ff06e51f3f0d808f39",
         "status": "PASS",
-        "evidence": "verification/rechecks/b15e177746ebb36005f00971848798d927147942.json"
+        "evidence": "verification/rechecks/00133dfcf36f6375121440ff06e51f3f0d808f39.json"
     },
     "sources": {
+        "public/assets/js/analysis-workspace.js": "65e28f8af5296917ff6aaf8b812e80015def77cab8339295a49d46c8bd626ab9",
         "public/assets/js/session-tabs.js": "a3964b9a1dc3c65a4985c3dfaad7edd9e0187bdfb6056e0063455249343b662c",
-        "public/assets/js/analysis-workspace.js": "a6fc5638fd9660db7d22468b53bdf5fdd65d7421b05b72b304347b677c1d1f84",
         "src/Account/AccountPage.php": "853228a6954d4d056d0ccb22c8ef8a81bf645399a41e4578c897a8f8057cef12",
         "public/assets/js/service-workbench.js": "ecf1db8ac2ddf2a8865ef0dc5cd613a1b8c2200ab3f3adcae94e1bdace565e01",
         "public/assets/js/page-set.js": "81e28a51a9241bbef268bc2cafd4bb628f5ce690320f06f0a20dfd2044dcfdb3",
@@ -109,27 +109,28 @@
         "verification/rechecks/95d9cdde168955a6c9659e66db563bc897e500eb.json": "b117caa2aa85784bb0b0726d6c83aeb0cab5276c57a02e8bdef3f7e45c959f8c",
         "verification/rechecks/4bb39a64343e069a6ff739e7d895e6d7a79e35a3.json": "62b0dc229a088470af9b642f54ac9b40a1e58fdd040e34ce6ac5539a5bdb69ec",
         "verification/rechecks/3694a41d861ef961f92463ea0ca48f68122c0638.json": "46169c847f560d06be1332e82e07730b4aec06edcd0c2b4ffb8ab1a85029cb2f",
-        "verification/rechecks/b15e177746ebb36005f00971848798d927147942.json": "f8a1e5142d6cd10702426353a745f2c8f5bc4f623d195ee1f98c72c99fa889a3"
+        "verification/rechecks/b15e177746ebb36005f00971848798d927147942.json": "f8a1e5142d6cd10702426353a745f2c8f5bc4f623d195ee1f98c72c99fa889a3",
+        "verification/rechecks/00133dfcf36f6375121440ff06e51f3f0d808f39.json": "14e919e2baeb704de1d54a3f9a404e98af69aa3b7261747eccdd6b731e9bf775"
     },
     "gates": {
         "specification": {
             "status": "PASS",
-            "evidence": "verification/rechecks/b15e177746ebb36005f00971848798d927147942.json",
+            "evidence": "verification/rechecks/00133dfcf36f6375121440ff06e51f3f0d808f39.json",
             "recheck_group": "verification/address-return-20261218/acceptance.md"
         },
         "source_contract": {
             "status": "PASS",
-            "evidence": "verification/rechecks/b15e177746ebb36005f00971848798d927147942.json",
+            "evidence": "verification/rechecks/00133dfcf36f6375121440ff06e51f3f0d808f39.json",
             "recheck_group": "verification/address-return-20261218/acceptance.md"
         },
         "algorithm_and_counterexamples": {
             "status": "PASS",
-            "evidence": "verification/rechecks/b15e177746ebb36005f00971848798d927147942.json",
+            "evidence": "verification/rechecks/00133dfcf36f6375121440ff06e51f3f0d808f39.json",
             "recheck_group": "verification/address-return-20261218/review.json"
         },
         "recommendation_ui_pdf_reanalysis": {
             "status": "PASS",
-            "evidence": "verification/rechecks/b15e177746ebb36005f00971848798d927147942.json",
+            "evidence": "verification/rechecks/00133dfcf36f6375121440ff06e51f3f0d808f39.json",
             "recheck_group": "verification/address-return-20261218/review.json"
         }
     }

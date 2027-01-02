@@ -1,0 +1,82 @@
+{
+    "target": "00133dfcf36f6375121440ff06e51f3f0d808f39",
+    "affected": {
+        "factor": 3,
+        "service": 0,
+        "gates": 12
+    },
+    "changed_sources": {
+        "public/assets/js/analysis-workspace.js": 3
+    },
+    "objects_by_source": {
+        "public/assets/js/analysis-workspace.js": [
+            "factor/A10",
+            "factor/A12",
+            "factor/A13"
+        ]
+    },
+    "blocked": [],
+    "reviewer": "Codex · повторная проверка A10, A12 и A13 после защиты от копирования пустого плана",
+    "jobs": {
+        "verification/address-return-20261218/acceptance.md": {
+            "coverage": {
+                "factor/A10": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/A12": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/A13": [
+                    "specification",
+                    "source_contract"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/customer-path.yml": 53271739893,
+                ".github/workflows/decline-pdf.yml": 53271749255,
+                ".github/workflows/journey32.yml": 53271744564,
+                ".github/workflows/mobile-webkit.yml": 53271746647,
+                ".github/workflows/services32.yml": 53271742357
+            },
+            "results": {
+                "positive": "В tests/address_factors.php сверены девять примеров адресов, включая HTTPS без пути, повторяющиеся параметры и фрагмент. Сверены схема, длины пути и запроса.",
+                "negative": "Проверены 11 недопустимых значений, несовпадение адреса и неверный источник. Для неполного сетевого отчёта скрытая кнопка копирования не передала пустую строку в тестовый буфер.",
+                "integration": "Сверены шесть пар HTML и PDF на трёх языках. На локальной MySQL выполнено 18 проверок кнопки на заполненном и пустом планах в Chromium, WebKit и Firefox. Для заполненного плана проверена длина записи. Системный буфер и физический iPhone не проверялись."
+            },
+            "sources": []
+        },
+        "verification/address-return-20261218/review.json": {
+            "coverage": {
+                "factor/A10": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/A12": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/A13": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/customer-path.yml": 53271739893,
+                ".github/workflows/decline-pdf.yml": 53271749255,
+                ".github/workflows/journey32.yml": 53271744564,
+                ".github/workflows/mobile-webkit.yml": 53271746647,
+                ".github/workflows/services32.yml": 53271742357
+            },
+            "results": {
+                "positive": "В tests/address_factors.php сверены девять примеров адресов, включая HTTPS без пути, повторяющиеся параметры и фрагмент. Сверены схема, длины пути и запроса.",
+                "negative": "Проверены 11 недопустимых значений, несовпадение адреса и неверный источник. Для неполного сетевого отчёта скрытая кнопка копирования не передала пустую строку в тестовый буфер.",
+                "integration": "Сверены шесть пар HTML и PDF на трёх языках. На локальной MySQL выполнено 18 проверок кнопки на заполненном и пустом планах в Chromium, WebKit и Firefox. Для заполненного плана проверена длина записи. Системный буфер и физический iPhone не проверялись."
+            },
+            "sources": []
+        }
+    }
+}
