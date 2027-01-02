@@ -15,7 +15,9 @@ from browserstack.local import Local
 from selenium import webdriver
 from selenium.webdriver.remote.client_config import ClientConfig
 from selenium.webdriver.common.by import By
-from selenium.webdriver.support.ui import WebDriverWait, Select
+from selenium.webdriver.support.ui import WebDriverWait
+from selenium.webdriver.common.actions.action_builder import ActionBuilder
+from selenium.webdriver.common.actions.pointer_input import PointerInput
 from catalog import api, devices, OUT, record
 
 BASE='http://bs-local.com:8123/aivisiory'
@@ -114,31 +116,48 @@ def exercise(driver,login,paths):
     find=lambda css: driver.find_element(By.CSS_SELECTOR,css)
     js=driver.execute_script
     driver.set_page_load_timeout(45)
-    driver.get(dict(paths)['dashboard']+'&lang=ru')
-    wait.until(lambda d: urlsplit(d.current_url).path=='/aivisiory/login')
+    for lang in ('ua','en','ru'):
+        driver.get(dict(paths)['dashboard']+'&lang='+lang)
+        wait.until(lambda d: urlsplit(d.current_url).path=='/aivisiory/login')
+        require(js('return document.documentElement.lang')==('uk' if lang=='ua' else lang),'login language')
+        screenshot(driver,lang+'-login')
     save('guest denied',status='PASS')
     screenshot(driver,'guest')
     email=find('input[name=email]')
     height=js('return visualViewport.height')
-    email.click()
+    try:
+        tap=ActionBuilder(driver,mouse=PointerInput('touch','finger'))
+        tap.pointer_action.move_to(email).click()
+        tap.perform()
+    except Exception as error:
+        save('touch',status='UNAVAILABLE',error=type(error).__name__)
+    if not js('return document.activeElement===arguments[0]',email):
+        email.click()
     time.sleep(.8)
-    reduced=js('return visualViewport.height')<height-90
+    after=js('return visualViewport.height')
+    reduced=after<height-90
     require(js('return document.activeElement===arguments[0]',email),'email focus')
     screenshot(driver,'keyboard')
-    save('keyboard viewport',status='OBSERVED' if reduced else 'UNCONFIRMED')
+    save('keyboard viewport',before=height,after=after,status='OBSERVED' if reduced else 'UNCONFIRMED')
     email.send_keys(login[0])
     find('input[name=password]').send_keys(login[1])
     find('form:has(input[name=password]) button[type=submit]').click()
     wait.until(lambda d: d.find_elements(By.CSS_SELECTOR,'#vision-menu'))
     save('login',status='PASS')
     failed=[]
+    if os.getenv('AV_FOCUSED')=='yes':
+        paths=[p for p in paths if p[0] in ('dashboard','analysis-workspace','project-effectiveness','page-check-history','page_report')]
+        save('scope',status='FOCUSED')
     for lang in ('ru','ua','en'):
         for key,url in paths:
             name=lang+'-'+key
             try:
                 if key in ('project-effectiveness','page-check-history'):
-                    ok=driver.execute_async_script("""const done=arguments[1];fetch(arguments[0]).then(async r=>
-                        done(r.ok && (await r.json()) instanceof Object)).catch(()=>done(false))""",url+'&lang='+lang)
+                    js("""window.routeResult=null;fetch(arguments[0]).then(async r=>{
+                      window.routeResult=r.ok && (await r.json()) instanceof Object;
+                    }).catch(()=>{window.routeResult=false})""",url+'&lang='+lang)
+                    wait.until(lambda d:js('return typeof window.routeResult==="boolean"'))
+                    ok=js('return window.routeResult')
                     require(ok,'JSON')
                 else:
                     driver.get(url+'&lang='+lang)
@@ -160,11 +179,23 @@ def exercise(driver,login,paths):
                         target.click()
                         wait.until(lambda d:d.find_elements(By.ID,'service-select'))
                     if key=='analysis-workspace':
-                        picker=Select(find('#service-select'))
-                        picker.select_by_value('schema')
-                        require(picker.first_selected_option.get_attribute('value')=='schema','service choice')
-                        js("document.querySelector('#service-pages-shared').open=true")
+                        find('.v-toggle').click()
+                        if not js("return document.querySelector('#client-services').open"):
+                            find('#client-services > summary').click()
+                        selector='#client-services a[data-key="schema"]'
+                        wait.until(lambda d:d.find_elements(By.CSS_SELECTOR,selector))
+                        ids=js("""return [...document.querySelectorAll('#client-services a[data-key]')].map(a=>a.dataset.key)""")
+                        require({s['id'] for s in json.loads(Path('config/services.json').read_text())}<=set(ids),'directory')
+                        group=find(selector).find_element(By.XPATH,'./ancestor::details[1]')
+                        if not group.get_property('open'):
+                            group.find_element(By.CSS_SELECTOR,'summary').click()
+                        find(selector).click()
+                        wait.until(lambda d:find('#service-select').get_property('value')=='schema')
+                        wait.until(lambda d:d.find_elements(By.ID,'service-pages-shared'))
+                        if not js("return document.querySelector('#service-pages-shared').open"):
+                            find('#service-pages-shared summary').click()
                         wait.until(lambda d:d.find_elements(By.CSS_SELECTOR,'#service-pages-shared li'))
+                        screenshot(driver,name+'-schema')
                     if key=='page_report':
                         js('window.scrollTo(0,700)')
                         wait.until(lambda d:js('return scrollY>300'))
@@ -172,10 +203,11 @@ def exercise(driver,login,paths):
                 save(name,status='PASS')
             except Exception as exc:
                 failed.append(name)
-                save(name,status='FAIL',error=type(exc).__name__)
+                save(name,status='FAIL',error=type(exc).__name__,line=exc.__traceback__.tb_lineno)
                 screenshot(driver,name+'-failed')
     require(not failed,'failed routes')
-    require(reduced,'keyboard not confirmed')
+    if not reduced:
+        save('keyboard needs manual inspection',status='MANUAL_REQUIRED')
 
 def run():
     device,ios=os.environ['DEVICE'],os.environ['IOS']
@@ -206,7 +238,7 @@ def run():
                 save('Session ID '+sid,status='CREATED')
                 verify_session(api('sessions/'+sid+'.json')['automation_session'],sid,device,ios)
                 exercise(driver,login,paths)
-                passed=True
+                passed=not any(c['status']=='MANUAL_REQUIRED' for c in checks)
             except Exception:
                 try:
                     screenshot(driver,'stopped')
@@ -236,4 +268,6 @@ if __name__=='__main__':
         save('run',status='INCOMPLETE',error=type(exc).__name__,line=__import__('traceback').extract_tb(exc.__traceback__)[-1].lineno,
              reason=str(exc) if type(exc) is ValueError and str(exc) in ('session device','session iOS','session Safari','keyboard not confirmed','failed routes','email focus') else 'see step log')
         sys.exit(1)
-    save('run',status='PASS')
+    save('run',status='MANUAL_REQUIRED' if any(c['status']=='MANUAL_REQUIRED' for c in checks) else 'PASS')
+    if checks[-1]['status']!='PASS':
+        sys.exit(2)

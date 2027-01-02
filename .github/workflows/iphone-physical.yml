@@ -80,6 +80,7 @@ jobs:
           python3 -m venv "$RUNNER_TEMP/automate"
           "$RUNNER_TEMP/automate/bin/pip" install selenium==4.38.0 browserstack-local==1.2.16
           php scripts/migrate.php --apply > "$RUNNER_TEMP/migrate.log"
+          "$RUNNER_TEMP/automate/bin/python" -B tests/physical/test_catalog.py
           "$RUNNER_TEMP/automate/bin/python" -B tests/physical/check_fixture.py
       - name: Test local cabinet through BrowserStack Local
         timeout-minutes: 18

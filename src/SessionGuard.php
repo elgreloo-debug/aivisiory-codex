@@ -11,7 +11,9 @@ final class SessionGuard {
  }
  public static function pageFailure(\Throwable $error,mixed $locale):never {
   if(Security::errorCode($error)===401){
-   header('Location: /aivisiory/login',true,303);
+   // Forward only a supported language. Keep project IDs and return paths private.
+   $lang=match($locale){'ru'=>'ru','uk','ua'=>'uk','en'=>'en',default=>null};
+   header('Location: /aivisiory/login'.($lang===null?'':'?lang='.$lang),true,303);
    exit;
   }
   http_response_code(503);

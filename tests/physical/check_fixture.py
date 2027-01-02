@@ -7,6 +7,10 @@ import re,json
 local='http://127.0.0.1:8123/aivisiory'
 with fixture() as ((email,password),paths):
     client=build_opener(HTTPCookieProcessor(CookieJar()))
+    for lang,expected in [('ua','uk'),('uk','uk'),('ru','ru'),('en','en'),('xx','en')]:
+        with client.open(local+'/dashboard?lang='+lang+'&project_id=12345') as response:
+            require('/login' in response.geturl() and 'project_id' not in response.geturl(),'guest redirect')
+            require(('<html lang="'+expected+'"').encode() in response.read(),'login language '+lang)
     with client.open(local+'/login') as response:
         csrf=re.search(rb'name="csrf" value="([^"]+)"',response.read())[1].decode()
     with client.open(local+'/login',urlencode(dict(email=email,password=password,csrf=csrf,lang='ru')).encode()) as response:
