@@ -7,7 +7,9 @@ import os
 if not __debug__: raise RuntimeError('Assertions required')
 src=Path('public/assets/js/service-workbench.js').read_text()
 parts=[line for line in src.splitlines() if line.startswith((' const errors=', ' const numericErrors=', ' function clearFieldError',' const show=', ' const fail='))]
-script=src[src.index(' const analysisLimits='):src.index(' const errors=')]+'\n'.join(parts)
+field_errors=src[src.index(' function fieldErrorText('):src.index(' const fail=')]
+limits=src[src.index(' const analysisLimits='):src.index(' const errors=')]
+script='\n'.join([limits,field_errors,*parts])
 with sync_playwright() as pw:
  b=pw.chromium.launch(executable_path=os.environ['CHROME_BIN'])
  page=b.new_page(viewport={'width':390,'height':820})
@@ -26,6 +28,21 @@ with sync_playwright() as pw:
   page.add_script_tag(path='public/assets/js/pending-request.js')
   page.evaluate("window.pending=AIVPendingRequests.create({name:'test',crypto,storage:()=>sessionStorage,confirmReset:()=>false});void 0")
  init()
+ assert page.evaluate('''()=>{
+  const schedule=window.setTimeout,cancel=window.clearTimeout,timers=new Map();
+  try{
+   window.setTimeout=(fn,ms)=>{const key=Symbol();timers.set(key,{fn,ms});return key};
+   window.clearTimeout=key=>timers.delete(key);
+   const done=AIVPendingRequests.deadline(),waiting=AIVPendingRequests.deadline();
+   done.clear();
+   if(timers.size!==1)return false;
+   const timer=[...timers.values()][0];
+   timer.fn();
+   waiting.clear();
+   return timer.ms===65000 && waiting.signal.aborted && !done.signal.aborted && timers.size===0;
+  }finally{window.setTimeout=schedule;window.clearTimeout=cancel;}
+ }''')
+ print('PASS save timer cleanup and isolation across concurrent requests')
  key=page.evaluate("pending.keyFor('request')")
  page.reload()
  init()

@@ -79,6 +79,12 @@ with subprocess.Popen([os.environ['PHP_BIN'],'-d','display_errors=stderr','tests
                             && (a.key===b.key)===(count===2) && (a.id===b.id)===(count===2)
                             && Number(new URL(location.href).searchParams.get(param))===b.id;
                         }""",[count,param]),page.evaluate('attempts.map(a=>a.status)')
+                    # The two most recent rows must correspond to the two distinct writes,
+                    # even if MySQL recorded both in the same second.
+                    history={'analyze-save':'report-list','set-run':'set-report-list','service-run':'service-report-list'}[trigger]
+                    row_ids=page.locator('#'+history+' [data-row]').evaluate_all('rows=>rows.map(r=>Number(r.dataset.row))')
+                    assert row_ids[:2]==page.evaluate('[attempts[2].id,attempts[0].id]'),(lang,trigger,row_ids)
+                    assert len(row_ids)==len(set(row_ids))
                     assert not errors,errors
                     print('PASS',engine,lang,trigger,'201 committed, 200 replay, 201 new report',flush=True)
             browser.close()

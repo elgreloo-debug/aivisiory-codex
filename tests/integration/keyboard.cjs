@@ -25,6 +25,17 @@ const base='http://'+DASHBOARD_ADDRESS;
    const panel=p.locator('#service-workbench > details').first();
    const summary=panel.locator('summary').first();
    if(!await panel.evaluate(n=>n.open))await summary.press('Enter');
+   // Test both states of the nested page picker. Closed details may still
+   // expose layout rectangles for controls that cannot receive focus.
+   const picker=panel.locator('#service-pages-shared');
+   const toggle=picker.locator(':scope > summary');
+   await toggle.press('Enter');
+   await p.keyboard.press(tab);
+   assert.ok(await picker.locator('form input').evaluate(n=>document.activeElement===n),lang+' page URL');
+   await p.keyboard.press('Shift+'+tab);
+   assert.ok(await toggle.evaluate(n=>document.activeElement===n),lang+' picker summary');
+   await p.keyboard.press('Enter');
+   assert.equal(await picker.evaluate(n=>n.open),false);
    for(const id of catalog){
     await p.selectOption('#service-select',id);
     const selector=p.locator('#service-input-branch');
@@ -36,7 +47,13 @@ const base='http://'+DASHBOARD_ADDRESS;
      // Hints contain links and nested summaries, including controls without IDs.
      // Keep DOM identity so two anonymous controls cannot satisfy the same step.
      const order=await panel.evaluateHandle(root=>Array.from(root.querySelectorAll('select,input,button,textarea,summary,a[href]'))
-      .filter(n=>n.getClientRects().length&&!n.disabled&&n.tabIndex>=0).slice(1));
+      .filter(n=>{
+       if(!n.getClientRects().length||n.matches(':disabled')||n.tabIndex<0)return false;
+       for(let parent=n.parentElement;parent;parent=parent.parentElement){
+        if(parent.matches('details:not([open])')&&!parent.querySelector(':scope > summary')?.contains(n))return false;
+       }
+       return true;
+      }).slice(1));
      const fields=await order.evaluate(elements=>elements.map(n=>n.id||n.tagName));
      assert.ok(fields.includes('service-select')&&fields.includes('service-data')&&fields.includes('service-run'));
      const last=fields.indexOf('service-run');
