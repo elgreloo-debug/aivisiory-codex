@@ -1,0 +1,97 @@
+name: Physical iPhone Safari
+on:
+  workflow_dispatch:
+    inputs:
+      device:
+        description: Exact iPhone name from Automate, or auto
+        type: string
+        default: auto
+      ios:
+        description: Exact iOS version from Automate, or auto
+        type: string
+        default: auto
+      inventory_only:
+        description: Check credentials, plan and catalog without starting Safari
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: physical-iphone
+  cancel-in-progress: false
+jobs:
+  inventory:
+    if: github.ref == 'refs/heads/AIVisiory.com_work_last'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 4
+    outputs:
+      ready: ${{ steps.catalog.outputs.ready }}
+      device: ${{ steps.catalog.outputs.device }}
+      ios: ${{ steps.catalog.outputs.ios }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - id: catalog
+        env:
+          BROWSERSTACK_USERNAME: ${{ secrets.BROWSERSTACK_USERNAME }}
+          BROWSERSTACK_ACCESS_KEY: ${{ secrets.BROWSERSTACK_ACCESS_KEY }}
+          DEVICE: ${{ inputs.device }}
+          IOS: ${{ inputs.ios }}
+          ONLY: ${{ inputs.inventory_only }}
+        run: python3 -B tests/physical/catalog.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: iphone-inventory
+          path: evidence/*.json
+          retention-days: 7
+  safari:
+    needs: inventory
+    if: needs.inventory.outputs.ready == 'yes' && !inputs.inventory_only
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    services:
+      mysql:
+        image: mysql:8.4
+        env:
+          MYSQL_ROOT_PASSWORD: ephemeral_fixture
+          MYSQL_DATABASE: aivisiory_integration_test
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -uroot -pephemeral_fixture"
+          --health-interval=5s --health-timeout=5s --health-retries=20
+    env:
+      AIVISIORY_ENV: test
+      AIVISIORY_DISPOSABLE_DB: 'YES'
+      AIVISIORY_LARGE_DATASET_ENABLED: 'YES'
+      AIVISIORY_DSN: 'mysql:host=127.0.0.1;port=3306;dbname=aivisiory_integration_test;charset=utf8mb4'
+      AIVISIORY_DB_USER: root
+      AIVISIORY_DB_PASSWORD: ephemeral_fixture
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Prepare disposable application and Selenium
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y php-cli php-mysql php-curl php-mbstring php-xml php-zip php-intl
+          python3 -m venv "$RUNNER_TEMP/automate"
+          "$RUNNER_TEMP/automate/bin/pip" install selenium==4.38.0 browserstack-local==1.2.16
+          php scripts/migrate.php --apply > "$RUNNER_TEMP/migrate.log"
+      - name: Test local cabinet through BrowserStack Local
+        timeout-minutes: 18
+        env:
+          DEVICE: ${{ needs.inventory.outputs.device }}
+          IOS: ${{ needs.inventory.outputs.ios }}
+          BROWSERSTACK_USERNAME: ${{ secrets.BROWSERSTACK_USERNAME }}
+          BROWSERSTACK_ACCESS_KEY: ${{ secrets.BROWSERSTACK_ACCESS_KEY }}
+        run: "$RUNNER_TEMP/automate/bin/python -B tests/physical/iphone.py"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: iphone-safari-${{ github.run_attempt }}
+          path: evidence/
+          retention-days: 7
+          if-no-files-found: error
