@@ -6,12 +6,67 @@ const check=(ok,code='format')=>{if(!ok)throw new Error(code);};
 function fields(record,allowed){
   check(object(record)&&Object.keys(record).every(key=>allowed.includes(key)));
 }
+// Compare normalized decimals as strings, including prices beyond JS precision.
+function amount(value){
+  check(/^\d{1,15}(?:\.\d{1,6})?$/.test(value),'price');
+  const [whole,fraction='']=value.split('.');
+  return whole.replace(/^0+(?=\d)/,'')+'.'+fraction.replace(/0+$/,'');
+}
+function instant(value){
+  const time=Date.parse(value);
+  check(value.length===20&&Number.isFinite(time)&&new Date(time).toISOString().replace('.000Z','Z')===value,'age');
+  return time;
+}
+function verifyProduct(m,rows){
+  const feed=m.factor==='M11',dimension=feed?'variant':'warehouse';
+  const keys=new Set();
+  let matched=false;
+  for(const row of rows){
+    const key=JSON.stringify([row.sku,row[dimension]]);
+    check(!keys.has(key),'item');
+    keys.add(key);
+    if(feed){
+      amount(row.price);
+      check(/^[A-Z]{3}$/.test(row.currency),'price');
+    }else check(['InStock','OutOfStock','BackOrder','PreOrder'].includes(row.status),'stock');
+    if(row.sku!==m.sku||row[dimension]!==m[dimension])continue;
+    matched=true;
+    if(feed)check(row.currency===m.currency&&amount(row.price)===amount(m.price),'price');
+    else check(row.status===m.status,'stock');
+  }
+  check(matched,'item');
+}
+function verifyFunnel(m,rows){
+  const from=instant(m.from),to=instant(m.to);
+  check(from<to&&to<=instant(m.captured_at),'period');
+  const events=new Set(),orders=new Set(),next=new Map(),counts=[0,0,0,0];
+  // Sort a copy, keeping the original order for events in the same second.
+  const timeline=rows.map(row=>{
+    const time=instant(row.at);
+    check(time>=from&&time<to&&row.cohort===m.cohort,'period');
+    check(!events.has(row.event),'duplicate');
+    events.add(row.event);
+    return {row,time};
+  }).sort((a,b)=>a.time-b.time);
+  for(const {row} of timeline){
+    const stage=['view','cart','checkout','purchase'].indexOf(row.stage);
+    check(stage===(next.get(row.visit)??0),'sequence');
+    next.set(row.visit,stage+1);
+    counts[stage]++;
+    if(stage===3){
+      check(!orders.has(row.order),'duplicate');
+      orders.add(row.order);
+    }
+  }
+  check(counts.every((n,i)=>n===m.funnel[i]),'totals');
+}
 async function pair(files,id,project,url){
   const raw=files.get(id+'.json');
   check(raw,'files');
   const exportData=JSON.parse(raw);
   let manifest,json;
   if(id==='M11' && !files.has('M11.manifest.json')){
+    if(object(exportData)&&Array.isArray(exportData.rows))throw Object.assign(new Error('missing'),{source:'M11.manifest.json'});
     fields(exportData,['store','feed_price','feed_currency','feed_sku','exports']);
     fields(exportData.exports,['M11']);
     const item=exportData.exports.M11;
@@ -35,7 +90,7 @@ async function pair(files,id,project,url){
   check(extra.every(key=>key==='funnel'
     ? Array.isArray(manifest[key])&&manifest[key].length===4&&manifest[key].every(v=>Number.isSafeInteger(v)&&v>=0)
     : typeof manifest[key]==='string'&&manifest[key].length>0));
-  const age=Date.now()-Date.parse(manifest.captured_at);
+  const age=Date.now()-instant(manifest.captured_at);
   check(Number.isSafeInteger(manifest.max_age_seconds)&&manifest.max_age_seconds>0&&
     age>=0&&age<=1000*manifest.max_age_seconds,'age');
   check(Array.isArray(data.rows)&&data.rows.length>0&&data.rows.length===manifest.row_count);
@@ -48,11 +103,13 @@ async function pair(files,id,project,url){
   check(globalThis.crypto?.subtle,'https');
   const hash=await crypto.subtle.digest('SHA-256',encoder.encode(json));
   check(Array.from(new Uint8Array(hash),n=>n.toString(16).padStart(2,'0')).join('')===manifest.sha256,'hash');
+  if(id==='M22')verifyFunnel(manifest,data.rows);
+  else verifyProduct(manifest,data.rows);
   return {manifest,json};
 }
 
 async function assemble(selected,project,url){
-  check(selected.length===5||selected.length===6,'files');
+  check(selected.length>0&&selected.length<=6,'files');
   const files=new Map();
   let total=0;
   for(const file of selected){
@@ -62,10 +119,20 @@ async function assemble(selected,project,url){
     total+=file.size;
     check(file.size>0&&total<=2*limit,'size');
     // Preserve any BOM on an input covered by an external checksum.
-    const raw=new TextDecoder('utf-8',{fatal:true,ignoreBOM:true}).decode(await file.arrayBuffer());
-    files.set(name,raw);
+    try{
+      const raw=new TextDecoder('utf-8',{fatal:true,ignoreBOM:true}).decode(await file.arrayBuffer());
+      files.set(name,raw);
+    }catch{
+      throw Object.assign(new Error('format'),{source:name});
+    }
   }
-  const [M11,M18,M22]=await Promise.all(['M11','M18','M22'].map(id=>pair(files,id,project,url)));
+  for(const name of ['M11.json','M18.json','M18.manifest.json','M22.json','M22.manifest.json']){
+    if(!files.has(name))throw Object.assign(new Error('missing'),{source:name});
+  }
+  const [M11,M18,M22]=await Promise.all(['M11','M18','M22'].map(async id=>{
+    try{return await pair(files,id,project,url);}
+    catch(error){error.source??=id;throw error;}
+  }));
   const feed=M11.manifest,stock=M18.manifest;
   check(feed.sku&&feed.sku===stock.sku,'sku');
   const review={store:true,feed_sku:feed.sku,feed_price:feed.price,feed_currency:feed.currency,
@@ -143,6 +210,14 @@ export function mountShopSources(service,t){
     'Підставте вибрані файли у форму або скасуйте заміну.',
     'Apply the selected files or cancel the replacement.');
   const errors={
+    missing:t('Добавьте недостающий файл.','Додайте відсутній файл.','Add the missing file.'),
+    item:t('Проверьте артикул и вариант или склад. Нужна одна совпадающая строка.','Перевірте артикул і варіант або склад. Потрібен один відповідний рядок.','Check the SKU and variant or warehouse. Exactly one row must match.'),
+    price:t('Сверьте цену и валюту с файлом описания.','Звірте ціну й валюту з файлом опису.','Check the price and currency against the manifest.'),
+    stock:t('Сверьте наличие товара с файлом описания.','Звірте наявність товару з файлом опису.','Check stock availability against the manifest.'),
+    period:t('Проверьте период и группу посетителей.','Перевірте період і групу відвідувачів.','Check the date range and visitor group.'),
+    sequence:t('Проверьте порядок этапов покупки для каждого визита.','Перевірте послідовність етапів купівлі для кожного візиту.','Check the order of purchase stages for each visit.'),
+    duplicate:t('Событие или заказ учтены дважды.','Подію або замовлення враховано двічі.','An event or order was counted twice.'),
+    totals:t('Количество событий по этапам расходится с итогами.','Кількість подій за етапами не збігається з підсумками.','Stage counts differ from the totals.'),
     files:t('Проверьте список и имена файлов.','Перевірте список і назви файлів.','Check the list and file names.'),
     scope:t('Выберите файлы для текущего проекта и URL.','Виберіть файли для поточного проєкту та URL.','Choose files for the current project and URL.'),
     age:t('Проверьте даты выгрузки и срок действия.','Перевірте дати вивантаження та строк дії.','Check export dates and expiry.'),
@@ -204,7 +279,8 @@ export function mountShopSources(service,t){
       if(ticket!==generation)return;
       input.setAttribute('aria-invalid','true');
       const reason=Object.hasOwn(errors,error.message)?errors[error.message]:errors.format;
-      status.textContent=reason+' '+t('Исправьте файлы или отмените замену.',
+      const source=error.message==='sku'?'M11 / M18':error.source;
+      status.textContent=(source?source+' · ':'')+reason+' '+t('Исправьте файлы или отмените замену.',
         'Виправте файли або скасуйте заміну.','Correct the files or cancel the replacement.');
       input.setCustomValidity(status.textContent);
       input.focus();

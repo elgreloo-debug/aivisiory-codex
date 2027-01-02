@@ -89,7 +89,25 @@ def ledger(project):
     assert prepare(native)==expected
     prepare({**native,'M11.json':data['native']},'invalid_source')
     print('PASS hostname-prefixed Merchant download, ambiguous duplicate denied',flush=True)
-    return files, native, expected, data['controls'], [wrong,wrong_page,other,bad[5],bad[9],bad[11]]
+    failures=[('M18',wrong),('M22',wrong_page),('M11',other)]
+    failures.extend(zip(['M11']*3+['M18']*3+['M22']*5+['M11']*2,bad,strict=True))
+    for name in ('M11.manifest.json','M18.json','M22.manifest.json'):
+        failures.append((name,{key:value for key,value in files.items() if key!=name}))
+    failures.append(('M22',changed(files,'M22',lambda d,m:d['rows'][0].update(stage='checkout'))))
+    failures.append(('M22',changed(files,'M22',lambda d,m:d['rows'][0].update(at=m['to']))))
+    failures.append(('M22',changed(files,'M22',lambda d,m:d['rows'][1].update(event=d['rows'][0]['event']))))
+    def duplicate_item(d,m):
+        d['rows'].append(d['rows'][0])
+        m['row_count']=len(d['rows'])
+    def rounded_price(d,m):
+        m['price']='999999999999999.123456'
+        for row in d['rows']:
+            if row['sku']==m['sku'] and row['variant']==m['variant']:
+                row['price']='999999999999999.123455'
+    failures.append(('M11',changed(files,'M11',duplicate_item)))
+    failures.append(('M11',changed(files,'M11',rounded_price)))
+    failures.append(('M22',changed(files,'M22',lambda d,m:d['rows'][0].update(at=d['rows'][0]['at'][:-1]+'.123Z'))))
+    return files, native, expected, data['controls'], failures
 
 
 def upload(page, files):
@@ -211,10 +229,18 @@ def run(page, landing, lang, data, seen):
         page.fill('#service-html',html)
         if not fixed:
             initial = draft.input_value()
-            for bad in failures:
+            for factor,bad in failures:
                 upload(page,bad)
-                assert panel.locator('input').get_attribute('aria-invalid')=='true'
+                message=panel.locator('[role=status]').inner_text()
+                assert panel.locator('input').get_attribute('aria-invalid')=='true',factor
+                assert factor in message,(factor,message)
+                assert all(s not in message for s in ('AX-108','trial-order','example.invalid',url))
+                assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
                 assert draft.input_value()==initial and page.input_value('#service-html')==html
+            print('PASS',engine,lang,len(failures),'invalid batches identified locally',flush=True)
+            equivalent=changed(files,'M11',lambda d,m:m.update(price='001580.500000'))
+            upload(page,equivalent)
+            assert json.loads(draft.input_value())['schema_review']['feed_price']=='001580.500000'
         upload(page,native if fixed else files)
         assert json.loads(draft.input_value())==expected and page.input_value('#service-html')==html
         assert not panel.locator('input').get_attribute('aria-invalid')
@@ -222,7 +248,7 @@ def run(page, landing, lang, data, seen):
             # A failed replacement must never submit the previous valid batch.
             previous=draft.input_value()
             staged=panel.locator('input')
-            upload(page,failures[0])
+            upload(page,failures[0][1])
             assert draft.input_value()==previous
             assert staged.evaluate('e=>e.validity.customError'), 'stale draft can still be submitted'
             assert page.locator('#service-data-file').evaluate('e=>e.files.length')==1
