@@ -4,6 +4,7 @@ import os
 import subprocess
 from urllib.parse import urlsplit, parse_qs
 from playwright.sync_api import sync_playwright
+from project_picker_recovery import check_picker
 
 assert __debug__ and os.environ['AIVISIORY_ENV']=='test' and os.environ['AIVISIORY_DISPOSABLE_DB']=='YES'
 base='http://127.0.0.1:'+str(int(os.environ['PUBLIC_TEST_PORT']))
@@ -78,3 +79,7 @@ with subprocess.Popen([os.environ['PHP_BIN'],'-d','display_errors=stderr','tests
     finally:
         proc.stdin.close()
         assert proc.wait(timeout=10)==0
+
+
+# A failed search for the next project must not change the active project.
+check_picker()

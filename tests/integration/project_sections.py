@@ -4,6 +4,7 @@ import os
 import subprocess
 from urllib.parse import urlsplit, parse_qs, urlencode
 from playwright.sync_api import sync_playwright
+from cabinet_prototype import check_destinations
 
 assert __debug__ and os.environ['AIVISIORY_ENV']=='test' and os.environ['AIVISIORY_DISPOSABLE_DB']=='YES'
 base='http://127.0.0.1:'+str(int(os.environ['PUBLIC_TEST_PORT']))
@@ -21,6 +22,7 @@ with subprocess.Popen([os.environ['PHP_BIN'],'-d','display_errors=stderr','tests
             errors=[]
             page.on('pageerror',lambda error:errors.append(str(error)))
             for lang in ['ru','uk','en']:
+                check_destinations(page,base,project,lang,engine)
                 for section,params in [
                     ('analysis-workspace',{'google':'1'}),
                     ('seo-reports',{}),('seo-reports',{'actions':'1'}),

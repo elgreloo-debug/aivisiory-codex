@@ -96,23 +96,33 @@
     const rows=next.querySelector('.av-page-rows');
     const total=Number(next.dataset.total);
     if(!rows||!Number.isSafeInteger(total)||total<0||!next.querySelector('.av-page-range'))throw Error();
+    // Check the complete response before changing the list or consuming the next link.
+    const first=Number(next.dataset.first);
+    const last=first+rows.children.length-1;
+    const more=next.querySelector('.av-page-more');
+    const current=list.querySelector('.av-page-rows');
+    const ids=new Set();
+    if(append){
+      if(!total||total!==Number(list.dataset.total)||first!==Number(list.dataset.first)+current.children.length)throw Error();
+      for(const row of current.children)ids.add(row.dataset.pageId);
+    }
+    if(total){
+      if(!Number.isSafeInteger(first)||first<1||!rows.children.length||last>total||
+         !!more!==(last<total)||next.querySelector('.av-page-range').textContent!==first+'–'+last+' / '+total)throw Error();
+      for(const row of rows.children){
+        const id=row.dataset.pageId;
+        if(!row.matches('.av-url')||!row.querySelector('a[href]')||!(/^[1-9]\d*$/).test(id)||ids.has(id))throw Error();
+        ids.add(id);
+      }
+    }else if(first!==0||more||rows.querySelector('.av-url'))throw Error();
     let focus;
     if(append){
-      const current=list.querySelector('.av-page-rows');
-      const ids=new Set(Array.from(current.children,row=>row.dataset.pageId));
-      // Rechecks in another tab can move a URL across an offset boundary.
-      for(const row of Array.from(rows.children)){
-        const id=row.dataset.pageId;
-        if(!id||ids.has(id))continue;
-        ids.add(id);
-        current.append(row);
-        focus??=row.querySelector('a');
-      }
+      focus=rows.querySelector('a');
+      current.append(...rows.children);
       for(const a of list.querySelectorAll('[data-queue-nav="filter"]')){
         const count=next.querySelector('[data-key="'+a.dataset.key+'"] b');
         if(count)a.querySelector('b').textContent=count.textContent;
       }
-      const more=next.querySelector('.av-page-more');
       if(more)trigger.href=more.href;
       else trigger.remove();
       const start=Number(list.dataset.first);

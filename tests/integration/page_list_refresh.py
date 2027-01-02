@@ -1,5 +1,6 @@
 """A concurrent recheck must not mix two different orderings during pagination."""
 import json
+import re
 import os
 import subprocess
 from playwright.sync_api import sync_playwright, expect
@@ -53,8 +54,26 @@ with subprocess.Popen([os.environ['PHP_BIN'],'-d','display_errors=stderr','tests
                 expect(first).to_be_focused()
                 assert page.locator('#av-page-query').input_value()=='queue-'
                 assert 'queue_sort=date' in page.url and 'queue_revision' not in page.url
-                more()
+                # A truncated or duplicated row must not consume page 2.
+                retry=page.locator('#av-page-notice button')
+                for defect in ('duplicate','missing'):
+                    def corrupt(route):
+                        reply=route.fetch()
+                        data=reply.json()
+                        ids=re.findall(r'data-page-id="([0-9]+)"',data['html'])
+                        assert len(ids)==4,ids
+                        data['html']=data['html'].replace('data-page-id="'+ids[1]+'"',
+                            'data-page-id="'+ids[0]+'"' if defect=='duplicate' else '',1)
+                        route.fulfill(response=reply,json=data)
+                    page.route('**/*queue_fragment=1*',corrupt,times=1)
+                    old=rows.all_inner_texts()
+                    more()
+                    assert rows.all_inner_texts()==old,(lang,defect,len(old),rows.count())
+                    expect(retry).to_be_visible()
+                    expect(page.locator('.av-page-more')).to_be_visible()
+                retry.press('Enter')
                 expect(rows).to_have_count(8)
+                print('PASS',engine,lang,'partial and duplicate batches rejected, retry delivered all URLs',flush=True)
                 assert len(set(rows.evaluate_all('nodes=>nodes.map(n=>n.dataset.pageId)')))==8
                 assert page.locator('.av-page-more').count()==0
                 assert not errors,errors

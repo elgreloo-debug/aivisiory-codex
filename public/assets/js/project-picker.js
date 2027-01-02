@@ -91,11 +91,14 @@ export function projectSearch(fields,{dash,lang,t,node,icon}){
       if(!response.ok)throw Error();
       const batch=await response.json();
       if(request!==current||!dialog.open)return;
-      if(batch.page!==page||!Array.isArray(batch.projects))throw Error();
+      if(batch.page!==page||!Array.isArray(batch.projects)||typeof batch.more!=='boolean')throw Error();
+      // Keep retryable batches atomic. No IDs are committed before the whole page is valid.
+      const pending=new Set();
       const fragment=document.createDocumentFragment();
       for(const {id,hostname} of batch.projects){
-        if(typeof hostname!=='string'||!/^\d+$/.test(id)||seen.has(id))continue;
-        seen.add(id);
+        if(typeof hostname!=='string'||!hostname.trim()||typeof id!=='string'||!/^[1-9]\d*$/.test(id))throw Error();
+        if(seen.has(id)||pending.has(id))continue;
+        pending.add(id);
         const button=node('button','',hostname);
         button.type='button';
         button.dataset.projectId=id;
@@ -105,10 +108,12 @@ export function projectSearch(fields,{dash,lang,t,node,icon}){
       }
       const first=fragment.firstChild;
       list.append(fragment);
+      for(const id of pending)seen.add(id);
       state.textContent=seen.size?
         t('Показано проектов','Показано проєктів','Projects shown')+' · '+seen.size:
         t('Проекты не найдены','Проєктів не знайдено','No projects found');
-      if(page>1)first?.focus();
+      // A disabled button can leave focus on the body. Respect any new focus inside the dialog.
+      if(page>1&&[more,document.body,dialog].includes(document.activeElement))first?.focus();
       page++;
       more.textContent='＋ '+next;
       more.hidden=!batch.more;
