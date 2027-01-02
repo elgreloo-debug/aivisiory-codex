@@ -24,6 +24,7 @@ from catalog import api, devices, OUT, record
 PORT={'RU':8123,'UA':8124}[os.getenv('AV_MODE','RU')]+(10 if os.getenv('AV_KEYBOARD')=='yes' else 0)
 if os.getenv('AV_PICKER_ROTATE')=='yes': PORT+=10
 if os.getenv('AV_FIELDS')=='yes': PORT+=20
+if os.getenv('AV_FIELD_SCOPE')=='wide': PORT+=10
 BASE=f'http://bs-local.com:{PORT}/aivisiory'
 HUB='https://hub-cloud.browserstack.com/wd/hub'
 EXTRA=['account-security','analysis-workspace','project-effectiveness','project-seo-comparison',
