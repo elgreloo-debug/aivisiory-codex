@@ -44,7 +44,9 @@ export function projectSearch(fields,{dash,lang,t,node,icon}){
   // iOS can leave dvh unchanged while the keyboard covers the bottom of the list.
   const viewport=window.visualViewport;
   function fitDialog(){
-    if(viewport && viewport.scale===1 && viewport.height>0){
+    const usable=viewport && viewport.scale===1 && viewport.height>0;
+    dialog.toggleAttribute('data-short',Boolean(usable && viewport.height<300));
+    if(usable){
       dialog.style.setProperty('--av-picker-height',viewport.height+'px');
     }else{
       dialog.style.removeProperty('--av-picker-height');

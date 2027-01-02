@@ -172,6 +172,10 @@ def check(driver,login,paths,lang,base,shot,record,save):
                 find(term).send_keys('site')
                 wait.until(lambda d:js("return !!document.querySelector('.av-project-hits button')"))
                 measure('07e-фильтр',term)
+                for sample in events[-2:]:
+                    if sample['height']>=115 and sample['scale']==1:
+                        if sample['results']['h']<43 or sample['results']['bottomGap'] < -1:
+                            raise AssertionError('Не виден первый проект в альбомной ориентации')
             finally:
                 driver.orientation='PORTRAIT'
                 wait.until(lambda d:js('return innerWidth<innerHeight'))

@@ -41,3 +41,25 @@ body :is(main,header.top #projects) :is(.av-switch,.av-project-field):has(.av-pr
  /* At very short heights scroll the dialog instead of collapsing the list. */
  #av-project-dialog .av-project-hits:not(:empty){min-height:44px}
 }
+/* A landscape keyboard can leave only 115–165 CSS pixels in Safari. */
+@media screen and (max-width:1024px) {
+ #av-project-dialog[open][data-short]{
+   display:grid;
+   grid-template-columns:minmax(0,1fr) auto;
+   grid-template-rows:auto minmax(0,1fr);
+   column-gap:6px;row-gap:2px;
+   padding:0 5px;
+   margin-block-start:env(safe-area-inset-top,0px);
+   max-height:calc(var(--av-picker-height) - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));
+ }
+ #av-project-dialog[data-short] .av-project-head{grid-area:1/2;justify-content:flex-end}
+ #av-project-dialog[data-short] input{grid-area:1/1/2/-1;width:calc(100% - 50px);min-width:0;padding-block:6px}
+ #av-project-dialog[data-short] .av-project-hits{grid-area:2/1/3/-1}
+ #av-project-dialog[data-short] .av-project-hits:has(+ .av-project-next:not([hidden])){grid-column-end:2}
+ #av-project-dialog[data-short] .av-project-next{grid-area:2/2;align-self:start;padding-inline:6px}
+ #av-project-dialog[data-short] .av-project-status{grid-area:2/1;align-self:center}
+ #av-project-dialog[data-short] label,
+ #av-project-dialog[data-short] .av-project-status:has(+ .av-project-hits:not(:empty)){
+   position:absolute;width:1px;height:1px;min-height:0;overflow:hidden;clip-path:inset(50%)
+ }
+}
