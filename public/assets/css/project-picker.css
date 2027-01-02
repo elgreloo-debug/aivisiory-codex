@@ -34,6 +34,10 @@ body :is(main,header.top #projects) :is(.av-switch,.av-project-field):has(.av-pr
  #av-project-dialog[open]{
    margin-block-start:max(12px,env(safe-area-inset-top));
    margin-block-end:auto;
-   max-height:calc(100dvh - max(12px,env(safe-area-inset-top)) - max(12px,env(safe-area-inset-bottom)));
+   overflow:auto;
+   overscroll-behavior:contain;
+   max-height:calc(var(--av-picker-height,100dvh) - max(12px,env(safe-area-inset-top)) - max(12px,env(safe-area-inset-bottom)));
  }
+ /* At very short heights scroll the dialog instead of collapsing the list. */
+ #av-project-dialog .av-project-hits:not(:empty){min-height:44px}
 }

@@ -41,8 +41,19 @@ export function projectSearch(fields,{dash,lang,t,node,icon}){
     request?.abort();
     request=null;
   };
+  // iOS can leave dvh unchanged while the keyboard covers the bottom of the list.
+  const viewport=window.visualViewport;
+  function fitDialog(){
+    if(viewport && viewport.scale===1 && viewport.height>0){
+      dialog.style.setProperty('--av-picker-height',viewport.height+'px');
+    }else{
+      dialog.style.removeProperty('--av-picker-height');
+    }
+  }
   dialog.addEventListener('close',()=>{
-    if(!dialog.open)stop();
+    if(dialog.open)return;
+    stop();
+    viewport?.removeEventListener('resize',fitDialog);
   });
 
   function choose(id,hostname){
@@ -139,6 +150,8 @@ export function projectSearch(fields,{dash,lang,t,node,icon}){
       picker=field;
       pinned=picker.value||'0';
       input.value='';
+      fitDialog();
+      viewport?.addEventListener('resize',fitDialog);
       dialog.showModal();
       input.focus();
       refresh(0);

@@ -26,6 +26,8 @@ def check(driver,login,paths,lang,base,shot,record,save):
           height:v.height,width:v.width,scale:v.scale,
           documentActiveElement:[document.activeElement.tagName,document.activeElement.id,document.activeElement.name||''],
           documentWidth:document.documentElement.scrollWidth,documentHeight:document.documentElement.scrollHeight,field:box(e),focus:e===document.activeElement,
+          dialog:box(e.closest('dialog')),more:box(e.closest('dialog')?.querySelector('.av-project-next:not([hidden])')),
+          results:box(e.closest('dialog')?.querySelector('.av-project-hits')),
           active:box(document.activeElement),font:getComputedStyle(e).fontSize,safePadding:inset,
           button:box(e.closest('form')?.querySelector('button[type=submit]')),lang:document.documentElement.lang,
           locale:navigator.language,agent:navigator.userAgent,length:e.value.length})""",selector))
@@ -144,13 +146,18 @@ def check(driver,login,paths,lang,base,shot,record,save):
         else:
             tap(term)
         measure('07b-касание-поиска',term)
+        opened=events[-1]
         watch(term)
         find(term).send_keys('Поиск' if lang=='ru' else 'Пошук')
         measure('08-поиск',term)
         y=lambda e:e['field']['y']+e['scrollY']
         if abs(y(events[-1])-y(events[-3]))>1:
             raise AssertionError('Скачок поля поиска при фильтрации')
+        if opened['height']>=320 and opened['scale']==1 and opened['more']:
+            if opened['more']['bottomGap'] < -1 or opened['results']['h'] < 43:
+                raise AssertionError('Выдача или кнопка продолжения скрыта')
         find('.av-project-head button').click()
+        measure('08b-закрытие-диалога','.av-project-find')
     track('Поиск в диалоге',modal)
     message='textarea[name=message]'
     driver.get(dict(paths)['support']+'&lang='+lang)
