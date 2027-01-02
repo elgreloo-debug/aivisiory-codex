@@ -51,7 +51,11 @@ with subprocess.Popen([os.environ['PHP_BIN'],'-d','display_errors=stderr','tests
                 print('PASS',engine,lang,'35 empty service hints, input focus, no automatic jobs or charges',flush=True)
             # A new owner starts without accessible projects. Submit the real dashboard form.
             from local_browser_fixture import fixture
-            setup="""$f->db->prepare('UPDATE projects SET archived_at=NOW() WHERE tenant_id=?')->execute([$f->tenant]);"""
+            setup="""
+                $f->db->prepare('UPDATE projects SET archived_at=NOW() WHERE id=?')->execute([$f->projects[0]]);
+                $f->db->prepare('UPDATE project_memberships SET revoked_at=NOW() WHERE project_id=? AND user_id=?')
+                    ->execute([$f->projects[1],$f->user]);
+            """
             cleanup="""
                 $f->db->prepare('DELETE FROM project_urls WHERE tenant_id=?')->execute([$f->tenant]);
                 $all=$f->db->prepare('SELECT id FROM projects WHERE tenant_id=?');
@@ -96,6 +100,34 @@ with subprocess.Popen([os.environ['PHP_BIN'],'-d','display_errors=stderr','tests
                         assert counts()==before
                         assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
                         print('PASS',engine,lang,'new project, home and catalog pending in all 35 services, no charges',flush=True)
+                        endpoint=base+'/aivisiory/project-create'
+                        def submit(address,status):
+                            field=page.locator('#hostname')
+                            field.fill(address)
+                            with page.expect_navigation(wait_until='domcontentloaded') as result:
+                                field.press('Enter')
+                            assert result.value.status==status
+                            expect(page.locator('html')).to_have_attribute('lang',lang)
+                            expect(field).to_have_value(host)
+                            assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
+                        assert page.goto(f'{base}/aivisiory/dashboard?lang={lang}#create-site').ok
+                        submit(home+'catalog',422)
+                        expect(page.locator('#open-project')).to_have_count(0)
+                        submit(host.upper(),409)
+                        link=page.locator('#open-project')
+                        expect(link).to_have_text({'ru':'Открыть проект','uk':'Відкрити проєкт','en':'Open project'}[lang])
+                        link.click()
+                        page.wait_for_url('**/dashboard?*')
+                        assert parse_qs(urlsplit(page.url).query)==dict(lang=[lang],project_id=[created])
+                        for inaccessible in ('large.example','second.example'):
+                            blocked=page.request.post(endpoint,form=dict(csrf=csrf,lang=lang,hostname=inaccessible))
+                            assert blocked.status==409 and 'project_id=' not in blocked.text()
+                        denied=page.request.post(endpoint,form=dict(lang=lang,hostname=host))
+                        assert denied.status==403 and 'project_id=' not in denied.text() and csrf not in denied.text()
+                        invalid=page.request.post(endpoint,form=dict(csrf=csrf,lang=lang,hostname='https://test-login:secret@'+host+'/?private=xyz'))
+                        assert invalid.status==422 and 'test-login' not in invalid.text() and 'private=xyz' not in invalid.text()
+                        assert counts()==before
+                        print('PASS',engine,lang,'domain correction, existing project link, archive isolation',flush=True)
                     finally:
                         owner.stdin.close()
                         assert owner.wait(timeout=10)==0

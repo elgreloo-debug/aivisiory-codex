@@ -2,6 +2,16 @@
 declare(strict_types=1);
 namespace AIVisiory\Dashboard;
 final class ProjectCreator {
+ public static function accessibleDomain(\PDO $db,int $tenant,int $user,string $raw):?int {
+  $q=$db->prepare('SELECT p.id FROM projects p
+    JOIN project_memberships pm ON pm.tenant_id=p.tenant_id AND pm.project_id=p.id
+    JOIN tenant_memberships tm ON tm.tenant_id=pm.tenant_id AND tm.user_id=pm.user_id
+    WHERE p.tenant_id=? AND pm.user_id=? AND p.hostname=? AND p.archived_at IS NULL
+    AND pm.revoked_at IS NULL AND tm.revoked_at IS NULL');
+  $q->execute([$tenant,$user,self::normalizeHost($raw)]);
+  return (int)$q->fetchColumn() ?: null;
+ }
+
  public static function normalizeHost(string $raw):string {
   $raw=trim($raw);
   if($raw==='' || strlen($raw)>2048 || preg_match('/[\x00-\x20\x7f]/',$raw))throw new \InvalidArgumentException('INVALID_HOST');
