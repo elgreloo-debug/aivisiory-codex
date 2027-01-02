@@ -3,7 +3,7 @@
 Run from the checkout root with an output base path, without its extension.
 Personal checkmarks stay in browser storage, keyed by the criterion ID.
 """
-import csv,html,pathlib,sys
+import csv,html,json,pathlib,sys
 from datetime import date
 P=pathlib.Path
 with open('docs/CLIENT_QUEUE_RU.csv',encoding='utf-8-sig') as data:
@@ -167,6 +167,28 @@ if not remaining.issubset(initial):
     raise ValueError('New release criteria require checklist review')
 summary=f'Обновлено {today}. Открыто {len(rows)} из {len(initial)}. Проверки сервисов — {service_count}, общие критерии — {len(rows)-service_count}.'
 
+# Локальные браузерные доказательства не закрывают ручные критерии.
+sys.path.insert(0, str(P(__file__).resolve().parents[1]/'tests'))
+import catalog_repeat_evidence
+import catalog_saved_evidence
+
+
+def evidence_line(module, text):
+    try:
+        module.validate(json.loads(module.PROOF.read_text(encoding='utf-8')))
+    except (OSError, ValueError, TypeError, KeyError):
+        return 'Нужна повторная сверка · ' + text.split(' — ')[0]
+    return 'Подтверждено · ' + text
+
+
+browser_lines = [
+    evidence_line(catalog_repeat_evidence, 'Повтор анализа — 630 сценариев. В каждом проверены новый номер, сохранность первого отчёта и отсутствие списания.'),
+    evidence_line(catalog_saved_evidence, 'Сохранённые отчёты — 1 260 открытий с данными и без них, 315 переключений языка.'),
+]
+browser_caption = '35 сервисов на тестовых данных. Chromium, Firefox и WebKit на русском, украинском и английском. Отдельно от ручной приёмки и Safari на iPhone.'
+browser_title = 'Автоматические проверки сервисов'
+browser_html = '<h2>'+browser_title+'</h2><p>'+browser_caption+'</p><ul>'+''.join('<li>'+h(line)+'</li>' for line in browser_lines)+'</ul>'
+
 for g,name in titles.items():
  group=[x for x in rows if x[0]==g]
  if not group:continue
@@ -195,6 +217,8 @@ path=P(sys.argv[1])
 with path.with_suffix('.md').open('w') as f:
  print('# AIVisiory · Приёмка кабинета\n\n'+summary+'\n\n## Закрыто по реестру\n',file=f)
  for item in history: print('- [x] '+item,file=f)
+ print('\n## '+browser_title+'\n\n'+browser_caption+'\n',file=f)
+ for line in browser_lines: print('- '+line,file=f)
  print('',file=f)
  last=prev=None
  for g,title,line,note,k in out:
@@ -206,7 +230,7 @@ with path.with_suffix('.md').open('w') as f:
   last,prev=g,title
 path.with_suffix('.html').write_text('''<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AIVisiory · Что осталось</title>
 <style>*{box-sizing:border-box}body{margin:0 auto;max-width:930px;font:16px/1.48 system-ui;color:#202440;background:#f3f5fb;padding:clamp(12px,3vw,30px);overflow-wrap:anywhere}header,details{background:white;border:1px solid #dde2f1;border-radius:14px;margin-bottom:12px}header,article{padding:18px}small{color:#5441cb;font-weight:700}h1{font-size:clamp(23px,4vw,32px);margin:10px 0}h3{font-size:17px;border-top:1px solid #e3e6f2;padding-top:15px}p{color:#485473;margin:6px 0 15px;font-size:15px}summary{cursor:pointer;padding:16px;font-weight:700;display:flex;align-items:center;justify-content:space-between;gap:10px}summary:before{content:"+";color:#5240d0}details[open] summary:before{content:"−"}b{margin-left:auto;white-space:nowrap;font-size:14px;color:#5544bf}label{display:flex;align-items:flex-start;gap:12px;padding:11px 8px;background:#f5f6fc;border-radius:8px;margin:5px 0;cursor:pointer;font-weight:550}input{margin:3px 0 0;width:19px;height:19px;flex:none;accent-color:#087455}input:checked+span{color:#067155;text-decoration:line-through}button{font:inherit;cursor:pointer;background:#5947cb;color:#fff;border:0;padding:9px 13px;border-radius:8px}progress{width:100%;accent-color:#087455}article{padding-top:0}p:empty{display:none}nav{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}strong{color:#087455}</style>
-<header><small>AIVisiory.com · Приёмка кабинета</small><h1>Что осталось до запуска</h1><p>'''+h(summary)+'''</p><p>Выполнены 26 прежних локальных задач. Проверки на физическом устройстве и работа с внешними данными учитываются отдельно.</p><strong>Закрыто по реестру · '''+str(len(history))+'''</strong>'''+''.join('<p>✓ '+h(entry)+'</p>' for entry in history)+'''<nav><strong id="count" aria-live="polite"></strong><button id="expand">Раскрыть все</button></nav><progress max="'''+str(max(1,len(rows)))+'''"  value="0" aria-label="Личные отметки"></progress><p id="save">Ваши отметки сохраняются только в этом браузере. Официальный реестр они не меняют.</p></header>'''+''.join(blocks)+'''
+<header><small>AIVisiory.com · Приёмка кабинета</small><h1>Что осталось до запуска</h1><p>'''+h(summary)+'''</p><p>Выполнены 26 прежних локальных задач. Проверки на физическом устройстве и работа с внешними данными учитываются отдельно.</p><strong>Закрыто по реестру · '''+str(len(history))+'''</strong>'''+''.join('<p>✓ '+h(entry)+'</p>' for entry in history)+browser_html+'''<nav><strong id="count" aria-live="polite"></strong><button id="expand">Раскрыть все</button></nav><progress max="'''+str(max(1,len(rows)))+'''"  value="0" aria-label="Личные отметки"></progress><p id="save">Ваши отметки сохраняются только в этом браузере. Официальный реестр они не меняют.</p></header>'''+''.join(blocks)+'''
 <script>
 const boxes=Array.from(document.querySelectorAll('input')),groups=Array.from(document.querySelectorAll('details')),key='av-todo-88-e8b4677b';
 function refresh(){
