@@ -1,0 +1,56 @@
+{
+  "base": "b63626c9b014ebce164a1379d10e961713645adf",
+  "scope": "Локальные сохранённые отчёты, PHP и изолированная MySQL. Ответ 503 смоделирован в браузере. Ответы 401 и 403 получены от приложения после удаления cookies либо отзыва членства. Отдельная проверка ссылок 35 сервисов выполнялась по HTTP без интерфейса.",
+  "sources": {
+    "public/assets/js/live-grid.js": "a592da314c0849cd0c76aba0782aa7f8cef16c96c7e5062b216ad586832ac4a2",
+    "tests/integration/report_details_browser.py": "555e99c2680e09d463b6721c91276e4b5ff341e0da1786c55da1243b22f407f2",
+    "tests/integration/catalog_revocation.py": "c862abac323f9aa921393a7089e5fd09b12695f67bb27aaa31a779719c4d7692",
+    "tests/integration/catalog_saved.php": "bc490bd0e687a1cfbb9290508567cbe886ba2468436104601f11bc927eadb0bc"
+  },
+  "before": {
+    "chromium": "AssertionError: report retained after 403",
+    "firefox": "AssertionError: report retained after 403",
+    "webkit": "AssertionError: report retained after 403"
+  },
+  "after": {
+    "chromium": [
+      "PASS denied exports chromium rank_tracking ru 1366",
+      "PASS expired details chromium rank_tracking ru 1366",
+      "PASS saved details rank_tracking ru 1366 20+20+3",
+      "PASS denied exports chromium decline_detection uk 390",
+      "PASS expired details chromium decline_detection uk 390",
+      "PASS saved details decline_detection uk 390 20+20+3",
+      "PASS denied exports chromium revenue_attribution en 320",
+      "PASS expired details chromium revenue_attribution en 320",
+      "PASS saved details revenue_attribution en 320 20+20+3"
+    ],
+    "firefox": [
+      "PASS denied exports firefox rank_tracking ru 1366",
+      "PASS expired details firefox rank_tracking ru 1366",
+      "PASS saved details rank_tracking ru 1366 20+20+3",
+      "PASS denied exports firefox decline_detection uk 390",
+      "PASS expired details firefox decline_detection uk 390",
+      "PASS saved details decline_detection uk 390 20+20+3",
+      "PASS denied exports firefox revenue_attribution en 320",
+      "PASS expired details firefox revenue_attribution en 320",
+      "PASS saved details revenue_attribution en 320 20+20+3"
+    ],
+    "webkit": [
+      "PASS denied exports webkit rank_tracking ru 1366",
+      "PASS expired details webkit rank_tracking ru 1366",
+      "PASS saved details rank_tracking ru 1366 20+20+3",
+      "PASS denied exports webkit decline_detection uk 390",
+      "PASS expired details webkit decline_detection uk 390",
+      "PASS saved details decline_detection uk 390 20+20+3",
+      "PASS denied exports webkit revenue_attribution en 320",
+      "PASS expired details webkit revenue_attribution en 320",
+      "PASS saved details revenue_attribution en 320 20+20+3"
+    ]
+  },
+  "catalog": [
+    "PASS 35 services RU UK EN, 420 private links, 840 peer or project refusals, 420 revoked links, second project preserved",
+    "PASS 12 project URL reads before and after revocation, search and remaining member preserved",
+    "PASS audit and 49 demo routes before and after revocation, second project and remaining member preserved",
+    "PASS 420 unauthenticated requests without data, localized sign-in and authorized reopening"
+  ]
+}

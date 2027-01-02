@@ -12,6 +12,36 @@
     let activeQuery = input.value.trim();
     root.dataset.ready = '1';
 
+    // Report tables share their summary, history and downloads. Leave the user's draft intact.
+    const report = root.closest('#service-content');
+    if (report) root.addEventListener('aiv-grid-denied', event => {
+      const lang = document.documentElement.lang;
+      const [expired, denied, back] = {
+        ru: ['Сеанс завершён. Войдите снова.', 'Доступ к отчёту закрыт.', 'Вернуться в кабинет'],
+        uk: ['Сеанс завершено. Увійдіть знову.', 'Доступ до звіту закрито.', 'Повернутися до кабінету'],
+        en: ['Your session has expired. Sign in again.', 'Access to this report has ended.', 'Back to dashboard']
+      }[lang];
+      const alert = document.createElement('p');
+      alert.id = 'service-access';
+      alert.tabIndex = -1;
+      alert.setAttribute('role', 'alert');
+      alert.textContent = event.detail.status === 401 ? expired : denied;
+      const link = document.createElement('a');
+      link.href = '/aivisiory/dashboard?lang=' + lang;
+      link.textContent = back;
+      for (const id of ['service-pdf','service-csv','service-permalink','dataset-comparison-pdf']) {
+        const node = document.getElementById(id);
+        if (!node) continue;
+        node.hidden = true;
+        node.removeAttribute('href');
+      }
+      for (const id of ['service-report-list','service-pages','dataset-comparison-result','dataset-comparison-pages']) {
+        document.getElementById(id)?.replaceChildren();
+      }
+      report.replaceChildren(alert, link);
+      alert.focus();
+    }, {once:true});
+
     // Keep ordinary GET links as a non-JavaScript fallback, including rel="next".
     function enhanceMore() {
       // Reflow long rows without hiding any data or creating a second copy of the list.
@@ -77,14 +107,14 @@
           credentials: 'same-origin', mode: 'same-origin', redirect: 'error', cache: 'no-store',
           headers: {Accept:'text/html'}, signal:controller.signal
         });
-        if (revision !== id) return;
+        if (revision !== id || !root.isConnected) return;
         if (response.status === 401 || response.status === 403) {
           result.replaceChildren();
           root.dispatchEvent(new CustomEvent('aiv-grid-denied', {bubbles:true, detail:{status:response.status}}));
         }
         if (!response.ok || !/^text\/html\b/i.test(response.headers.get('content-type') || '')) throw Error();
         const body = new DOMParser().parseFromString(await response.text(), 'text/html').body;
-        if (revision !== id) return;
+        if (revision !== id || !root.isConnected) return;
         const next = body.firstElementChild;
         if (body.childElementCount !== 1 || next?.dataset.gridResult !== p ||
             !next.querySelector('[data-grid-count]') || next.querySelector('script,iframe,object,embed,base')) throw Error();
