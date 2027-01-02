@@ -17,11 +17,10 @@ permissions:
   contents: read
 jobs:
   catalog:
-    if: ${{ inputs.focused_engine == 'all' || matrix.engine == inputs.focused_engine }}
     strategy:
       fail-fast: false
       matrix:
-        engine: [chromium, firefox, webkit]
+        engine: ${{ fromJSON(inputs.focused_engine == 'all' && '["chromium","firefox","webkit"]' || format('["{0}"]', inputs.focused_engine)) }}
     runs-on: ubuntu-24.04
     timeout-minutes: 35
     env:
