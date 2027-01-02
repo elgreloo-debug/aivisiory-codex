@@ -8,6 +8,17 @@ require_once __DIR__.'/../../src/LocalAnalysis/LocalReportStore.php';
 if (PHP_SAPI!=='cli'||getenv('AIVISIORY_ENV')!=='test'||getenv('AIVISIORY_DISPOSABLE_DB')!=='YES') exit(77);
 $f=new LargeDatasetFixture();
 try {
+    // The real project search dialog is enabled at 20 accessible projects.
+    if (getenv('AV_TEST_DIRECTORY')==='YES') {
+        for ($n=1;$n<=20;$n++) {
+            $f->db->prepare('INSERT INTO projects(tenant_id,hostname) VALUES(?,?)')
+                ->execute([$f->tenant,'site-'.$n.'.example']);
+            $id=(int)$f->db->lastInsertId();
+            $f->projects[]=$id;
+            $f->db->prepare('INSERT INTO project_memberships(tenant_id,project_id,user_id) VALUES(?,?,?)')
+                ->execute([$f->tenant,$id,$f->user]);
+        }
+    }
     $sessions=[];
     foreach ([$f->user,$f->other] as $user) {
         session_id('');

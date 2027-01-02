@@ -46,6 +46,7 @@ def routes(project,report,page):
 def fixture():
     require(os.environ.get('AIVISIORY_ENV')=='test' and os.environ.get('AIVISIORY_DISPOSABLE_DB')=='YES','test only')
     env={k:v for k,v in os.environ.items() if not k.startswith('BROWSERSTACK_')}
+    env['AV_TEST_DIRECTORY']='YES'
     env['AIVISIORY_RATE_SECRET']=secrets.token_hex(32)
     env['AIVISIORY_MAIL_ENCRYPTION_KEY']=secrets.token_hex(32)
     env['AIVISIORY_PUBLIC_URL']='http://127.0.0.1:8123/aivisiory'
@@ -165,10 +166,10 @@ def exercise(driver,login,paths):
     find('form:has(input[name=password]) button[type=submit]').click()
     wait.until(lambda d: d.find_elements(By.CSS_SELECTOR,'#vision-menu'))
     save('Авторизация',status='PASS')
-    record('locale',js("""return {requested:arguments[0],document:document.documentElement.lang,
+    record('locale',json.loads(js("""return JSON.stringify({requested:arguments[0],document:document.documentElement.lang,
         browser:navigator.language,languages:navigator.languages,timezone:Intl.DateTimeFormat().resolvedOptions().timeZone,
         number:(12345.67).toLocaleString(arguments[0]),date:new Date(2026,10,30,14,30).toLocaleString(arguments[0]),
-        userAgent:navigator.userAgent}""",LOCALE))
+        userAgent:navigator.userAgent})""",LOCALE)))
     driver.get(dict(paths)['dashboard']+'&lang='+LANG)
     wait.until(lambda d:d.find_elements(By.CSS_SELECTOR,'.av-language'))
     attempt('Смена языка и сохранение проекта',languages.language_switch)
