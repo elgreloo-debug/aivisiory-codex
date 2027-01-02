@@ -108,23 +108,34 @@ def check(driver,login,paths,lang,base,shot,record,save):
             attempt('Удержание',lambda:js('mobile: touchAndHold',dict(x=rect[0],y=rect[1],duration=1.1)))
             snap('буфер-контекст')
             key('Paste')
+            if not log[-1].get('count'):
+                for gesture in ('tap','doubleTap'):
+                    attempt('Меню вставки '+gesture,lambda:js('mobile: '+gesture,dict(x=rect[0],y=rect[1])))
+                    time.sleep(.6)
+                    key('Paste')
+                    if log[-1].get('count'):
+                        break
             time.sleep(.5)
             if not field.get_property('value'):
                 key('Allow Paste')
             snap('буфер-вставка')
             note('Сверка текста',matches=field.get_property('value')==original)
+        if not field.get_property('value'):
+            key('S')
         snap('до-калькулятора')
         draft=field.get_property('value')
-        for app,label in [('com.apple.calculator','Калькулятор'),('com.apple.Preferences','Настройки')]:
-            try:
-                # Only verify app identity. Do not inspect any settings or personal data.
-                attempt(label,lambda:js('mobile: activateApp',{'bundleId':app}))
-                time.sleep(.8)
-                attempt(label+' на экране',lambda:js('mobile: activeAppInfo',{}).get('bundleId')==app)
-                if log[-1].get('count'):
-                    break
-            finally:
-                attempt('Возврат в Safari',lambda:js('mobile: activateApp',{'bundleId':'com.apple.mobilesafari'}))
+        web=ext('GET','context')
+        try:
+            ext('POST','context',name='NATIVE_APP')
+            app='com.apple.Preferences'
+            attempt('Настройки',lambda:ext('POST','appium/device/activate_app',bundleId=app,appId=app))
+            time.sleep(1)
+            attempt('Настройки на экране',lambda:js('mobile: activeAppInfo',{}).get('bundleId')==app)
+            attempt('Состояние настроек',lambda:ext('POST','appium/device/app_state',bundleId=app,appId=app))
+            attempt('Состояние Safari',lambda:ext('POST','appium/device/app_state',bundleId='com.apple.mobilesafari',appId='com.apple.mobilesafari'))
+        finally:
+            attempt('Возврат в Safari',lambda:js('mobile: activateApp',{'bundleId':'com.apple.mobilesafari'}))
+            ext('POST','context',name=web)
         snap('после-калькулятора')
         note('Черновик поиска',preserved=bool(draft) and driver.find_element(By.ID,'domain-search').get_property('value')==draft)
     if js('return screen.width===390 && visualViewport.height<500'):
