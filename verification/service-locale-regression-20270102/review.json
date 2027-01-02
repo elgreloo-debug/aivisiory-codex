@@ -7,11 +7,54 @@
   "application_source_files_changed_since_ci": [],
   "journey_test_and_workflow_files_changed_since_ci": [],
   "local_checks": [
-    {"command": "php tests/all_35_service_paths_v230.php", "result": "PASS", "assertions": 80, "main_services": 35, "fixture_executors": 4, "functional_e2e_verified": 0},
-    {"command": "php tests/catalog_locale_integrity.php", "result": "PASS", "main_services": 35, "tools": 39, "titles": 117, "fixture_parity": true},
-    {"command": "php tests/content_error_translations_20261115.php", "result": "PASS", "checks": 13, "locales": ["en", "ru", "uk", "ua"]},
-    {"command": "php tests/all_35_offline_gateway_v231.php", "result": "PASS", "assertions": 247, "registered": 35, "fixture_processors": 4, "fixture_replays_not_functional_executors": 31, "live_api_calls": 0, "billing_calls": 0},
-    {"command": "php tests/factor_locale.php", "result": "PASS", "factor_names": 349, "locales": ["ru", "uk", "en"], "stored_results_checked": true}
+    {
+      "command": "php tests/all_35_service_paths_v230.php",
+      "result": "PASS",
+      "assertions": 80,
+      "main_services": 35,
+      "fixture_executors": 4,
+      "functional_e2e_verified": 0
+    },
+    {
+      "command": "php tests/catalog_locale_integrity.php",
+      "result": "PASS",
+      "main_services": 35,
+      "tools": 39,
+      "titles": 117,
+      "fixture_parity": true
+    },
+    {
+      "command": "php tests/content_error_translations_20261115.php",
+      "result": "PASS",
+      "checks": 13,
+      "locales": [
+        "en",
+        "ru",
+        "uk",
+        "ua"
+      ]
+    },
+    {
+      "command": "php tests/all_35_offline_gateway_v231.php",
+      "result": "PASS",
+      "assertions": 247,
+      "registered": 35,
+      "fixture_processors": 4,
+      "fixture_replays_not_functional_executors": 31,
+      "live_api_calls": 0,
+      "billing_calls": 0
+    },
+    {
+      "command": "php tests/factor_locale.php",
+      "result": "PASS",
+      "factor_names": 349,
+      "locales": [
+        "ru",
+        "uk",
+        "en"
+      ],
+      "stored_results_checked": true
+    }
   ],
   "github_ci": {
     "service_browser_and_pdf_journeys": {
@@ -19,7 +62,18 @@
       "url": "https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/53317129445",
       "result": "PASS",
       "matrix_jobs": 9,
-      "matrix": {"browsers": ["chromium", "firefox", "webkit"], "locales": ["en", "ru", "ua"]},
+      "matrix": {
+        "browsers": [
+          "chromium",
+          "firefox",
+          "webkit"
+        ],
+        "locales": [
+          "en",
+          "ru",
+          "ua"
+        ]
+      },
       "scenario_passes_per_job": 51,
       "scenario_passes_total": 459,
       "failed_scenarios": 0,
@@ -31,8 +85,15 @@
       "result": "PASS",
       "job_id": 165117082205,
       "main_services": 35,
-      "locales": ["ru", "uk", "en"],
-      "viewports": ["320x690", "375x667"],
+      "locales": [
+        "ru",
+        "uk",
+        "en"
+      ],
+      "viewports": [
+        "320x690",
+        "375x667"
+      ],
       "minimum_placeholder_contrast_ratio": 6.1873,
       "failed_scenarios": 0
     },
@@ -41,14 +102,44 @@
       "url": "https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/53317144220",
       "result": "PASS"
     },
+    "comparison_reports_current_branch": {
+      "run_id": 53325775698,
+      "head_sha": "6b41ef3681c410d19b6deb073eb6018d3c501fd0",
+      "url": "https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/53325775698",
+      "result": "PASS",
+      "matrix_jobs": 3,
+      "browsers": [
+        "chromium",
+        "firefox",
+        "webkit"
+      ],
+      "locales": [
+        "en",
+        "ru",
+        "ua"
+      ],
+      "scenario_passes_per_job": 217,
+      "scenario_passes_total": 651,
+      "failed_scenarios": 0
+    },
     "same_sha_workflows_total": 26,
     "same_sha_workflows_passed": 26
   },
   "reviewed_coverage": {
     "journey_cases": 51,
     "catalog_ids_including_features": 39,
-    "viewports_px": ["360x840", "1280x840"],
-    "scenarios": ["offline validation", "successful synthetic report", "keyboard focus", "PDF and CSV links", "reopen saved report", "axe WCAG 2.0/2.1 A/AA"]
+    "viewports_px": [
+      "360x840",
+      "1280x840"
+    ],
+    "scenarios": [
+      "offline validation",
+      "successful synthetic report",
+      "keyboard focus",
+      "PDF and CSV links",
+      "reopen saved report",
+      "axe WCAG 2.0/2.1 A/AA"
+    ]
   },
   "limitations": [
     "CI fixtures and local fixtures do not prove live provider results or commercial readiness.",
@@ -56,5 +147,33 @@
     "Physical iPhone Safari, iOS system keyboard and VoiceOver remain unverified and are deferred by the owner.",
     "The 31 fixture replay registrations in all_35_offline_gateway_v231 are not functional live executors."
   ],
-  "acceptance_effect": "No full-acceptance record was changed. Service acceptance remains 280/350 gates and 0/35 fully accepted; factor acceptance remains 346/349."
+  "acceptance_effect": "No full-acceptance record was changed. Service acceptance remains 280/350 gates and 0/35 fully accepted; factor acceptance remains 346/349.",
+  "current_checklist_snapshot": {
+    "open_items": 86,
+    "total_items": 88,
+    "source": "scripts/refresh_client_checklist.py",
+    "generated_at": "2027-01-02",
+    "scope": "Current checklist includes manual, external data and launch gates; this count is not a count of code defects."
+  },
+  "stale_evidence_followup": {
+    "repeat_analysis_protocol": {
+      "result": "STALE_REQUIRES_RERUN",
+      "validator": "tests/catalog_repeat_evidence.py",
+      "changed_sources": [
+        "public/assets/js/vision.js",
+        "src/ServiceWorkbench/ComparisonPresentation.php",
+        "src/ServiceWorkbench/DatasetComparisonStore.php",
+        "src/ServiceWorkbench/PdfText.php"
+      ],
+      "meaning": "Existing 630-record protocol is not current verification after these source changes."
+    },
+    "saved_reports_protocol": {
+      "result": "STALE_REQUIRES_RERUN",
+      "validator": "tests/catalog_saved_evidence.py",
+      "changed_sources": [
+        "public/assets/js/vision.js"
+      ],
+      "meaning": "Existing saved-report/browser protocol does not match current source."
+    }
+  }
 }
