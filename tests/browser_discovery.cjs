@@ -10,7 +10,7 @@ const engine=process.env.UI_ENGINE||'chromium';
     page.setDefaultTimeout(4500);
     const errors=[];
     let html,locale,checkingStyles=false;
-    const assets=new Set(['css/research.css','js/research-page.js','js/research.js','js/report-csv.js',
+    const assets=new Set(['css/research.css','js/research.js','js/report-csv.js',
       'css/vision.css','css/grid.css','js/vision.js','vendor/bootstrap/bootstrap.min.css',
       'fonts/inter/inter-cyrillic-wght-normal.woff2','fonts/inter/inter-latin-wght-normal.woff2',
       'project-folder.svg','project-dropdown.svg'].map(path=>'/aivisiory/assets/'+path));

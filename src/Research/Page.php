@@ -39,9 +39,7 @@ final class Page {
         if($private){
             $t=static fn(string $v)=>explode('|',$v)[match($lang){'ru'=>0,'uk','ua'=>1,default=>2}];
             $url=static fn($n)=>$e($base.'&research='.$n.'&view='.(in_array($n,[50,73],true)?'history':'site'));
-            $ordered[50]=$t('Ключевые слова|Ключові слова|Keywords');
-            $ordered[73]=$t('Мониторинг видимости в ИИ|Моніторинг видимості в ШІ|AI visibility monitoring');
-            $title=$ordered[$id];
+            $title=$id===50?$t('Ключевые слова|Ключові слова|Keywords'):$t('Мониторинг видимости в ИИ|Моніторинг видимості в ШІ|AI visibility monitoring');
         }else{
             $s=new Reports($host,$num('market'),$num('device'),$num('term'),$num('rival'),$num('depth',10),$lang);
             [$headers,$rows,$note]=$s->report($id);
@@ -83,7 +81,6 @@ final class Page {
 <html lang="<?=$lang?>"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title><?=$e($title)?> · AIVisiory</title>
 <link rel="stylesheet" href="/aivisiory/assets/css/research.css">
-<script defer src="/aivisiory/assets/js/research-page.js"></script>
 <?php if(!$private):?><script defer src="/aivisiory/assets/js/report-csv.js"></script>
 <script defer src="/aivisiory/assets/js/research.js"></script><?php endif?><link rel="stylesheet" href="/aivisiory/assets/css/vision.css"><script defer src="/aivisiory/assets/js/vision.js"></script><link rel="stylesheet" href="/aivisiory/assets/css/grid.css"></head>
 <body>

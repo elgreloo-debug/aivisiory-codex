@@ -1,11 +1,11 @@
 'use strict';
-// Offline render of the public demo template. Only the four local assets are served.
+// Offline render of the public demo template. Only the three local assets are served.
 const assert = require('node:assert/strict');
 const {execFileSync} = require('node:child_process');
 const engines = require('playwright-core');
 const engine = process.env.UI_ENGINE || 'chromium';
 assert(['chromium','webkit','firefox'].includes(engine));
-const assets = new Set(['css/research.css','js/research-page.js', 'js/report-csv.js', 'js/research.js']);
+const assets = new Set(['css/research.css', 'js/report-csv.js', 'js/research.js']);
 const render = String.raw`require 'src/Research/Page.php';
 AIVisiory\Research\Page::render(1, 'velo.example', $argv[1], ['research'=>$argv[2], 'market'=>$argv[3], 'device'=>$argv[4], 'depth'=>$argv[5]??'10']);`;
 

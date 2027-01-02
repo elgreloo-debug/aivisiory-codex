@@ -7,7 +7,10 @@ $retryUpload=$history['invalid']&&isset($_FILES['snapshot']);
 $draft=$retryUpload&&is_string($_POST['label']??null)?$_POST['label']:'';
 if(strlen($draft)>320||preg_match('/[\x00-\x1f]/u',$draft)!==0)$draft='';
 ?>
-<section class="discovery" id="private-history">
+<script defer src="/aivisiory/assets/js/research-history.js"></script>
+<section class="discovery" id="private-history"
+ data-keywords="<?=$t('Ключевые слова|Ключові слова|Keywords')?>"
+ data-geo="<?=$t('Мониторинг видимости в ИИ|Моніторинг видимості в ШІ|AI visibility monitoring')?>">
 <h2><?=$id===50?$t('Мои списки запросов|Мої списки запитів|My keyword lists'):$t('Мои проверки GEO|Мої перевірки GEO|My GEO checks')?></h2>
 <?php if($history['invalid']):?><p role="alert"><?=$t('Неверный формат, домен, размер или конфликт строк. Ничего не сохранено.|Неправильний формат, домен, розмір або конфлікт рядків. Нічого не збережено.|Invalid format, domain, size or conflicting rows. Nothing saved.')?></p><?php endif?>
 <details<?=$retryUpload?' open':''?>><summary><?=$t('Добавить версию|Додати версію|Add version')?> · 1 MiB</summary>

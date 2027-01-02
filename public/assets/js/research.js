@@ -48,6 +48,16 @@
     check();
   }
   if(byId('editor'))return;
+  const menu = byId('research-menu');
+  if (menu) {
+    const small = window.matchMedia('(max-width:820px)');
+    const resize = () => {
+      if (!small.matches) menu.open=true;
+      else if (!menu.contains(document.activeElement)) menu.open=false;
+    };
+    resize();
+    small.addEventListener('change',resize);
+  }
   const filters=byId('report-filters');
   const status=byId('filter-status');
   const undo=byId('undo-filters');

@@ -1,7 +1,16 @@
 'use strict';
 (() => {
   const menu=document.getElementById('research-menu');
-  if(!menu)return;
+  const history=document.getElementById('private-history');
+  // Demo reports have their own menu and link to a different catalog.
+  if(!menu||!history||document.getElementById('report-filters'))return;
+  for(const link of menu.querySelectorAll('a[href]')){
+    const params=new URL(link.href).searchParams;
+    if(params.get('view')!=='history')continue;
+    const title=params.get('research')==='50'?history.dataset.keywords:history.dataset.geo;
+    const number=link.querySelector('small');
+    if(number&&title)link.replaceChildren(number,' '+title);
+  }
   const toggle=menu.querySelector(':scope > summary');
   const mobile=matchMedia('(max-width:820px)');
   function resize(){
