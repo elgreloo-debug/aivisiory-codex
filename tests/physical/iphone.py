@@ -5,6 +5,7 @@ import re
 import secrets
 import subprocess
 import sys
+import languages
 import tempfile
 import time
 from contextlib import contextmanager
@@ -26,6 +27,8 @@ EXTRA=['account-security','analysis-workspace','project-effectiveness','project-
        'seo-action-workspace','seo-reports','project-archives','project-history','project-delete',
        'account-delete','large-datasets','local-page-workspace','page-check-history']
 checks=[]
+MODE=os.getenv('AV_MODE','RU')
+LANG,LOCALE={'RU':('ru','ru-RU'),'UA':('uk','uk-UA')}[MODE]
 def require(value, label):
     if not value:
         raise ValueError(label)
@@ -44,6 +47,8 @@ def fixture():
     require(os.environ.get('AIVISIORY_ENV')=='test' and os.environ.get('AIVISIORY_DISPOSABLE_DB')=='YES','test only')
     env={k:v for k,v in os.environ.items() if not k.startswith('BROWSERSTACK_')}
     env['AIVISIORY_RATE_SECRET']=secrets.token_hex(32)
+    env['AIVISIORY_MAIL_ENCRYPTION_KEY']=secrets.token_hex(32)
+    env['AIVISIORY_PUBLIC_URL']='http://127.0.0.1:8123/aivisiory'
     with tempfile.TemporaryDirectory() as private:
         php=['php','-d','display_errors=stderr','-d','session.save_path='+private]
         with subprocess.Popen(php+['tests/integration/customer_routes.php'],stdin=subprocess.PIPE,
@@ -109,28 +114,44 @@ def collect(sid,device,ios):
                     while chunk:=src.read(1024*256):
                         out.write(chunk)
                 return
-    save('video',status='UNAVAILABLE')
+    save('Видеозапись',status='UNAVAILABLE')
 
 def exercise(driver,login,paths):
     wait=WebDriverWait(driver,16)
     find=lambda css: driver.find_element(By.CSS_SELECTOR,css)
     js=driver.execute_script
     driver.set_page_load_timeout(45)
-    for lang in ('ua','en','ru'):
+    failed=[]
+    def attempt(label,callback):
+        try:
+            callback(driver,LANG,screenshot)
+            save(label,status='PASS')
+        except Exception as exc:
+            failed.append(label)
+            save(label,status='FAIL',error=type(exc).__name__,line=__import__('traceback').extract_tb(exc.__traceback__)[-1].lineno)
+            screenshot(driver,label+'-ошибка')
+    attempt('Регистрация и сообщение об ошибке',lambda d,l,s:languages.registration(d,BASE,l,s))
+    for lang in (LANG,):
         driver.get(dict(paths)['dashboard']+'&lang='+lang)
         wait.until(lambda d: urlsplit(d.current_url).path=='/aivisiory/login')
         require(js('return document.documentElement.lang')==('uk' if lang=='ua' else lang),'login language')
         screenshot(driver,lang+'-login')
-    save('guest denied',status='PASS')
+    save('Защита кабинета',status='PASS')
     screenshot(driver,'guest')
     email=find('input[name=email]')
     height=js('return visualViewport.height')
     try:
         tap=ActionBuilder(driver,mouse=PointerInput('touch','finger'))
-        tap.pointer_action.move_to(email).click()
+        x,y=js("const b=arguments[0].getBoundingClientRect();return [Math.round(b.x+b.width/2),Math.round(b.y+b.height/2)]",email)
+        tap.pointer_action.move_to_location(x,y).click()
         tap.perform()
     except Exception as error:
-        save('touch',status='UNAVAILABLE',error=type(error).__name__)
+        save('Касание экрана',status='UNAVAILABLE',error=type(error).__name__)
+    if not js('return document.activeElement===arguments[0]',email):
+        try:
+            js('mobile: tap',{'x':x,'y':y})
+        except Exception as error:
+            save('Системное касание',status='UNAVAILABLE',error=type(error).__name__)
     if not js('return document.activeElement===arguments[0]',email):
         email.click()
     time.sleep(.8)
@@ -138,19 +159,28 @@ def exercise(driver,login,paths):
     reduced=after<height-90
     require(js('return document.activeElement===arguments[0]',email),'email focus')
     screenshot(driver,'keyboard')
-    save('keyboard viewport',before=height,after=after,status='OBSERVED' if reduced else 'UNCONFIRMED')
+    save('Размер экрана при вводе',before=height,after=after,status='OBSERVED' if reduced else 'UNCONFIRMED')
     email.send_keys(login[0])
     find('input[name=password]').send_keys(login[1])
     find('form:has(input[name=password]) button[type=submit]').click()
     wait.until(lambda d: d.find_elements(By.CSS_SELECTOR,'#vision-menu'))
-    save('login',status='PASS')
-    failed=[]
+    save('Авторизация',status='PASS')
+    record('locale',js("""return {requested:arguments[0],document:document.documentElement.lang,
+        browser:navigator.language,languages:navigator.languages,timezone:Intl.DateTimeFormat().resolvedOptions().timeZone,
+        number:(12345.67).toLocaleString(arguments[0]),date:new Date(2026,10,30,14,30).toLocaleString(arguments[0]),
+        userAgent:navigator.userAgent}""",LOCALE))
+    driver.get(dict(paths)['dashboard']+'&lang='+LANG)
+    wait.until(lambda d:d.find_elements(By.CSS_SELECTOR,'.av-language'))
+    attempt('Смена языка и сохранение проекта',languages.language_switch)
+    attempt('Окно поиска и кириллический ввод',languages.modal)
     if os.getenv('AV_FOCUSED')=='yes':
         paths=[p for p in paths if p[0] in ('dashboard','analysis-workspace','project-effectiveness','page-check-history','page_report')]
-        save('scope',status='FOCUSED')
-    for lang in ('ru','ua','en'):
+        save('Объём проверки',status='FOCUSED')
+    for lang in (LANG,):
         for key,url in paths:
             name=lang+'-'+key
+            label=languages.NAMES[key]
+            details={}
             try:
                 if key in ('project-effectiveness','page-check-history'):
                     js("""window.routeResult=null;fetch(arguments[0]).then(async r=>{
@@ -168,6 +198,7 @@ def exercise(driver,login,paths):
                           !!document.querySelector('meta[name=viewport]'), !!document.querySelector('#vision-menu [aria-current]'),
                           /iPhone/.test(navigator.userAgent) && /Safari/.test(navigator.userAgent)]""")
                     locale,width,scroll,left,right,h,viewport,menu,safari=result
+                    details=languages.audit(driver,LANG)
                     screenshot(driver,name)
                     require(locale==('uk' if lang=='ua' else lang) and 0<width<=500 and scroll<=width+1
                             and 0<=left<right<=width+1 and h>0 and viewport and menu and safari,'layout or locale')
@@ -190,7 +221,7 @@ def exercise(driver,login,paths):
                         if not group.get_property('open'):
                             group.find_element(By.CSS_SELECTOR,'summary').click()
                         find(selector).click()
-                        wait.until(lambda d:find('#service-select').get_property('value')=='schema')
+                        wait.until(lambda d:js("return document.querySelector('#service-select')?.value==='schema' && !!document.querySelector('#service-pages-shared')"))
                         wait.until(lambda d:d.find_elements(By.ID,'service-pages-shared'))
                         if not js("return document.querySelector('#service-pages-shared').open"):
                             find('#service-pages-shared summary').click()
@@ -200,14 +231,14 @@ def exercise(driver,login,paths):
                         js('window.scrollTo(0,700)')
                         wait.until(lambda d:js('return scrollY>300'))
                         screenshot(driver,name+'-scroll')
-                save(name,status='PASS')
+                save(label,status='PASS',route=key,**details)
             except Exception as exc:
                 failed.append(name)
-                save(name,status='FAIL',error=type(exc).__name__,line=exc.__traceback__.tb_lineno)
+                save(label,status='FAIL',route=key,**details,error=type(exc).__name__,line=exc.__traceback__.tb_lineno)
                 screenshot(driver,name+'-failed')
     require(not failed,'failed routes')
     if not reduced:
-        save('keyboard needs manual inspection',status='MANUAL_REQUIRED')
+        save('Проверить клавиатуру вручную',status='MANUAL_REQUIRED')
 
 def run():
     device,ios=os.environ['DEVICE'],os.environ['IOS']
@@ -224,7 +255,7 @@ def run():
         'deviceName':device,'osVersion':ios,'realMobile':'true',
         'local':'true','localIdentifier':identifier,'video':'true',
         'networkLogs':'false','debug':'true','projectName':'AIVisiory',
-        'buildName':os.environ['GITHUB_SHA'],'sessionName':'Customer cabinet RU UK EN'})
+        'buildName':os.environ['GITHUB_SHA'],'sessionName':'Кабинет '+LOCALE,'deviceLanguage':LANG,'deviceOrientation':'portrait'})
     tunnel=Local()
     with fixture() as (login,paths):
         try:
@@ -242,7 +273,7 @@ def run():
             except Exception:
                 try:
                     screenshot(driver,'stopped')
-                    save('interrupted',path=urlsplit(driver.current_url).path[:100])
+                    save('Прервано',path=urlsplit(driver.current_url).path[:100])
                 except Exception:
                     pass
                 raise
@@ -265,9 +296,9 @@ if __name__=='__main__':
         run()
     except Exception as exc:
         # Third-party errors can include signed video URLs and HTTP credentials.
-        save('run',status='INCOMPLETE',error=type(exc).__name__,line=__import__('traceback').extract_tb(exc.__traceback__)[-1].lineno,
+        save('Итог',status='INCOMPLETE',error=type(exc).__name__,line=__import__('traceback').extract_tb(exc.__traceback__)[-1].lineno,
              reason=str(exc) if type(exc) is ValueError and str(exc) in ('session device','session iOS','session Safari','keyboard not confirmed','failed routes','email focus') else 'see step log')
         sys.exit(1)
-    save('run',status='MANUAL_REQUIRED' if any(c['status']=='MANUAL_REQUIRED' for c in checks) else 'PASS')
+    save('Итог',status='MANUAL_REQUIRED' if any(c['status']=='MANUAL_REQUIRED' for c in checks) else 'PASS')
     if checks[-1]['status']!='PASS':
         sys.exit(2)

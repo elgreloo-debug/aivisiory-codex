@@ -1,17 +1,22 @@
-name: Physical iPhone Safari
+name: Safari на физическом iPhone
 on:
   workflow_dispatch:
     inputs:
+      mode:
+        description: Язык кабинета
+        type: choice
+        default: ALL
+        options: [RU, UA, ALL]
       device:
-        description: Exact iPhone name from Automate, or auto
+        description: Модель iPhone из каталога или auto
         type: string
         default: auto
       ios:
-        description: Exact iOS version from Automate, or auto
+        description: Версия iOS из каталога или auto
         type: string
         default: auto
       inventory_only:
-        description: Check credentials, plan and catalog without starting Safari
+        description: Проверить доступ и каталог без запуска Safari
         type: boolean
         default: false
 permissions:
@@ -25,6 +30,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 4
     outputs:
+      languages: ${{ steps.catalog.outputs.languages }}
       ready: ${{ steps.catalog.outputs.ready }}
       device: ${{ steps.catalog.outputs.device }}
       ios: ${{ steps.catalog.outputs.ios }}
@@ -38,6 +44,7 @@ jobs:
           BROWSERSTACK_ACCESS_KEY: ${{ secrets.BROWSERSTACK_ACCESS_KEY }}
           DEVICE: ${{ inputs.device }}
           IOS: ${{ inputs.ios }}
+          MODE: ${{ inputs.mode }}
           ONLY: ${{ inputs.inventory_only }}
         run: python3 -B tests/physical/catalog.py
       - uses: actions/upload-artifact@v4
@@ -50,6 +57,12 @@ jobs:
     needs: inventory
     if: needs.inventory.outputs.ready == 'yes' && !inputs.inventory_only
     runs-on: ubuntu-24.04
+    name: Физический iPhone · ${{ matrix.mode }}
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        mode: ${{ fromJSON(needs.inventory.outputs.languages || '["RU","UA"]') }}
     timeout-minutes: 25
     services:
       mysql:
@@ -73,7 +86,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - name: Prepare disposable application and Selenium
+      - name: Подготовка временного стенда и Selenium
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y php-cli php-mysql php-curl php-mbstring php-xml php-zip php-intl
@@ -82,9 +95,10 @@ jobs:
           php scripts/migrate.php --apply > "$RUNNER_TEMP/migrate.log"
           "$RUNNER_TEMP/automate/bin/python" -B tests/physical/test_catalog.py
           "$RUNNER_TEMP/automate/bin/python" -B tests/physical/check_fixture.py
-      - name: Test local cabinet through BrowserStack Local
+      - name: Проверка кабинета через BrowserStack Local
         timeout-minutes: 18
         env:
+          AV_MODE: ${{ matrix.mode }}
           DEVICE: ${{ needs.inventory.outputs.device }}
           IOS: ${{ needs.inventory.outputs.ios }}
           BROWSERSTACK_USERNAME: ${{ secrets.BROWSERSTACK_USERNAME }}
@@ -93,7 +107,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: iphone-safari-${{ github.run_attempt }}
+          name: iphone-safari-${{ matrix.mode }}-${{ github.run_attempt }}
           path: evidence/
           retention-days: 7
           if-no-files-found: error

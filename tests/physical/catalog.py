@@ -58,6 +58,8 @@ def main():
     if int(plan.get('parallel_sessions_max_allowed',0))<=int(plan.get('parallel_sessions_running',0)):
         stop('No free parallel slot')
     with open(os.environ['GITHUB_OUTPUT'],'a') as out:
+        modes={'RU':['RU'],'UA':['UA'],'ALL':['RU','UA']}[os.getenv('MODE','ALL')]
+        print('languages='+json.dumps(modes),file=out)
         print('device='+device,'ios='+ios,'ready=yes',sep='\n',file=out)
 
 if __name__=='__main__':
