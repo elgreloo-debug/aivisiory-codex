@@ -1,0 +1,82 @@
+{
+    "target": "3694a41d861ef961f92463ea0ca48f68122c0638",
+    "affected": {
+        "factor": 3,
+        "service": 0,
+        "gates": 12
+    },
+    "changed_sources": {
+        "public/assets/js/analysis-workspace.js": 3
+    },
+    "objects_by_source": {
+        "public/assets/js/analysis-workspace.js": [
+            "factor/A10",
+            "factor/A12",
+            "factor/A13"
+        ]
+    },
+    "blocked": [],
+    "reviewer": "Codex · техническая проверка A10, A12 и A13 после обработки истечения сессии в форме URL",
+    "jobs": {
+        "verification/address-return-20261218/acceptance.md": {
+            "coverage": {
+                "factor/A10": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/A12": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/A13": [
+                    "specification",
+                    "source_contract"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/customer-path.yml": 53266608394,
+                ".github/workflows/decline-pdf.yml": 53266617246,
+                ".github/workflows/journey32.yml": 53266610930,
+                ".github/workflows/mobile-webkit.yml": 53266615031,
+                ".github/workflows/services32.yml": 53266613101
+            },
+            "results": {
+                "positive": "tests/address_factors.php. Для http://large.example/offer?tag=a&tag=b распознаны http, путь /offer из 6 байтов и запрос из 11. Для HTTPS без пути принят /, фрагмент с вопросом не засчитан в запрос. Девять примеров.",
+                "negative": "11 недопустимых входов не дают измерения. Отклонены чужой источник и несовпадение URL с заданием. В локальной проверке workspace-ui старый предпросмотр скрывается при правке и ответ для другого проекта не разрешает сохранение.",
+                "integration": "Локально проверены шесть пар HTML/PDF на русском, украинском и английском, смена рекомендаций A10 и A13, неизменность сохранённого отчёта. В трёх браузерах на MySQL проверены 54 сценария, включая получение HTTP 401 и отказ записи. Черновик и фокус сохранены. Зависание смоделировано. Проверяется переданный URL, фактическая доступность HTTPS и физический iPhone не оценивались."
+            },
+            "sources": []
+        },
+        "verification/address-return-20261218/review.json": {
+            "coverage": {
+                "factor/A10": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/A12": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/A13": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/customer-path.yml": 53266608394,
+                ".github/workflows/decline-pdf.yml": 53266617246,
+                ".github/workflows/journey32.yml": 53266610930,
+                ".github/workflows/mobile-webkit.yml": 53266615031,
+                ".github/workflows/services32.yml": 53266613101
+            },
+            "results": {
+                "positive": "tests/address_factors.php. Для http://large.example/offer?tag=a&tag=b распознаны http, путь /offer из 6 байтов и запрос из 11. Для HTTPS без пути принят /, фрагмент с вопросом не засчитан в запрос. Девять примеров.",
+                "negative": "11 недопустимых входов не дают измерения. Отклонены чужой источник и несовпадение URL с заданием. В локальной проверке workspace-ui старый предпросмотр скрывается при правке и ответ для другого проекта не разрешает сохранение.",
+                "integration": "Локально проверены шесть пар HTML/PDF на русском, украинском и английском, смена рекомендаций A10 и A13, неизменность сохранённого отчёта. В трёх браузерах на MySQL проверены 54 сценария, включая получение HTTP 401 и отказ записи. Черновик и фокус сохранены. Зависание смоделировано. Проверяется переданный URL, фактическая доступность HTTPS и физический iPhone не оценивались."
+            },
+            "sources": []
+        }
+    }
+}
