@@ -1,19 +1,19 @@
 {
     "object": "factor/A09",
-    "reviewer": "Codex · проверка зависимостей, результатов GitHub Actions и локальных контрольных сценариев",
-    "sha": "ca24a5b881861501b556c7cad5d266b632bdbc62",
+    "reviewer": "Codex · проверка зависимостей и результатов GitHub Actions с контрольным повтором сохранения на MySQL",
+    "sha": "158494c26ab0ed709eac7e9e3ed25f317a54f496",
     "ci": {
-        "sha": "ca24a5b881861501b556c7cad5d266b632bdbc62",
+        "sha": "158494c26ab0ed709eac7e9e3ed25f317a54f496",
         "status": "PASS",
-        "evidence": "verification/rechecks/ca24a5b881861501b556c7cad5d266b632bdbc62.json"
+        "evidence": "verification/rechecks/158494c26ab0ed709eac7e9e3ed25f317a54f496.json"
     },
     "sources": {
+        "public/assets/js/service-workbench.js": "ecf1db8ac2ddf2a8865ef0dc5cd613a1b8c2200ab3f3adcae94e1bdace565e01",
         "src/Dashboard/DashboardView.php": "fd1c9657439d808942f4d6b2e92879f51d5b68b3df499dac07ff9fea60a0b5ff",
         "public/analysis_workspace.php": "c0fb210555f99247b0659a6266ac234157aed49fa87a8c7174712e914f6e1baa",
         "public/index.php": "18ba6e91a0e64268c4ec503483cb9fb4da534e62678b91cbd32fed2ccd06e16d",
         "tests/integration/project_plan_browser.py": "ac33d105397eb422b9c0444b11db4489861102eb592ec98d59efde61b1077533",
         "src/Dashboard/Today.php": "531043e1849f1131c3b0d316457f67299d2620cc782842a55814753dc9558e8c",
-        "public/assets/js/service-workbench.js": "a6985ce294317a027062713d1cc8d8930c75c271e47a256d711ce00c4e3104c0",
         "public/api/local_reports.php": "825c961270ca2d9e83642b4fbe16bebc1a7ad079d28eae99ac7121ccdee86764",
         "src/ServiceWorkbench/Store.php": "e3275d4cb662356daed7685877b460e97a228fbf01e1f04d93ee1c9bb98a2a7e",
         "src/Dashboard/ProjectRepository.php": "835ccfdb2a00453b26aa4ac928ce1d72770226e3e9bb1d02234b71a9f4f115e6",
@@ -133,27 +133,28 @@
         "verification/rechecks/e51e89ebd46c39edd1fdbc9ab78ee2c3835fb0d8.json": "6ffbf783e09177fd5106ead7e8f9283d15572e11a11bf61cad3cd5717e38897b",
         "verification/rechecks/b028f2afb69c6bff1f3d6cc5efb130554fd7ec42.json": "e2f32f52fdce381148b3ca024d8764d91e72c88118fc5ac7f391e0fa6f93b38b",
         "verification/rechecks/14f31de39a756bc2d47308da1fee03bc44168be6.json": "774f73f183ef23fb2f430746c47c7c155e74be82bb3e60ec87941ecc15276b79",
-        "verification/rechecks/ca24a5b881861501b556c7cad5d266b632bdbc62.json": "1a3a48bae7128e47a90f20157c5f785e1ad14aa266eded473f2bb193df6a6a76"
+        "verification/rechecks/ca24a5b881861501b556c7cad5d266b632bdbc62.json": "1a3a48bae7128e47a90f20157c5f785e1ad14aa266eded473f2bb193df6a6a76",
+        "verification/rechecks/158494c26ab0ed709eac7e9e3ed25f317a54f496.json": "92fc6209f1a1c9031f0190f6bef7c50753861d9810e93f75e7abeefc1779f1b0"
     },
     "gates": {
         "specification": {
             "status": "PASS",
-            "evidence": "verification/rechecks/ca24a5b881861501b556c7cad5d266b632bdbc62.json",
+            "evidence": "verification/rechecks/158494c26ab0ed709eac7e9e3ed25f317a54f496.json",
             "recheck_group": "verification/p0-20261218/acceptance.md"
         },
         "source_contract": {
             "status": "PASS",
-            "evidence": "verification/rechecks/ca24a5b881861501b556c7cad5d266b632bdbc62.json",
+            "evidence": "verification/rechecks/158494c26ab0ed709eac7e9e3ed25f317a54f496.json",
             "recheck_group": "verification/p0-20261218/acceptance.md"
         },
         "algorithm_and_counterexamples": {
             "status": "PASS",
-            "evidence": "verification/rechecks/ca24a5b881861501b556c7cad5d266b632bdbc62.json",
+            "evidence": "verification/rechecks/158494c26ab0ed709eac7e9e3ed25f317a54f496.json",
             "recheck_group": "verification/p0-20261218/review.json"
         },
         "recommendation_ui_pdf_reanalysis": {
             "status": "PASS",
-            "evidence": "verification/rechecks/ca24a5b881861501b556c7cad5d266b632bdbc62.json",
+            "evidence": "verification/rechecks/158494c26ab0ed709eac7e9e3ed25f317a54f496.json",
             "recheck_group": "verification/p0-20261218/review.json"
         }
     }

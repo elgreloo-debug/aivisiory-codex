@@ -1,14 +1,14 @@
 {
     "object": "service/schema",
-    "sha": "14f31de39a756bc2d47308da1fee03bc44168be6",
-    "reviewer": "Codex · повторная техническая проверка на изолированных данных PHP/MySQL и в браузерах",
+    "sha": "158494c26ab0ed709eac7e9e3ed25f317a54f496",
+    "reviewer": "Codex · проверка зависимостей и результатов GitHub Actions с контрольным повтором сохранения на MySQL",
     "ci": {
-        "sha": "14f31de39a756bc2d47308da1fee03bc44168be6",
+        "sha": "158494c26ab0ed709eac7e9e3ed25f317a54f496",
         "status": "PASS",
-        "evidence": "verification/rechecks/14f31de39a756bc2d47308da1fee03bc44168be6.json"
+        "evidence": "verification/rechecks/158494c26ab0ed709eac7e9e3ed25f317a54f496.json"
     },
     "sources": {
-        "public/assets/js/service-workbench.js": "a6985ce294317a027062713d1cc8d8930c75c271e47a256d711ce00c4e3104c0",
+        "public/assets/js/service-workbench.js": "ecf1db8ac2ddf2a8865ef0dc5cd613a1b8c2200ab3f3adcae94e1bdace565e01",
         "src/ServiceWorkbench/Store.php": "e3275d4cb662356daed7685877b460e97a228fbf01e1f04d93ee1c9bb98a2a7e",
         "src/Research/Menu.php": "ae9dc6774e349f0c9f3b324723c6ba0f7c74ae5df67ad727f4d268cef641c70b",
         "src/LocalAnalysis/LocalReportStore.php": "b6d2f0c8b42092f3b8c7a873fc9fcafb03d47280eea3276444104c3d75718fd0",
@@ -139,47 +139,48 @@
         "verification/rechecks/ac2aaf8ced0b0e49847f09a124a7913fadd538ae.json": "f944dc3ecd410878fc1ad0ef2df17cbb8a08169dfd6bdaa455c36c2bdad6a67d",
         "verification/rechecks/5ff88a4a538994a7f1adb8173302f3db35744502.json": "817b05fde3bd61f4d264a269c6a2700d8532184191df591103d80f5cf5c6876e",
         "verification/rechecks/0a6eb319b22b95ec3d75d72ea797a14085e7b3fc.json": "9a8762615dfca9fe5eb0e6a67b6edc3077c8d31564c9a9b90eed72159327dddc",
-        "verification/rechecks/14f31de39a756bc2d47308da1fee03bc44168be6.json": "774f73f183ef23fb2f430746c47c7c155e74be82bb3e60ec87941ecc15276b79"
+        "verification/rechecks/14f31de39a756bc2d47308da1fee03bc44168be6.json": "774f73f183ef23fb2f430746c47c7c155e74be82bb3e60ec87941ecc15276b79",
+        "verification/rechecks/158494c26ab0ed709eac7e9e3ed25f317a54f496.json": "92fc6209f1a1c9031f0190f6bef7c50753861d9810e93f75e7abeefc1779f1b0"
     },
     "gates": {
         "persistence_and_access": {
             "status": "PASS",
-            "evidence": "verification/rechecks/14f31de39a756bc2d47308da1fee03bc44168be6.json",
+            "evidence": "verification/rechecks/158494c26ab0ed709eac7e9e3ed25f317a54f496.json",
             "recheck_group": "verification/services32-20261218/review.json"
         },
         "invalid_empty_boundary": {
             "status": "PASS",
-            "evidence": "verification/rechecks/14f31de39a756bc2d47308da1fee03bc44168be6.json",
+            "evidence": "verification/rechecks/158494c26ab0ed709eac7e9e3ed25f317a54f496.json",
             "recheck_group": "verification/services32-20261218/review.json"
         },
         "row_size_time_limits": {
             "status": "PASS",
-            "evidence": "verification/rechecks/14f31de39a756bc2d47308da1fee03bc44168be6.json",
+            "evidence": "verification/rechecks/158494c26ab0ed709eac7e9e3ed25f317a54f496.json",
             "recheck_group": "verification/resilience-20261218/review.json"
         },
         "repeat_cancel_retry": {
             "status": "PASS",
-            "evidence": "verification/rechecks/14f31de39a756bc2d47308da1fee03bc44168be6.json",
+            "evidence": "verification/rechecks/158494c26ab0ed709eac7e9e3ed25f317a54f496.json",
             "recheck_group": "verification/resilience-20261218/review.json"
         },
         "complete_specification": {
             "status": "PASS",
-            "evidence": "verification/rechecks/14f31de39a756bc2d47308da1fee03bc44168be6.json",
+            "evidence": "verification/rechecks/158494c26ab0ed709eac7e9e3ed25f317a54f496.json",
             "recheck_group": "verification/rules-20261218/review.json"
         },
         "all_branch_oracles": {
             "status": "PASS",
-            "evidence": "verification/rechecks/14f31de39a756bc2d47308da1fee03bc44168be6.json",
+            "evidence": "verification/rechecks/158494c26ab0ed709eac7e9e3ed25f317a54f496.json",
             "recheck_group": "verification/rules-20261218/review.json"
         },
         "recommendation_chain": {
             "status": "PASS",
-            "evidence": "verification/rechecks/14f31de39a756bc2d47308da1fee03bc44168be6.json",
+            "evidence": "verification/rechecks/158494c26ab0ed709eac7e9e3ed25f317a54f496.json",
             "recheck_group": "verification/rules-20261218/review.json"
         },
         "visual_pdf_and_reading_order": {
             "status": "PASS",
-            "evidence": "verification/rechecks/14f31de39a756bc2d47308da1fee03bc44168be6.json",
+            "evidence": "verification/rechecks/158494c26ab0ed709eac7e9e3ed25f317a54f496.json",
             "recheck_group": "verification/tri-20261218/acceptance.md"
         }
     }
