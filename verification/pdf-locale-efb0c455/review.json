@@ -1,0 +1,56 @@
+{
+  "revision": "efb0c45523579575b39840cf695fb775fb971e16",
+  "scope": "Только исправленные строки. Порядок чтения всего документа и VoiceOver не подтверждены.",
+  "checks": [
+    {
+      "file": "ru-action_plan.pdf",
+      "sha256": "8194dfa9ece9992092b61e0fc6355a5efefb3249e6e5046dc2c34d841b01fe6f",
+      "poppler_and_orca": "Важность: критическая"
+    },
+    {
+      "file": "ru-conversion_opportunities.pdf",
+      "sha256": "1c2e958d52123ff5320db14ae79ebbe206f8191a7cdc14ae2ac5697224e64acc",
+      "poppler_and_orca": "Приоритет: высокий"
+    },
+    {
+      "file": "uk-action_plan.pdf",
+      "sha256": "6d745d51c09c0430d9960a1387066240d2b8f08f8e0bc688239e624674392acf",
+      "poppler_and_orca": "Важливість: критична"
+    },
+    {
+      "file": "uk-conversion_opportunities.pdf",
+      "sha256": "9f2bf6d9cc25aa5c36a68d77fb640e96d56e086e19be651a268dca60ea9bb303",
+      "poppler_and_orca": "Пріоритет: високий"
+    },
+    {
+      "file": "en-action_plan.pdf",
+      "sha256": "3de141ed2093473e7b392bf3f79861700b4e7dfe4171fd12e3c5f6850e887c94",
+      "poppler_and_orca": "Severity: critical"
+    },
+    {
+      "file": "en-conversion_opportunities.pdf",
+      "sha256": "8cc0e397db5a20f6e0dd7fb10f10f65e8905854b9c52d870bd5adc711f577aa0",
+      "poppler_and_orca": "Priority: high"
+    }
+  ],
+  "local": [
+    "PASS 125 files, 664 rendered pages, 156758 word regions with ink at 72 and 144 dpi combined",
+    "PASS 36 files, 148 rendered pages, 29560 word regions with ink at 72 and 144 dpi combined"
+  ],
+  "remaining": {
+    "catalog": {
+      "visual": 125,
+      "reader": 125,
+      "stale": 0,
+      "failed": 0,
+      "missing_declaration": 125
+    },
+    "extra": {
+      "visual": 36,
+      "reader": 36,
+      "stale": 0,
+      "failed": 0,
+      "missing_declaration": 36
+    }
+  }
+}
