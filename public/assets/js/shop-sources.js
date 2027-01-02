@@ -182,9 +182,21 @@ export function mountShopSources(service,t){
       'Для проверки разметки достаточно HTML страницы, в том числе страницы конкурента. Если у вас нет данных магазина, пропустите импорт. В отчёте у M11, M18 и M22 будет отметка «Не измерено». Это не ошибка страницы.',
       'Для перевірки розмітки достатньо HTML сторінки, зокрема сторінки конкурента. Якщо у вас немає даних магазину, пропустіть імпорт. У звіті біля M11, M18 і M22 буде позначка «Не виміряно». Це не помилка сторінки.',
       'Page HTML is enough to check markup, including on a competitor’s page. If you have no store data, skip the import. The report marks M11, M18 and M22 as “Not measured”. This is not a page error.');
-    by('service-html-field').before(scope);
+    const priceHelp=document.createElement('details');
+    priceHelp.id='shop-price-help';
+    const summary=document.createElement('summary');
+    summary.textContent=t('Почему M11 не сравнил цену?', 'Чому M11 не порівняв ціну?', 'Why was the price not compared in M11?');
+    const hint=document.createElement('p');
+    hint.className='av-help-subtitle';
+    hint.textContent=t(
+      'Сверьте ID товара в Merchant Center с артикулом (SKU) в разметке Product. В HTML выбранной страницы должно быть одно предложение Offer для этого артикула. Цена в результатах поиска на сайте может появиться только после загрузки JavaScript. Без однозначного совпадения «Не измерено» не означает расхождение цен.',
+      'Звірте ID товару в Merchant Center з артикулом (SKU) у розмітці Product. В HTML вибраної сторінки має бути одна пропозиція Offer для цього артикула. Ціна в результатах пошуку на сайті може з’явитися лише після завантаження JavaScript. Якщо товар не вдалося однозначно визначити, «Не виміряно» не означає розбіжності цін.',
+      'Check that the Merchant Center item ID matches the SKU in the Product markup. The selected page HTML should contain one Offer for that SKU. Search results may show the price only after JavaScript loads. If there is no unique match, “Not measured” does not mean that prices differ.');
+    priceHelp.append(summary,hint);
+    by('service-html-field').before(scope,priceHelp);
     const sync=()=>{
       scope.hidden=service.value!=='schema';
+      priceHelp.hidden=scope.hidden;
       const ids=(html.getAttribute('aria-describedby')||'').split(/\s+/).filter(id=>id&&id!==scope.id);
       if(!scope.hidden)ids.push(scope.id);
       if(ids.length)html.setAttribute('aria-describedby',ids.join(' '));

@@ -107,3 +107,29 @@ foreach(['{"rows":[{"status":"A","stat\u0075s":"B"}]}','{"rows":{"0":{"sku":"a"}
  throw new RuntimeException('Ambiguous shop JSON accepted');
 }
 echo "PASS escaped values, repeated and escaped field names, numeric object instead of rows\n";
+
+// A feed link may open search results. Visible prices, MPNs and links alone
+// cannot establish the single Product/Offer match required by M11.
+$url='https://example.org/search/?query=AX7_42';
+$source=['factor'=>'M11','project'=>'7','page_url'=>$url,'source'=>'test-only','captured_at'=>gmdate('Y-m-d\TH:i:s\Z',time()-10)];
+$item=['sku'=>'AX7_42','price'=>'125.80','currency'=>'UAH','variant'=>'uk:UA'];
+$json=json_encode($source+['rows'=>[$item]],JSON_THROW_ON_ERROR);
+$manifest=$source+$item+['row_count'=>1,'max_age_seconds'=>86400,'sha256'=>hash('sha256',$json)];
+$review=['store'=>true,'feed_sku'=>$item['sku'],'feed_currency'=>'UAH','feed_price'=>'125.80',
+ 'exports'=>['M11'=>compact('manifest','json')]];
+foreach(['ru','uk','en'] as $locale){
+ foreach([['','NOT_MEASURED'],['AX7','NOT_MEASURED'],['AX7_42','OBSERVED']] as [$sku,$expected]){
+  $html='<main><a href="'.$url.'">AX7</a> 125,80 грн</main>';
+  if($sku!==''){
+   $product=['@type'=>'Product','mpn'=>'AX7','sku'=>$sku,'offers'=>['@type'=>'Offer','price'=>'125.8','priceCurrency'=>'UAH']];
+   $html.='<script type="application/ld+json">'.json_encode($product,JSON_THROW_ON_ERROR).'</script>';
+  }
+  $report=\AIVisiory\ServiceWorkbench\Executor::run('schema',['html'=>$html,'schema_review'=>$review],7,$locale,['url'=>$url]);
+  $checks=array_column($report['checks'],null,'code');
+  $e=$checks['M11']['evidence'];
+  if($checks['M11']['status']!==$expected||$e['page_bound']!==1||$e['provider_verified']!==false||
+     $e['review_errors']!==($expected==='OBSERVED'?0:null)||$checks['M18']['status']!=='NOT_MEASURED'||
+     $checks['M22']['status']!=='NOT_MEASURED')throw new RuntimeException("Unexpected search result attribution $locale $sku");
+ }
+}
+echo "PASS M11 search landing, distinct MPN and exact offer in three languages\n";

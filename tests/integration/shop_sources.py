@@ -209,14 +209,23 @@ def run(page, landing, lang, data, seen):
         scope=page.locator('#shop-scope')
         scope.wait_for(state='visible')
         missing={'ru':'Не измерено','ua':'Не виміряно','en':'Not measured'}[lang]
+        price_help=page.locator('#shop-price-help')
+        price_help.locator('summary').press('Enter')
+        explanation=price_help.locator('p')
+        explanation.wait_for(state='visible')
+        for label in ('M11','SKU','Product','Offer','Merchant Center','JavaScript',missing):
+            assert label in price_help.inner_text(),(lang,label)
+        assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
+        price_help.locator('summary').press('Enter')
+        assert explanation.is_hidden()
         assert missing in scope.inner_text() and 'shop-scope' in page.locator('#service-html').get_attribute('aria-describedby').split()
         assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
         if not fixed:
             page.select_option('#service-select','technical_seo')
-            assert scope.is_hidden()
+            assert scope.is_hidden() and price_help.is_hidden()
             assert 'shop-scope' not in (page.locator('#service-html').get_attribute('aria-describedby') or '').split()
             page.select_option('#service-select','schema')
-            assert scope.is_visible()
+            assert scope.is_visible() and price_help.is_visible()
             page.fill('#service-html','<html><body><script type="application/ld+json">'+json.dumps({
                 '@context':'https://schema.org','@type':'Product','sku':'AX-108','name':'Public',
                 'offers':{'@type':'Offer','price':'1590.50','priceCurrency':'UAH','availability':'https://schema.org/InStock'}
