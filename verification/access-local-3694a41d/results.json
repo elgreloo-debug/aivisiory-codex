@@ -1,0 +1,56 @@
+{
+  "base": "3694a41d861ef961f92463ea0ca48f68122c0638",
+  "production": false,
+  "synthetic": true,
+  "command": "php scripts/local_ci.php catalog-access",
+  "sources": {
+    "tests/integration/catalog_revocation.py": "563cbe623764c6466e060f92d4f7882714371a88974b76062d61df3f75700a80",
+    "tests/integration/catalog_saved.php": "b5f386052b2b44f9fe329c37c3d6036f50f6ef2032da8b60276c7468c4c7dd61",
+    "scripts/local_ci.php": "a7278f3a66d5fc8d704d10e406584f638a263f53804acffc457ea0dcde8453eb",
+    "public/api/project_urls.php": "ce072b5b1aba0e43617df533e6c316c934a7a66f47f535975a99773b7b156e9f",
+    "public/api/local_reports.php": "825c961270ca2d9e83642b4fbe16bebc1a7ad079d28eae99ac7121ccdee86764",
+    "public/analysis_workspace.php": "c0fb210555f99247b0659a6266ac234157aed49fa87a8c7174712e914f6e1baa"
+  },
+  "checks": [
+    "PASS 35 services RU UK EN, 420 private links, 840 peer or project refusals, 420 revoked links, second project preserved",
+    "PASS 12 project URL reads before and after revocation, search and remaining member preserved",
+    "PASS audit and 49 demo routes before and after revocation, second project and remaining member preserved"
+  ],
+  "notes": [
+    "Использованы 35 сохранённых отчётов тестового проекта, три языка, четыре формата. Проверяли повторное открытие ссылок по HTTP. Файлы, ранее скачанные пользователем, и уже показанный текст вкладки так не проверяются.",
+    "Отдельно выполнены 12 запросов списка URL по трём вариантам поиска до и после отзыва прав. Проверены проект с действующими правами и второй участник. Ответы проверялись на Cache-Control: no-store."
+  ],
+  "webkit_ru": {
+    "first_job": 164957426653,
+    "retry_job": 164963281358,
+    "description": "Первое задание GitHub отменено по лимиту 18 минут. Три последних перехода завершились отказом соединения с 127.0.0.1. Дополнительно запущен tests/integration/journey32.php через временный локальный профиль CLI с LANG32=ru, UI_ENGINE=webkit, EXTRA_ONLY=true, PHP на 127.0.0.1:8123 и изолированной MySQL. Локальная проверка не заменяет повторное задание GitHub и тест на физическом iPhone.",
+    "local": [
+      "Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.",
+      "BROWSER webkit 26.0",
+      "PASS ru search_intent/base 405712",
+      "PASS ru mobile/html 399339",
+      "PASS ru technical_seo/site_graph 448885",
+      "PASS ru technical_seo/url_inventory 404706",
+      "PASS ru pagespeed/lab 429338",
+      "PASS ru keyword_recommendations/topic 393218",
+      "PASS ru monitoring/schedule 393335",
+      "PASS ru gsc/native_envelope 424434",
+      "PASS ru ga4/native_envelope 420252",
+      "PASS ru decline_detection/content_daily 413480",
+      "PASS ru competitor_analysis/numeric 410816",
+      "PASS ru content_gaps/numeric 414604",
+      "ISSUES []"
+    ]
+  },
+  "signed_out_extension": {
+    "base": "87ee7c2ad529f40afb485df28a27e0e78503e974",
+    "checks": [
+      "PASS 35 services RU UK EN, 420 private links, 840 peer or project refusals, 420 revoked links, second project preserved",
+      "PASS 12 project URL reads before and after revocation, search and remaining member preserved",
+      "PASS audit and 49 demo routes before and after revocation, second project and remaining member preserved",
+      "PASS 420 unauthenticated requests without data, localized sign-in and authorized reopening"
+    ],
+    "source_sha256": "c862abac323f9aa921393a7089e5fd09b12695f67bb27aaa31a779719c4d7692",
+    "scope": "420 дополнительных запросов без cookies. На HTML проверены локаль и ссылка входа, на JSON, PDF и CSV ответ содержит только UNAUTHENTICATED. Повторное открытие выполнено с действующей сессией владельца, ввод пароля и внешний вход здесь не проверялись. Остальные сценарии повторены, повтор не добавлен к количеству уникальных ссылок."
+  }
+}

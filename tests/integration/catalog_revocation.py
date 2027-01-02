@@ -25,7 +25,7 @@ def paths(project, report, lang):
 def request(session, path):
     connection = HTTPConnection('127.0.0.1', PORT, timeout=15)
     try:
-        connection.request('GET', path, headers={'Cookie': 'PHPSESSID=' + session})
+        connection.request('GET', path, headers={'Cookie': 'PHPSESSID=' + session} if session else {})
         response = connection.getresponse()
         body = response.read()
         assert 'no-store' in response.getheader('Cache-Control', ''), 'cache'
@@ -92,6 +92,34 @@ def check(session, links, rid, service, status):
             assert body.startswith(b'%PDF-') and f'report-{rid}.pdf' in response.getheader('Content-Disposition', '')
 
 
+def signed_out(links, lang):
+    label = {'en':'Sign in again', 'ru':'Войти снова', 'uk':'Увійти знову'}[lang]
+    for kind, path in links:
+        response, body = request(None, path)
+        assert response.status == 401, (kind, lang, response.status)
+        assert not response.getheader('Content-Disposition')
+        if kind == 'html':
+            assert f'<html lang="{lang}">'.encode() in body
+            assert f'href="/aivisiory/login?lang={lang}">{label}</a>'.encode() in body
+            assert all(s not in body for s in (b'example.org', b'service_report_id', b'project_id', b'id="service-content"'))
+        else:
+            assert json.loads(body) == {'error':'UNAUTHENTICATED'}
+
+
+def inventory(session, project, status, expected=None):
+    for query in ('', 'example.org', 'missing-phrase'):
+        path = '/aivisiory/api/project-urls?' + urlencode(dict(project_id=project, q=query, page=1))
+        response, body = request(session, path)
+        assert response.status == status, (project, query, status, response.status)
+        record = json.loads(body)
+        if status == 403:
+            assert record == {'error': 'FORBIDDEN'}
+        else:
+            urls = [row['url'] for row in record['items']]
+            assert urls == ([expected] if expected and query in expected else [])
+            assert record['total'] == len(urls)
+
+
 def command(proc, value):
     proc.stdin.write(value + '\n')
     proc.stdin.flush()
@@ -105,27 +133,36 @@ with subprocess.Popen([os.environ['PHP_BIN'], '-d', 'display_errors=stderr', 'te
         assert len(reports) == 35
         second, control = json.loads(command(proc, 'control'))
         assert first != second
-        other = list(paths(second, control, 'en'))
-        check(owner, other, control, 'history', 200)
+        langs = ('ru', 'uk', 'en')
+        inventory(owner, first, 200, 'https://example.org/page')
         workspace(owner, first, 'example.org', 200, second)
         saved = []
-        for service, record in reports.items():
-            rid = record['id']
-            urls = list(paths(first, rid, 'en'))
-            check(owner, urls, rid, service, 200)
-            check(peer, urls, rid, service, 404)
-            check(owner, paths(second, rid, 'en'), rid, service, 404)
-            saved.append((urls, rid, service))
+        for lang in langs:
+            check(owner, paths(second, control, lang), control, 'history', 200)
+            for service, record in reports.items():
+                rid = record['id']
+                urls = list(paths(first, rid, lang))
+                signed_out(urls, lang)
+                check(owner, urls, rid, service, 200)
+                check(peer, urls, rid, service, 404)
+                check(owner, paths(second, rid, lang), rid, service, 404)
+                saved.append((urls, rid, service))
         assert command(proc, 'revoke') == 'revoked'
+        inventory(owner, first, 403)
+        inventory(owner, second, 200)
+        inventory(peer, first, 200, 'https://example.org/page')
         workspace(owner, first, 'example.org', 403)
         workspace(owner, second, 'second.example', 200)
         workspace(peer, first, 'example.org', 200, second)
         for urls, rid, service in saved:
             check(owner, urls, rid, service, 403)
-        check(owner, other, control, 'history', 200)
+        for lang in langs:
+            check(owner, paths(second, control, lang), control, 'history', 200)
     finally:
         proc.stdin.close()
         if proc.wait(timeout=15):
             raise RuntimeError('Fixture cleanup failed')
-print('PASS 35 services, 140 private links, 280 peer or project refusals, 140 revoked links, second project preserved')
+print('PASS 35 services RU UK EN, 420 private links, 840 peer or project refusals, 420 revoked links, second project preserved')
+print('PASS 12 project URL reads before and after revocation, search and remaining member preserved')
 print('PASS audit and 49 demo routes before and after revocation, second project and remaining member preserved')
+print('PASS 420 unauthenticated requests without data, localized sign-in and authorized reopening')
