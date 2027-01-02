@@ -60,6 +60,7 @@ export function mountPages(service,t){
   const error=t('Не удалось загрузить список.','Не вдалося завантажити список.','Could not load the list.');
   const loading=t('Загрузка…','Завантаження…','Loading…');
   const selected=by('selected-url-id');
+  mountCheckWait(selected,by,t,request);
   let generation=0,next=null,timer,controller,displayed;
   async function request(data,signal){
     const body=new URLSearchParams({...data,project_id:config.project,csrf:by('intake-form').elements.csrf.value});
@@ -276,4 +277,79 @@ export function mountPages(service,t){
       returnFocus(trigger,login.hidden?input:login);
     }
   };
+}
+
+function mountCheckWait(selected,by,t,request){
+  const live=by('check-published'),batch=by('check-with-batch'),feedback=by('check-feedback');
+  if(!selected || !live || !feedback)return;
+  const buttons=[live,batch].filter(Boolean);
+  const wait=document.createElement('p');
+  wait.id='live-check-wait';
+  wait.hidden=true;
+  wait.setAttribute('role','status');
+  const label=document.createElement('span'),clock=document.createElement('strong');
+  clock.setAttribute('role','timer');
+  clock.setAttribute('aria-live','off');
+  wait.append(label,clock);
+  live.before(wait);
+  let version=0,deadline=0,timer,pending;
+  const clear=()=>{
+    clearTimeout(timer);
+    deadline=0;
+    wait.hidden=true;
+    for(const button of buttons){
+      button.removeAttribute('aria-disabled');
+      button.removeAttribute('aria-describedby');
+    }
+  };
+  function tick(){
+    clearTimeout(timer);
+    const left=Math.ceil((deadline-Date.now())/1000);
+    if(left<=0){clear();return;}
+    clock.textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0');
+    timer=setTimeout(tick,Math.min(1000,deadline-Date.now()));
+  }
+  function refresh(){
+    const id=selected.value,current=++version;
+    pending?.abort();
+    clear();
+    if(!Number(id))return;
+    timer=setTimeout(async()=>{
+      const controller=pending=new AbortController();
+      const timeout=setTimeout(()=>controller.abort(),5000);
+      try{
+        const {scope,retry_after:seconds}=await request({mode:'check_availability',url_id:id},controller.signal);
+        if(current!==version || id!==selected.value || !['page','account'].includes(scope)
+          || !Number.isInteger(seconds) || seconds<1 || seconds>(scope==='page'?60:900))return;
+        deadline=Date.now()+seconds*1000;
+        label.textContent=scope==='page'
+          ?t('Эту страницу можно проверить через ','Цю сторінку можна перевірити через ','This page can be checked again in ')
+          :t('Лимит проверок исчерпан. Повторите через ','Ліміт перевірок вичерпано. Повторіть через ','Limit reached. Try again in ');
+        // Replace the generic fifteen-minute fallback only when we have a measured window.
+        if(!feedback.querySelector('a') && /15 (минут|хвилин|minutes)/.test(feedback.textContent))feedback.textContent='';
+        wait.hidden=false;
+        for(const button of buttons){
+          button.setAttribute('aria-disabled','true');
+          button.setAttribute('aria-describedby',wait.id);
+        }
+        tick();
+      }catch{/* A missing estimate must not prevent a server-authorized check. */}
+      finally{clearTimeout(timeout);}
+    },120);
+  }
+  for(const button of buttons){
+    button.addEventListener('click',event=>{
+      if(!deadline)return;
+      if(Date.now()>=deadline){clear();return;}
+      event.preventDefault();
+      event.stopImmediatePropagation();
+    },true);
+    new MutationObserver(()=>{
+      if(button.getAttribute('aria-busy')==='false')refresh();
+    }).observe(button,{attributes:true,attributeFilter:['aria-busy']});
+  }
+  selected.addEventListener('change',refresh);
+  window.addEventListener('pageshow',event=>{if(event.persisted)refresh();});
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden && deadline)tick();});
+  refresh();
 }

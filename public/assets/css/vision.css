@@ -1336,3 +1336,7 @@ body.client-dashboard #dashboard-project-cancel{
 }
 #service-content .evidence-item p[data-factor-state="OBSERVED"]{color:#473695;background:#f0edff}
 #service-content .evidence-item p[data-factor-state="NEEDS_REVIEW"]{color:#873900;background:#fff1de}
+
+#live-check-wait:not([hidden]){padding:.75rem 1rem;background:#f3f1ff;border:1px solid #dbd6ff;color:#342775;border-radius:.75rem}
+#live-check-wait strong{display:inline-block;font-variant-numeric:tabular-nums}
+#check-page :is(#check-published,#check-with-batch)[aria-disabled="true"]{cursor:not-allowed;background:#eff0f7;color:#51546a;border:1px solid #d4d7e6;box-shadow:none}

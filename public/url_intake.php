@@ -1,16 +1,24 @@
 <?php
 declare(strict_types=1);
 require_once __DIR__.'/../src/Security.php';require_once __DIR__.'/../src/SessionGuard.php';require_once __DIR__.'/../src/Db.php';require_once __DIR__.'/../src/Dashboard/UrlIntake.php';require_once __DIR__.'/../src/Dashboard/UrlFileParser.php';
-use AIVisiory\Security\Security;use AIVisiory\Security\SessionGuard;use AIVisiory\Infrastructure\Db;use AIVisiory\Dashboard\UrlIntake;use AIVisiory\Dashboard\UrlFileParser;
+use AIVisiory\Security\Security;use AIVisiory\Security\SessionGuard;use AIVisiory\Dashboard\UrlIntake;use AIVisiory\Dashboard\UrlFileParser;
 Security::headers();header('Content-Type: application/json; charset=utf-8');header('Cache-Control: no-store');
 if(($_SERVER['REQUEST_METHOD']??'')!=='POST'){http_response_code(405);echo json_encode(['error'=>'METHOD_NOT_ALLOWED']);exit;}
 session_start(Security::sessionOptions(!empty($_SERVER['HTTPS'])&&$_SERVER['HTTPS']!=='off'));
 try{
- SessionGuard::touch();$identity=Security::requireIdentity($_SESSION);Security::requireCsrf($_POST['csrf']??null);
+ $db=SessionGuard::touchAndConnect();$identity=Security::requireIdentity($_SESSION);Security::requireCsrf($_POST['csrf']??null);
  $project=filter_var($_POST['project_id']??null,FILTER_VALIDATE_INT,['options'=>['min_range'=>1]]);if(!$project)throw new InvalidArgumentException('INVALID_PROJECT');
- $db=Db::connect();$q=$db->prepare('SELECT p.hostname FROM projects p JOIN project_memberships pm ON pm.project_id=p.id AND pm.tenant_id=p.tenant_id AND pm.user_id=:u AND pm.revoked_at IS NULL JOIN tenant_memberships tm ON tm.tenant_id=p.tenant_id AND tm.user_id=:u2 AND tm.revoked_at IS NULL WHERE p.id=:p AND p.tenant_id=:t AND p.archived_at IS NULL');
+ $q=$db->prepare('SELECT p.hostname FROM projects p JOIN project_memberships pm ON pm.project_id=p.id AND pm.tenant_id=p.tenant_id AND pm.user_id=:u AND pm.revoked_at IS NULL JOIN tenant_memberships tm ON tm.tenant_id=p.tenant_id AND tm.user_id=:u2 AND tm.revoked_at IS NULL WHERE p.id=:p AND p.tenant_id=:t AND p.archived_at IS NULL');
  $q->execute(['u'=>$identity['user_id'],'u2'=>$identity['user_id'],'p'=>$project,'t'=>$identity['tenant_id']]);$host=$q->fetchColumn();if(!is_string($host))throw new RuntimeException('FORBIDDEN');
  $action=$_POST['mode']??'preview';
+ if($action==='check_availability'){
+  $url=filter_var($_POST['url_id']??null,FILTER_VALIDATE_INT,['options'=>['min_range'=>1]]);
+  if(!$url)throw new InvalidArgumentException('INVALID_URL_ID');
+  if(!Security::urlAccess($db,$identity['tenant_id'],$project,$url))throw new RuntimeException('FORBIDDEN');
+  require_once __DIR__.'/../src/Dashboard/CheckAvailability.php';
+  echo json_encode(\AIVisiory\Dashboard\CheckAvailability::read($db,$identity['tenant_id'],$identity['user_id'],$url,time()),JSON_THROW_ON_ERROR);
+  exit;
+ }
  if($action==='service_pages'){
   require_once __DIR__.'/../src/Dashboard/ServicePages.php';
   echo json_encode(\AIVisiory\Dashboard\ServicePages::listing($db,$identity['tenant_id'],$project,$identity['user_id'],$_POST),JSON_THROW_ON_ERROR);

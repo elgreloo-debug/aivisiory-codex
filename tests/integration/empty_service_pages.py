@@ -100,6 +100,80 @@ with subprocess.Popen([os.environ['PHP_BIN'],'-d','display_errors=stderr','tests
                         assert counts()==before
                         assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
                         print('PASS',engine,lang,'new project, home and catalog pending in all 35 services, no charges',flush=True)
+                        # Fill real fixed windows without requesting any public URL.
+                        seed=r"""
+                        require 'src/Db.php';require 'src/Seo/PageCheckLimiter.php';
+                        $db=AIVisiory\Infrastructure\Db::connect();
+                        $q=$db->prepare('SELECT u.id,u.tenant_id,m.user_id FROM project_urls u
+                            JOIN project_memberships m ON m.project_id=u.project_id AND m.tenant_id=u.tenant_id
+                            WHERE u.project_id=? ORDER BY u.id');
+                        $q->execute([(int)$argv[1]]);
+                        [$url,$tenant,$user]=$q->fetch(PDO::FETCH_NUM);
+                        $next=$q->fetchColumn();
+                        $now=time();
+                        foreach(AIVisiory\Seo\PageCheckLimiter::dimensions($tenant,$user,$url,$now) as $i=>$d){
+                            $db->prepare('DELETE FROM seo_check_limits WHERE scope_key=?')->execute([$d['key']]);
+                            if(str_contains($argv[2],(string)$i)){
+                                $add=$db->prepare('INSERT INTO seo_check_limits VALUES(?,?,?)');
+                                foreach([$now,$now+60] as $stamp){
+                                    $start=AIVisiory\Seo\PageCheckLimiter::dimensions($tenant,$user,$url,$stamp)[$i]['start'];
+                                    if($stamp===$now || $start!==$d['start'])$add->execute([$d['key'],$start,$d['max']]);
+                                }
+                            }
+                        }
+                        echo json_encode([$url,$next]);
+                        """
+                        def limits(scopes):
+                            return json.loads(subprocess.check_output([os.environ['PHP_BIN'],'-r',seed,created,scopes]))
+                        first,second=limits('2')
+                        try:
+                            payload=dict(project_id=created,csrf=csrf,url_id=first,mode='check_availability')
+                            def availability(**changes):
+                                return page.request.post(base+'/aivisiory/url-intake',form={**payload,**changes})
+                            status=availability()
+                            assert status.ok,(status.status,status.text())
+                            data=status.json()
+                            assert data['scope']=='page' and 1<=data['retry_after']<=60
+                            assert availability(url_id=second).json()['retry_after']==0
+                            assert availability(url_id=0).status==422
+                            assert availability(url_id=999999999).status==403
+                            assert availability(csrf='').status==403
+                            target=f'{base}/aivisiory/analysis-workspace?project_id={created}&lang={lang}&url_id={first}'
+                            assert page.goto(target).ok
+                            timer=page.locator('#live-check-wait')
+                            expect(timer).to_contain_text({'ru':'Эту страницу','uk':'Цю сторінку','en':'This page'}[lang])
+                            assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
+                            picker=page.locator('#workspace-page-picker')
+                            picker.select_option(str(second))
+                            expect(timer).to_be_hidden()
+                            expect(page.locator('#check-published')).to_be_enabled()
+                            limits('12')
+                            data=availability().json()
+                            assert data['scope']=='account' and 1<=data['retry_after']<=900
+                            picker.select_option(str(first))
+                            expect(timer).to_contain_text({'ru':'Лимит','uk':'Ліміт','en':'Limit'}[lang])
+                            limits('0')
+                            assert availability(url_id=second).json()['scope']=='account'
+                            for selector in ('#check-published','#check-with-batch'):
+                                expect(page.locator(selector)).to_have_attribute('aria-disabled','true')
+                            # No live request may escape on a blocked click, even via keyboard.
+                            attempts=[]
+                            page.route('**/page-check',lambda r:(attempts.append(1),r.abort()))
+                            page.locator('#check-published').press('Enter')
+                            page.locator('#check-with-batch').evaluate('button=>button.click()')
+                            assert not attempts
+                            page.evaluate("""()=>{
+                                const now=Date.now;
+                                Date.now=()=>now()+901000;
+                                document.dispatchEvent(new Event('visibilitychange'));
+                            }""")
+                            expect(timer).to_be_hidden()
+                            expect(page.locator('#check-published')).to_be_enabled()
+                            assert not attempts
+                            page.unroute('**/page-check')
+                        finally:
+                            limits('')
+                        print('PASS',engine,lang,'page, user and tenant limits, URL switch, no network checks',flush=True)
                         endpoint=base+'/aivisiory/project-create'
                         def submit(address,status):
                             field=page.locator('#hostname')
