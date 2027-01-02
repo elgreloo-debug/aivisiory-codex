@@ -1,0 +1,84 @@
+{
+    "target": "a86297a2c4f7b8a2c7fbc51c467e181fd21218c7",
+    "affected": {
+        "factor": 1,
+        "service": 0,
+        "gates": 4
+    },
+    "changed_sources": {
+        "src/SessionGuard.php": 1
+    },
+    "objects_by_source": {
+        "src/SessionGuard.php": [
+            "factor/A01"
+        ]
+    },
+    "blocked": [],
+    "reviewer": "Codex · повторная проверка A01 после исправления языка формы входа в Safari",
+    "jobs": {
+        "verification/growth-20261217/acceptance.json": {
+            "coverage": {
+                "factor/A01": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/services32.yml": 53249826165,
+                ".github/workflows/service-rules.yml": 53249824115,
+                ".github/workflows/retention-access.yml": 53249821928,
+                ".github/workflows/mobile-webkit.yml": 53249819962,
+                ".github/workflows/journey32.yml": 53249817913,
+                ".github/workflows/import-factors.yml": 53249815828,
+                ".github/workflows/dashboard-metrics.yml": 53249813764,
+                ".github/workflows/customer-path.yml": 53249810965,
+                ".github/workflows/cabinet-checks.yml": 53249808101
+            },
+            "results": {
+                "positive": "A01 page report checks passed for captured status and redirects, including the boundaries of the measurement.",
+                "negative": "Missing capture and inconsistent evidence rejected. Unauthenticated requests cannot see the project and receive only the allowlisted locale.",
+                "integration": "Disposable PHP and MySQL login checks covered ru, uk, ua, en and an unknown locale. All 27 HTML and two JSON resources responded after login. The nine CI workflows passed on the candidate."
+            },
+            "sources": {
+                "factor/A01": [
+                    "src/SessionGuard.php",
+                    "tests/a01_transport.php",
+                    "tests/a01_page_report.php"
+                ]
+            }
+        },
+        "verification/html9-20261217/acceptance.md": {
+            "coverage": {
+                "factor/A01": [
+                    "specification",
+                    "source_contract"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/services32.yml": 53249826165,
+                ".github/workflows/service-rules.yml": 53249824115,
+                ".github/workflows/retention-access.yml": 53249821928,
+                ".github/workflows/mobile-webkit.yml": 53249819962,
+                ".github/workflows/journey32.yml": 53249817913,
+                ".github/workflows/import-factors.yml": 53249815828,
+                ".github/workflows/dashboard-metrics.yml": 53249813764,
+                ".github/workflows/customer-path.yml": 53249810965,
+                ".github/workflows/cabinet-checks.yml": 53249808101
+            },
+            "results": {
+                "positive": "A01 transport passed for 500 status codes and 16 direct or redirect paths.",
+                "negative": "Timeout and import guards passed. A customer login redirect does not change the HTTP evidence for the audited URL.",
+                "integration": "Disposable PHP and MySQL login checks covered ru, uk, ua, en and an unknown locale. All 27 HTML and two JSON resources responded after login. The nine CI workflows passed on the candidate."
+            },
+            "sources": {
+                "factor/A01": [
+                    "src/SessionGuard.php",
+                    "tests/a01_transport.php",
+                    "tests/a01_page_report.php"
+                ]
+            }
+        }
+    }
+}
