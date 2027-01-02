@@ -1071,6 +1071,20 @@ function accountHeader(){
   menu.addEventListener('focusout',e=>{if(e.relatedTarget&&!menu.contains(e.relatedTarget))dismiss();});
 }
 projectMenu().then(()=>{languageMenu();accountHeader();});
+// Changing input type replaces the select along with the branch-specific fields.
+// Capture ownership before the rebuild, then restore only a lost focus on bubbling.
+const profileFields=q('#service-profile-fields');
+if(profileFields){
+  const focusedChanges=new WeakSet();
+  profileFields.addEventListener('change',event=>{
+    if(event.target.id==='service-input-branch' && document.activeElement===event.target)
+      focusedChanges.add(event);
+  },true);
+  profileFields.addEventListener('change',event=>{
+    if(focusedChanges.has(event) && !event.target.isConnected && document.activeElement===document.body)
+      q('#service-input-branch',profileFields)?.focus({preventScroll:true});
+  });
+}
 // The shop import is only needed for structured data checks. Keep the standard
 // single-file form available when the optional module cannot load.
 const servicePicker=q('#service-select');

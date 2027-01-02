@@ -274,7 +274,7 @@ try {
             localResearchWeb($dir,8193,$web,true);
             runLocalTests(['tests/cabinet_outcomes.php','tests/service_page_copy_20261228.php',
                 'tests/catalog_locale_integrity.php','tests/content_error_translations_20261115.php'],$log);
-            foreach(['cabinet_mutation','cabinet_language'] as $test)
+            foreach(['cabinet_mutation','cabinet_language','service_branch_focus','grid_focus'] as $test)
                 launchLocal(['timeout','360s','python3','-B',"tests/integration/$test.py"],$log);
             if (preg_match('/(?:Warning|Notice|Fatal error|Deprecated|Parse error):/i',file_get_contents("$dir/http.log").file_get_contents($log)))
                 throw new RuntimeException('PHP diagnostics during cabinet checks');

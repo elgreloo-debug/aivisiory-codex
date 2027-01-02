@@ -1,0 +1,123 @@
+{
+  "source": "public/assets/js/vision.js",
+  "base": "606fa901",
+  "before_sha256": "40e3f627df9c1f03f32c65d1b745a8ff9f8d7eb422c3470911f5d39315640719",
+  "after_sha256": "d5350b088e1e4711f700c431a5038def2ad6916ac47150ef2616337b566e12be",
+  "browsers": {
+    "firefox": [
+      "BROWSER firefox 153.0",
+      "PASS firefox ru 35 services 6 branch pickers",
+      "PASS firefox ua 35 services 6 branch pickers",
+      "PASS firefox en 35 services 6 branch pickers"
+    ],
+    "chromium": [
+      "BROWSER chromium 156.0.8078.79",
+      "PASS chromium ru 35 services 6 branch pickers",
+      "PASS chromium ua 35 services 6 branch pickers",
+      "PASS chromium en 35 services 6 branch pickers"
+    ],
+    "webkit": [
+      "BROWSER webkit 26.5",
+      "PASS webkit ru 35 services 6 branch pickers",
+      "PASS webkit ua 35 services 6 branch pickers",
+      "PASS webkit en 35 services 6 branch pickers"
+    ]
+  },
+  "firefox_probe": {
+    "before": [
+      "ru technical_seo 0 1 BODY",
+      "ru keyword_recommendations 0 1 BODY",
+      "ru search_intent 0 1 BODY",
+      "ru mobile 0 1 BODY",
+      "ru decline_detection 0 1 BODY",
+      "ru monitoring 0 1 BODY",
+      "errors 0",
+      "ua technical_seo 0 1 BODY",
+      "ua keyword_recommendations 0 1 BODY",
+      "ua search_intent 0 1 BODY",
+      "ua mobile 0 1 BODY",
+      "ua decline_detection 0 1 BODY",
+      "ua monitoring 0 1 BODY",
+      "errors 0",
+      "en technical_seo 0 1 BODY",
+      "en keyword_recommendations 0 1 BODY",
+      "en search_intent 0 1 BODY",
+      "en mobile 0 1 BODY",
+      "en decline_detection 0 1 BODY",
+      "en monitoring 0 1 BODY",
+      "errors 0"
+    ],
+    "after": [
+      "ru technical_seo 0 1 service-input-branch",
+      "ru keyword_recommendations 0 1 service-input-branch",
+      "ru search_intent 0 1 service-input-branch",
+      "ru mobile 0 1 service-input-branch",
+      "ru decline_detection 0 1 service-input-branch",
+      "ru monitoring 0 1 service-input-branch",
+      "errors 0",
+      "ua technical_seo 0 1 service-input-branch",
+      "ua keyword_recommendations 0 1 service-input-branch",
+      "ua search_intent 0 1 service-input-branch",
+      "ua mobile 0 1 service-input-branch",
+      "ua decline_detection 0 1 service-input-branch",
+      "ua monitoring 0 1 service-input-branch",
+      "errors 0",
+      "en technical_seo 0 1 service-input-branch",
+      "en keyword_recommendations 0 1 service-input-branch",
+      "en search_intent 0 1 service-input-branch",
+      "en mobile 0 1 service-input-branch",
+      "en decline_detection 0 1 service-input-branch",
+      "en monitoring 0 1 service-input-branch",
+      "errors 0"
+    ]
+  },
+  "project_checks": [
+    "PASS 58 branches, lazy source, draft, search, ordering and paging",
+    "PASS history UI",
+    "PASS dashboard cancel, selected domain, offline, filters, focus chromium ru",
+    "PASS project switch, axe, cancel, draft, audit, 98 links, old report and peer refusal chromium ru",
+    "PASS dashboard cancel, selected domain, offline, filters, focus chromium ua",
+    "PASS project switch, axe, cancel, draft, audit, 98 links, old report and peer refusal chromium ua",
+    "PASS dashboard cancel, selected domain, offline, filters, focus chromium en",
+    "PASS project switch, axe, cancel, draft, audit, 98 links, old report and peer refusal chromium en",
+    "PASS revoked project blocked, second project available chromium",
+    "PASS dashboard cancel, selected domain, offline, filters, focus firefox ru",
+    "PASS project switch, axe, cancel, draft, audit, 98 links, old report and peer refusal firefox ru",
+    "PASS dashboard cancel, selected domain, offline, filters, focus firefox ua",
+    "PASS project switch, axe, cancel, draft, audit, 98 links, old report and peer refusal firefox ua",
+    "PASS dashboard cancel, selected domain, offline, filters, focus firefox en",
+    "PASS project switch, axe, cancel, draft, audit, 98 links, old report and peer refusal firefox en",
+    "PASS revoked project blocked, second project available firefox",
+    "PASS dashboard cancel, selected domain, offline, filters, focus webkit ru",
+    "PASS project switch, axe, cancel, draft, audit, 98 links, old report and peer refusal webkit ru",
+    "PASS dashboard cancel, selected domain, offline, filters, focus webkit ua",
+    "PASS project switch, axe, cancel, draft, audit, 98 links, old report and peer refusal webkit ua",
+    "PASS dashboard cancel, selected domain, offline, filters, focus webkit en",
+    "PASS project switch, axe, cancel, draft, audit, 98 links, old report and peer refusal webkit en",
+    "PASS revoked project blocked, second project available webkit"
+  ],
+  "test_sha256": "268f671b33e6ef19b1ec7c8c904c5a403166244826a0715f7f4eb6300a97f12f",
+  "grid": {
+    "firefox": [
+      "PASS firefox ru sort and append, focus retained and restored",
+      "PASS firefox ua sort and append, focus retained and restored",
+      "PASS firefox en sort and append, focus retained and restored"
+    ],
+    "chromium": [
+      "PASS chromium ru sort and append, focus retained and restored",
+      "PASS chromium ua sort and append, focus retained and restored",
+      "PASS chromium en sort and append, focus retained and restored"
+    ],
+    "webkit": [
+      "PASS webkit ru sort and append, focus retained and restored",
+      "PASS webkit ua sort and append, focus retained and restored",
+      "PASS webkit en sort and append, focus retained and restored"
+    ]
+  },
+  "grid_before": "Chromium: control returned focus away from search on both pagination and sorting",
+  "grid_sources": {
+    "public/assets/js/live-grid.js": "6db41dfab68364e47bdc7241fe784bc76500bdf9e26152a9c7dfa2f40f42517f",
+    "tests/integration/grid_focus.py": "b0ec539143ed8ba35965b098f50f84a8d2e0d1a965ba672130bbce478c5dfff7"
+  },
+  "scope": "Synthetic MySQL. Keyboard focus only. No screen reader. WebKit used select_option for branch changes and real Tab traversal. Firefox content sandbox disabled in isolated local harness. Project checks concern vision.js only."
+}

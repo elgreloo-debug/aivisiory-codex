@@ -93,6 +93,9 @@
         const activeMode = next.querySelector('[data-active-mode]')?.dataset.activeMode;
         if (modeField && (activeMode !== url.searchParams.get(p + 'mode') ||
             (append && activeMode !== modeField.value))) throw Error();
+        // A disabled More button can leave focus on body. If the user has moved
+        // to the search box or another widget, keep their new focus instead.
+        const restoreFocus = document.activeElement === document.body || result.contains(document.activeElement);
         let firstAdded;
         if (append) {
           const currentRows = result.querySelector('tbody');
@@ -126,13 +129,15 @@
         if (switchTo) {
           input.value = '';
           setField.value = switchTo;
+        }
+        if (restoreFocus && switchTo) {
           result.querySelector('[data-grid-set][aria-current="true"]')?.focus({preventScroll:true});
-        } else if (focusKey.startsWith('mode:')) {
+        } else if (restoreFocus && focusKey.startsWith('mode:')) {
           [...result.querySelectorAll('[data-grid-mode]')].find(a => a.dataset.gridMode === focusKey.slice(5))?.focus({preventScroll:true});
-        } else if (focusKey) {
+        } else if (restoreFocus && focusKey) {
           const focus = [...result.querySelectorAll('[data-grid-sort]')].find(a => a.dataset.gridSort === focusKey);
           focus?.focus({preventScroll:true});
-        } else if (firstAdded) {
+        } else if (restoreFocus && firstAdded) {
           firstAdded.tabIndex = -1;
           firstAdded.focus({preventScroll:true});
         }

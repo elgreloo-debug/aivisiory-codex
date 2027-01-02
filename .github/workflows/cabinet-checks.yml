@@ -58,6 +58,8 @@ jobs:
           trap 'kill "$server" || true' EXIT
           timeout 360s "$RUNNER_TEMP/browser/bin/python" -B tests/integration/cabinet_mutation.py
           timeout 360s "$RUNNER_TEMP/browser/bin/python" -B tests/integration/cabinet_language.py
+          timeout 120s "$RUNNER_TEMP/browser/bin/python" -B tests/integration/service_branch_focus.py
+          timeout 120s "$RUNNER_TEMP/browser/bin/python" -B tests/integration/grid_focus.py
           if grep -Ei '(Warning|Notice|Fatal error|Deprecated|Parse error):' "$RUNNER_TEMP/cabinet.log"  > "$RUNNER_TEMP/diagnostics"; then
             sed -E 's/[A-Za-z0-9_-]{28,}/[redacted]/g' "$RUNNER_TEMP/diagnostics" | sort -u | head -5
             exit 1
