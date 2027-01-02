@@ -196,6 +196,27 @@ with sync_playwright() as pw:
         p.locator('.project-switcher .av-project-find').click()
         matches=p.locator('#av-project-dialog .av-project-hits button')
         more_projects=p.locator('#av-project-dialog .av-project-next')
+        more_projects.wait_for(state='visible')
+        # Layout regression only. Supply the measured visible height independently
+        # of the layout viewport, then restore the browser's native getter.
+        term=p.locator('#av-project-term')
+        original_y=term.bounding_box()['y']
+        try:
+            p.evaluate('''() => {
+                Object.defineProperty(visualViewport,'height',{configurable:true,value:439.65625});
+                visualViewport.dispatchEvent(new Event('resize'));
+            }''')
+            verify(more_projects.evaluate('e=>e.getBoundingClientRect().bottom<=visualViewport.height'),
+                   'project continuation button below visible area')
+            verify(abs(term.bounding_box()['y']-original_y)<1,'search moved after visible height changed')
+            verify(p.locator('.av-project-hits').evaluate('e=>e.clientHeight>=44 && e.scrollHeight>e.clientHeight'),
+                   'no usable project list scroll area')
+        finally:
+            p.evaluate('''() => {
+                delete visualViewport.height;
+                visualViewport.dispatchEvent(new Event('resize'));
+            }''')
+        verify(more_projects.evaluate('e=>e.getBoundingClientRect().bottom>440'),'project list height did not recover')
         for target in (20,40,53):
             if target>20:more_projects.click()
             matches.nth(target-1).wait_for(state='attached')

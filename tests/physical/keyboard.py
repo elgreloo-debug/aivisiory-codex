@@ -137,8 +137,9 @@ def check(driver,login,paths,lang,base,shot,record,save):
     wait.until(lambda d:d.find_elements(By.ID,'vision-menu'))
     driver.get(dict(paths)['dashboard']+'&lang='+lang)
     def modal():
-        wait.until(lambda d:d.find_element(By.CSS_SELECTOR,'.av-project-find'))
-        find('.av-project-find').click()
+        trigger=wait.until(lambda d:next((item for item in d.find_elements(By.CSS_SELECTOR,'.av-project-find')
+                                         if item.is_displayed() and item.is_enabled()),None))
+        trigger.click()
         wait.until(lambda d:js("return !!document.querySelector('#av-project-dialog[open] .av-project-hits button')"))
         term='#av-project-term'
         measure('07-окно',term)
