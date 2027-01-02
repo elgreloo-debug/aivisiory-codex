@@ -1,5 +1,6 @@
 """Отдельный протокол iOS. Вывод о клавиатуре требует просмотра снимков и записи."""
 import json
+import os
 import time
 from selenium.webdriver.common.by import By
 from selenium.webdriver.common.keys import Keys
@@ -30,7 +31,7 @@ def check(driver,login,paths,lang,base,shot,record,save):
           results:box(e.closest('dialog')?.querySelector('.av-project-hits')),
           active:box(document.activeElement),font:getComputedStyle(e).fontSize,safePadding:inset,
           button:box(e.closest('form')?.querySelector('button[type=submit]')),lang:document.documentElement.lang,
-          locale:navigator.language,agent:navigator.userAgent,length:e.value.length})""",selector))
+          locale:navigator.language,agent:navigator.userAgent,length:e.value?.length??null})""",selector))
         values['viewport']=js("return document.querySelector('meta[name=viewport]').content")
         values['frames']=json.loads(js('return JSON.stringify(window.avFrames||[])'))
         js('window.avFrames=[]')
@@ -101,7 +102,9 @@ def check(driver,login,paths,lang,base,shot,record,save):
         find(pwd).send_keys(login[1])
         measure('06-перед-отправкой',pwd)
     driver.get(base+'/login?lang='+lang)
-    track('Портретная форма входа',lambda:close_cases('вход-портрет'))
+    only_picker=os.getenv('AV_PICKER_ONLY')=='yes'
+    if not only_picker:
+        track('Портретная форма входа',lambda:close_cases('вход-портрет'))
     def done():
         driver.get(base+'/login?lang='+lang)
         tap(email)
@@ -113,17 +116,19 @@ def check(driver,login,paths,lang,base,shot,record,save):
         watch(email)
         js('mobile: tap',{'x':361,'y':534})
         measure('done-после',email)
-    track('Кнопка Done',done)
+    if not only_picker:
+        track('Кнопка Done',done)
     def horizontal():
         driver.orientation='LANDSCAPE'
         wait.until(lambda d:js('return innerWidth>innerHeight'))
         driver.get(base+'/login?lang='+lang)
         close_cases('вход-альбом')
-    track('Альбомная форма входа',horizontal)
-    driver.orientation='PORTRAIT'
-    wait.until(lambda d:js('return innerWidth<innerHeight'))
-    driver.get(base+'/login?lang='+lang)
-    track('Форма входа',entry)
+    if not only_picker:
+        track('Альбомная форма входа',horizontal)
+        driver.orientation='PORTRAIT'
+        wait.until(lambda d:js('return innerWidth<innerHeight'))
+        driver.get(base+'/login?lang='+lang)
+        track('Форма входа',entry)
     if not find(pwd).get_property('value'):
         driver.get(base+'/login?lang='+lang)
         find(email).send_keys(login[0])
@@ -157,8 +162,11 @@ def check(driver,login,paths,lang,base,shot,record,save):
             if opened['more']['bottomGap'] < -1 or opened['results']['h'] < 43:
                 raise AssertionError('Выдача или кнопка продолжения скрыта')
         find('.av-project-head button').click()
+        wait.until(lambda d:js("return !document.querySelector('#av-project-dialog').open"))
         measure('08b-закрытие-диалога','.av-project-find')
     track('Поиск в диалоге',modal)
+    if only_picker:
+        return
     message='textarea[name=message]'
     driver.get(dict(paths)['support']+'&lang='+lang)
     def input_text():
