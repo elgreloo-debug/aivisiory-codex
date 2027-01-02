@@ -77,6 +77,18 @@ with subprocess.Popen([os.environ['PHP_BIN'],'-d','display_errors=stderr','tests
                 assert row.locator('a.av-clear').inner_text()=='HTML · 100/100'
                 assert clear.evaluate('e=>document.activeElement===e')
                 assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
+                picker=page.locator('#active-project')
+                other=picker.locator('option',has_text='second.example').get_attribute('value')
+                with page.expect_navigation() as switched:
+                    picker.select_option(other)
+                assert switched.value.ok and picker.input_value()==other
+                expect(page.locator('.av-url .page-warning')).to_have_count(0)
+                assert 'queue_search' not in page.url
+                with page.expect_navigation() as switched:
+                    picker.select_option(str(project))
+                assert switched.value.ok and picker.input_value()==str(project)
+                expect(row.locator('.page-warning')).to_have_count(2)
+                print('PASS',engine,lang,'project switch resets search and warnings',flush=True)
                 peer=row.locator('a.page-warning')
                 href=peer.evaluate('a=>a.href')
                 with page.expect_navigation() as jump:
@@ -142,6 +154,26 @@ with subprocess.Popen([os.environ['PHP_BIN'],'-d','display_errors=stderr','tests
                         assert own['check_id']!=linked['check_id'] and own['url_id']!=linked['url_id']
                         expect(row.locator('span.page-warning')).to_have_count(int(path.startswith('/ru')))
                 print('PASS',engine,command,'slash variants, home pages and query isolation',flush=True)
+            proc.stdin.write('english\n')
+            proc.stdin.flush()
+            assert proc.stdout.readline().strip()=='ok'
+            for locale,marker in [('ru','Проверьте перевод'),('uk','Перевірте переклад'),('en','Check translation')]:
+                for term,count in [('parts',1),('shipping',1),('delivery',2),('correct',0),('brands',0),('bilingual',0)]:
+                    assert page.goto(f'{base}/aivisiory/dashboard?project_id={project}&lang={locale}&queue_search={term}').ok
+                    expect(page.locator('.av-url')).to_have_count(2 if term in ('parts','delivery') else 1)
+                    flags=page.locator('span.page-warning')
+                    assert flags.count()==count,(locale,term,flags.all_text_contents())
+                    observed={'parts':0,'shipping':1,'delivery':2}.get(term)
+                    if count:
+                        names={'ru':['украинский','русский','английский'],
+                               'uk':['українську','російську','англійську'],
+                               'en':['Ukrainian','Russian','English']}
+                        assert all(text.startswith(marker+' · ') and text.endswith(names[locale][observed])
+                                   for text in flags.all_text_contents())
+                    if term=='parts':
+                        expect(page.locator('a.page-warning')).to_have_count(2)
+                    assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
+                print('PASS',engine,locale,'English, Ukrainian and Russian content, mixed pages and brand names',flush=True)
             browser.close()
     finally:
         proc.stdin.close()

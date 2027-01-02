@@ -7,11 +7,25 @@ final class PageLanguage
 {
     private const ROUTE='~^/(ru|uk|ua|en)(?:-[a-z]{2})?(?=/|$)~i';
 
+    private const PREFIXES=[
+        '', '/ru', '/uk', '/ua', '/en',
+        '/ru-UA', '/uk-UA', '/ru-RU', '/ru-ua', '/uk-ua', '/ru-ru',
+        '/en-GB', '/en-US', '/en-UA', '/en-gb', '/en-us', '/en-ua'
+    ];
+
     private static function language(string $sample):?string
     {
         // Require distinct words, not repeated letters, names or a short navigation label.
-        preg_match_all('/\p{Cyrillic}+/u',mb_strtolower($sample,'UTF-8'),$matches);
-        if(count($matches[0])<10)return null;
+        $sample=mb_strtolower($sample,'UTF-8');
+        $cyrillic=preg_match_all('/\p{Cyrillic}+/u',$sample,$matches);
+        $latin=preg_match_all('/\b[a-z]+\b/u',$sample,$english);
+        // A product list written in Latin script is not evidence of English prose.
+        if($latin>=16 && $latin>=4*$cyrillic){
+            $common=['the','and','with','for','are','this','that','you','your','our','from',
+                'can','will','have','has','was','which','not','when','where','they','their','how'];
+            if(count(array_intersect($common,$english[0]))>=6)return 'en';
+        }
+        if($cyrillic<10 || $cyrillic<2*$latin)return null;
         $words=array_unique($matches[0]);
         $uk=count(preg_grep('/[іїєґ]/u',$words));
         $ru=count(preg_grep('/[ыэёъ]/u',$words));
@@ -39,7 +53,7 @@ final class PageLanguage
                 $suffixes[]=str_ends_with($suffix,'/')?substr($suffix,0,-1):$suffix.'/';
             }
             foreach($suffixes as $tail){
-                foreach(['','/ru','/uk','/ua','/en','/ru-UA','/uk-UA','/ru-RU','/ru-ua','/uk-ua','/ru-ru'] as $prefix){
+                foreach(self::PREFIXES as $prefix){
                     if($prefix==='' && $tail==='')continue;
                     $variant=$parts[1].$prefix.$tail.$query;
                     $paths[$variant]=true;
@@ -88,9 +102,12 @@ final class PageLanguage
             }
             // The declared language belongs to this check even when the text is short or unavailable.
             if($item['digest']===null)continue;
-            if(in_array($expected,['ru','uk'],true)){
+            if(in_array($expected,['ru','uk','en'],true)){
                 $detected=self::language($item['sample']);
-                if($detected && $detected!==$expected)$row['text_language']=$detected;
+                if($detected && $detected!==$expected){
+                    $row['text_language']=$detected;
+                    $row['expected_language']=$expected;
+                }
             }
             foreach($variants[$row['url']]??[] as $candidate){
                 $peer=$found[$candidate]??null;

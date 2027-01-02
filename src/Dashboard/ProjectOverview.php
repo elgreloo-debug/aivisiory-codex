@@ -311,9 +311,18 @@ final class ProjectOverview
                     ' · '.$e($conflict['prefix']).' · lang=&quot;'.$e($conflict['tag']).'&quot; →</a>';
             }
             if(isset($row['text_language'])){
-                $out.='<span class="page-warning">'.($row['text_language']==='uk'?
-                    $t('Проверьте перевод · в русской версии текст похож на украинский','Перевірте переклад · у російській версії текст схожий на український','Check translation · the Russian page appears to be in Ukrainian'):
-                    $t('Проверьте перевод · в украинской версии текст похож на русский','Перевірте переклад · в українській версії текст схожий на російський','Check translation · the Ukrainian page appears to be in Russian')).'</span>';
+                $version=match($row['expected_language']){
+                    'en'=>$t('в английской версии','в англійській версії','the English page'),
+                    'ru'=>$t('в русской версии','у російській версії','the Russian page'),
+                    default=>$t('в украинской версии','в українській версії','the Ukrainian page')
+                };
+                $observed=match($row['text_language']){
+                    'en'=>$t('английский','англійську','English'),
+                    'ru'=>$t('русский','російську','Russian'),
+                    default=>$t('украинский','українську','Ukrainian')
+                };
+                $out.='<span class="page-warning">'.$t('Проверьте перевод','Перевірте переклад','Check translation').
+                    ' · '.$version.$t(' текст похож на ',' текст схожий на ',' appears to be in ').$observed.'</span>';
             }
             if(isset($row['coverage'])){
                 $coverage=$row['coverage'];

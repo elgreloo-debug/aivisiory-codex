@@ -74,6 +74,17 @@ try {
                 $analyze('/ru/catalog','ru',$ru);
                 $analyze('/ru','ru',$ru);
                 break;
+            case 'english':
+                $en='You can find the right parts for your car and check whether they are available from our warehouse. We will help you with the order.';
+                $analyze('/en-GB/parts/','en-GB',$uk);
+                $analyze('/uk/parts/','uk',$uk);
+                $analyze('/en/shipping/','en',$ru.' Новые запчасти уже доступны, выберите подходящие товары.');
+                $analyze('/ru/delivery/','ru',$en);
+                $analyze('/uk/delivery/','uk-UA',$en.' Today.');
+                $analyze('/en/correct/','en',$en);
+                $analyze('/ru/brands/','ru','Toyota Lexus Mazda Subaru Opel Citroen Mercedes Ford Renault Hyundai Volvo Audi Volkswagen BMW Suzuki Honda Nissan Seat Peugeot Skoda');
+                $analyze('/uk/bilingual/','uk',$uk.' '.$en);
+                break;
             case 'regional':
                 $analyze('/uk-UA/offers/','uk-UA',$uk);
                 $analyze('/ru-UA/offers/','uk-UA',$uk);
