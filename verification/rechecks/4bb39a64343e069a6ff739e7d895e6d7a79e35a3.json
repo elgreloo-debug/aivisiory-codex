@@ -1,0 +1,82 @@
+{
+    "target": "4bb39a64343e069a6ff739e7d895e6d7a79e35a3",
+    "affected": {
+        "factor": 3,
+        "service": 0,
+        "gates": 12
+    },
+    "changed_sources": {
+        "public/assets/js/analysis-workspace.js": 3
+    },
+    "objects_by_source": {
+        "public/assets/js/analysis-workspace.js": [
+            "factor/A10",
+            "factor/A12",
+            "factor/A13"
+        ]
+    },
+    "blocked": [],
+    "reviewer": "Codex · техническая проверка A10, A12 и A13 после исправления предпросмотра URL и ожидания повторного анализа",
+    "jobs": {
+        "verification/address-return-20261218/acceptance.md": {
+            "coverage": {
+                "factor/A10": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/A12": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/A13": [
+                    "specification",
+                    "source_contract"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/customer-path.yml": 53264784140,
+                ".github/workflows/decline-pdf.yml": 53264786439,
+                ".github/workflows/journey32.yml": 53264789053,
+                ".github/workflows/mobile-webkit.yml": 53264791240,
+                ".github/workflows/services32.yml": 53264793419
+            },
+            "results": {
+                "positive": "tests/address_factors.php. Для http://large.example/offer?tag=a&tag=b распознаны http, путь /offer из 6 байтов и запрос из 11. Для HTTPS без пути принят /, фрагмент с вопросом не засчитан в запрос. Девять примеров.",
+                "negative": "11 недопустимых входов не дают измерения. Отклонены чужой источник и несовпадение URL с заданием. В локальной проверке workspace-ui старый предпросмотр скрывается при правке и ответ для другого проекта не разрешает сохранение.",
+                "integration": "Локально проверены шесть пар HTML/PDF на русском, украинском и английском, смена рекомендаций A10 и A13, неизменность сохранённого отчёта. В Chromium, Firefox и WebKit на MySQL подтверждены обновление общего списка и сохранность следующего черновика. Зависание смоделировано. Проверяется переданный URL, фактическая доступность HTTPS и физический iPhone не оценивались."
+            },
+            "sources": []
+        },
+        "verification/address-return-20261218/review.json": {
+            "coverage": {
+                "factor/A10": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/A12": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/A13": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/customer-path.yml": 53264784140,
+                ".github/workflows/decline-pdf.yml": 53264786439,
+                ".github/workflows/journey32.yml": 53264789053,
+                ".github/workflows/mobile-webkit.yml": 53264791240,
+                ".github/workflows/services32.yml": 53264793419
+            },
+            "results": {
+                "positive": "tests/address_factors.php. Для http://large.example/offer?tag=a&tag=b распознаны http, путь /offer из 6 байтов и запрос из 11. Для HTTPS без пути принят /, фрагмент с вопросом не засчитан в запрос. Девять примеров.",
+                "negative": "11 недопустимых входов не дают измерения. Отклонены чужой источник и несовпадение URL с заданием. В локальной проверке workspace-ui старый предпросмотр скрывается при правке и ответ для другого проекта не разрешает сохранение.",
+                "integration": "Локально проверены шесть пар HTML/PDF на русском, украинском и английском, смена рекомендаций A10 и A13, неизменность сохранённого отчёта. В Chromium, Firefox и WebKit на MySQL подтверждены обновление общего списка и сохранность следующего черновика. Зависание смоделировано. Проверяется переданный URL, фактическая доступность HTTPS и физический iPhone не оценивались."
+            },
+            "sources": []
+        }
+    }
+}
