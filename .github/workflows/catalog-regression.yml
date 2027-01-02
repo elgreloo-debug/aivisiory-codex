@@ -1,0 +1,102 @@
+name: Saved reports and repeat analysis
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  catalog:
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, firefox, webkit]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      UI_ENGINE: ${{ matrix.engine }}
+      PUBLIC_TEST_PORT: 8193
+      AIVISIORY_ENV: test
+      AIVISIORY_DISPOSABLE_DB: 'YES'
+      AIVISIORY_DSN: 'mysql:host=127.0.0.1;port=3306;dbname=aivisiory_integration_test;charset=utf8mb4'
+      AIVISIORY_DB_USER: root
+      AIVISIORY_DB_PASSWORD: local_only_test
+      AIVISIORY_LARGE_DATASET_ENABLED: 'YES'
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: local_only_test
+          MYSQL_DATABASE: aivisiory_integration_test
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -uroot -plocal_only_test"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=10
+    steps:
+      - uses: actions/checkout@v6
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          coverage: none
+          extensions: pdo_mysql, mbstring, dom, curl
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+      - name: Install isolated browser tools
+        run: |
+          python -m pip install --disable-pip-version-check playwright==1.56.0
+          python -m playwright install --with-deps "$UI_ENGINE"
+          npm install --ignore-scripts --no-audit --no-fund --prefix "$RUNNER_TEMP/ui" axe-core@4.10.3
+      - name: Prepare disposable database and local server
+        run: |
+          set -eu
+          php scripts/migrate.php --apply > "$RUNNER_TEMP/migrations.log"
+          mkdir -m 700 "$RUNNER_TEMP/catalog-sessions" "$RUNNER_TEMP/catalog-results"
+          export REPEAT_SESSION_DIR="$RUNNER_TEMP/catalog-sessions"
+          export AIVISIORY_RATE_SECRET="$(php -r 'echo bin2hex(random_bytes(32));')"
+          export PHP_BIN="$RUNNER_TEMP/php-catalog"
+          printf '#!/usr/bin/env bash\nexec php -d session.save_path="%s" "$@"\n' "$REPEAT_SESSION_DIR" > "$PHP_BIN"
+          chmod 700 "$PHP_BIN"
+          export AXE_SCRIPT="$RUNNER_TEMP/ui/node_modules/axe-core/axe.min.js"
+          export CHROME_BIN="$(command -v google-chrome)"
+          php -d "session.save_path=$REPEAT_SESSION_DIR" -S "127.0.0.1:$PUBLIC_TEST_PORT" -t public scripts/dev_router.php > "$RUNNER_TEMP/catalog-http.log" 2>&1 &
+          echo $! > "$RUNNER_TEMP/catalog-server.pid"
+          for attempt in $(seq 1 30); do
+            if curl --fail --silent --output /dev/null "http://127.0.0.1:$PUBLIC_TEST_PORT/aivisiory/login"; then break; fi
+            sleep 1
+          done
+          curl --fail --silent --output /dev/null "http://127.0.0.1:$PUBLIC_TEST_PORT/aivisiory/login"
+          echo "REPEAT_SESSION_DIR=$REPEAT_SESSION_DIR" >> "$GITHUB_ENV"
+          echo "PHP_BIN=$PHP_BIN" >> "$GITHUB_ENV"
+          echo "AXE_SCRIPT=$AXE_SCRIPT" >> "$GITHUB_ENV"
+          echo "CHROME_BIN=$CHROME_BIN" >> "$GITHUB_ENV"
+          echo "AIVISIORY_RATE_SECRET=$AIVISIORY_RATE_SECRET" >> "$GITHUB_ENV"
+      - name: Re-run analysis and preserve previous report
+        run: python -B tests/integration/catalog_repeat_ui.py | tee "$RUNNER_TEMP/catalog-results/repeat.log"
+      - name: Re-open saved reports, layouts and language changes
+        run: |
+          set -eu
+          python -B tests/integration/catalog_saved.py | tee "$RUNNER_TEMP/catalog-results/saved-mobile.log"
+          CATALOG_DESKTOP=1 python -B tests/integration/catalog_saved.py | tee "$RUNNER_TEMP/catalog-results/saved-desktop.log"
+          python -B tests/integration/catalog_language.py | tee "$RUNNER_TEMP/catalog-results/language.log"
+      - name: Confirm server emitted no PHP diagnostics
+        if: always()
+        run: |
+          if grep -Ei '(Warning|Notice|Fatal error|Deprecated|Parse error):' "$RUNNER_TEMP/catalog-http.log"; then exit 1; fi
+      - name: Stop test server
+        if: always()
+        run: |
+          if test -f "$RUNNER_TEMP/catalog-server.pid"; then kill "$(cat "$RUNNER_TEMP/catalog-server.pid")" || true; fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: catalog-regression-${{ matrix.engine }}
+          path: |
+            ${{ runner.temp }}/catalog-results/*.log
+            ${{ runner.temp }}/catalog-http.log
+            ${{ runner.temp }}/migrations.log
+          if-no-files-found: warn
