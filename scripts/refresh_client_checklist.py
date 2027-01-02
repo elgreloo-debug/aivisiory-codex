@@ -1,0 +1,205 @@
+"""Refresh the owner's two checklist files from the current client queue.
+
+Run from the checkout root with an output base path, without its extension.
+Personal checkmarks stay in browser storage, keyed by the criterion ID.
+"""
+import csv,html,pathlib,sys
+from datetime import date
+P=pathlib.Path
+with open('docs/CLIENT_QUEUE_RU.csv',encoding='utf-8-sig') as data:
+ rows=list(csv.reader(data,delimiter=';'))[1:]
+if len(rows)!=len({r[4] for r in rows}): raise ValueError('Duplicate release criterion')
+titles={'03': 'Кабинет и история',
+ '19': 'Ручная проверка и PDF',
+ '21': 'Внешние данные и Google',
+ '15': 'Технический аудит',
+ '16': 'Поиск и аналитика',
+ '17': 'Рекомендации и ИИ',
+ '18': 'Изменения и отчёты',
+ '22': 'VPS и восстановление',
+ '24': 'Оплата и возвраты',
+ '23': 'Пилот с клиентами'}
+meta={'ui:pages': ('Маршруты кабинета',
+              'Клиентские маршруты уже проверялись автоматически. Сопоставить их с полным перечнем '
+              'V8.13 и зафиксировать пробелы только кабинета. Общий критерий включает и другие '
+              'разделы. Блог и админка исключены из этой работы.'),
+ 'ui:states': ('Сеть и сохранность черновиков',
+               'Вход, отказ в доступе, тайм-ауты и повтор уже моделировались. На iPhone '
+               'переключиться в другое приложение и вернуться. Убедиться, что не потерялись '
+               'проект, URL и черновик, повтор не создаёт второй отчёт.'),
+ 'ui:accessibility': ('Доступность кабинета',
+                      'Автотесты и клавиатурные сценарии выполнены частично. Проверить VoiceOver '
+                      'на формах, фильтрах, окнах и графиках. Подтвердить видимость фокуса, '
+                      'контраст и чтение ошибок.'),
+ 'history:presentation': ('История и версии расчёта',
+                          'Расчёты и предупреждения о валюте и версиях проверены. Вручную сверить '
+                          'чтение причины изменения и разрезов отчёта в кабинете и PDF. Открыть '
+                          'старый отчёт после нового запуска.'),
+ 'ui:manual': ('Safari, Firefox и диктор',
+               'WebKit 26.5 проверен виртуально. Нужны Safari и VoiceOver на настоящем iPhone, '
+               'Firefox с клавиатурой и диктором. Записать версии, ориентацию и результат.'),
+ 'pdf:visual': ('Визуальная приёмка PDF',
+                'Выполнен локальный просмотр миниатюр и автоматические проверки 406 страниц. Для '
+                'формальной приёмки подтвердить финальные шаблоны в полном размере, отметить '
+                'страницы с дефектами и повторить проверку исправленных шаблонов.'),
+ 'pdf:ua': ('Доступность PDF/UA',
+            '2 января 2027 · veraPDF 1.30.4 принял 161 из 161 тестовых образцов с идентификатором. '
+            'В 161 файле клиентского генератора отсутствует идентификатор. Провести ручную '
+            'проверку диктором, затем повторно проверить выпуск до заявления соответствия PDF/UA.'),
+ 'imports:real-examples': ('Исходные CSV и JSON',
+                           '2 января 2027 · Сверены 10 375 строк в восьми исходных файлах Google и '
+                           'отдельно JSON Lighthouse. Проверены заголовки, UTF-8, единицы, пустая '
+                           'выборка и привязка к домену.'),
+ 'factor:M11:source_contract': ('M11 · Цена в Merchant Center',
+                                'Цена 6 306,18 грн совпала на экране и в Merchant Center. Ссылка '
+                                'ведёт на поиск без Product/Offer. Нужны свежая выгрузка и '
+                                'однозначное предложение с тем же SKU, вариантом, ценой и валютой. '
+                                'Подойдёт другой разрешённый магазин.'),
+ 'factor:M18:source_contract': ('M18 · Складские остатки',
+                                'Нужен датированный срез учётной системы для конкретного склада и '
+                                'SKU. Сопоставить статус со страницей. Пометка «В наличии» в фиде '
+                                'не подтверждает склад.'),
+ 'factor:M22:source_contract': ('M22 · Воронка покупки',
+                                'Нужны обезличенные события одной группы с периодом и независимыми '
+                                'итогами. Сверить просмотры, корзины, оформления и покупки, '
+                                'исключить дубли заказов и нарушения последовательности.'),
+ 'integration:google': ('Подключения Google',
+                        'Чтение в браузере ранее подтверждено. На HTTPS проверить внешний аккаунт '
+                        'вне тестовой группы, выбор ресурса, сохранение привязки, квоты, отзыв и '
+                        'повторный вход отдельно для GA4 и Search Console.'),
+ 'production:infrastructure': ('Сервер и оповещения',
+                               'Отложено до переноса. Проверить DNS, HTTPS, почту, секреты, '
+                               'задания, лимиты и журналы. Получить тестовое оповещение о сбое.'),
+ 'backup:offsite': ('Резервная копия вне сервера',
+                    'Локальные проверки не подтверждают внешнее хранилище. Восстановить оттуда '
+                    'копию с ключами в чистую среду, сверить записи, доступы и длительность.'),
+ 'pilot:real': ('Клиентский пилот',
+                'Только после отдельного допуска. Пройти регистрацию, анализ, повтор и отчёт с '
+                'реальными клиентами. Зафиксировать отказы, затраты, обращения и решение о '
+                'запуске.'),
+ 'operators:refund-policy': ('Правила возврата',
+                             'Владелец определяет основания, роли, сроки и порядок сверки. '
+                             'Зафиксировать, кто может оформить возврат и как избежать повторного '
+                             'списания.'),
+ 'payments:commercial': ('Тарифы и лимиты',
+                         'Согласовать себестоимость, цены, лимиты по сервисам и условия списаний '
+                         'до начала продаж.'),
+ 'payments:sandbox': ('Платежи в PayPal Sandbox',
+                      'Виртуальные тесты не заменяют песочницу провайдера. В Sandbox сверить '
+                      'оплату, отмену, повтор уведомления, возврат и баланс. Рабочие платежи не '
+                      'включать.')}
+services={'page_seo': 'SEO-анализ страницы',
+ 'technical_seo': 'Технический SEO',
+ 'metadata': 'Мета-теги и сниппеты',
+ 'content': 'Анализ контента',
+ 'images': 'Изображения',
+ 'internal_links': 'Внутренние ссылки',
+ 'broken_links': 'Битые ссылки и редиректы',
+ 'robots_sitemap': 'Robots и Sitemap',
+ 'indexability': 'Индексируемость',
+ 'schema': 'Schema.org',
+ 'mobile': 'Мобильная оптимизация',
+ 'pagespeed': 'PageSpeed / CWV',
+ 'keyword_recommendations': 'Рекомендации по ключевым словам',
+ 'search_intent': 'Поисковое намерение',
+ 'competitor_analysis': 'Анализ конкурентов',
+ 'content_gaps': 'Контентные пробелы',
+ 'backlinks': 'Backlinks',
+ 'gsc': 'Google Search Console',
+ 'gsc_queries': 'Текущие запросы Google',
+ 'ga4': 'Google Analytics 4',
+ 'rank_tracking': 'Проверка позиций',
+ 'growth_opportunities': 'Новые возможности роста',
+ 'ranking_opportunities': 'Возможности позиций',
+ 'ctr_opportunities': 'Возможности CTR',
+ 'conversion_opportunities': 'Трафик без результата',
+ 'geo_readiness': 'AI Visibility / GEO',
+ 'ai_page_analysis': 'AI-анализ страницы',
+ 'ai_mentions': 'Мониторинг AI-упоминаний',
+ 'decline_detection': 'Обнаружение падений',
+ 'monitoring': 'Мониторинг и уведомления',
+ 'action_plan': 'План рекомендаций',
+ 'fix_verification': 'Проверка исправлений',
+ 'post_fix_impact': 'Результаты оптимизации',
+ 'history': 'История анализов',
+ 'reports': 'Отчёты и PDF'}
+out=[];h=html.escape
+if len(sys.argv)!=2: raise SystemExit('Expected an output base path')
+blocks=[]
+today=date.today().strftime('%d.%m.%Y')
+initial={k:v[0] for k,v in meta.items()}
+for service, title in services.items():
+    for gate in ('browser_all_locales','accessibility_and_pdfua'):
+        initial[f'service:{service}:{gate}']=title
+if len(initial)!=88:
+    raise ValueError('Initial checklist inventory changed')
+remaining={x[4] for x in rows}
+closed=[k for k in initial if k not in remaining]
+history=[]
+for k in closed:
+    if k in meta:
+        title,detail=meta[k]
+        history.append(title+(' · '+detail if k=='imports:real-examples' else ''))
+    else:
+        history.append(initial[k]+' · '+('интерфейс' if k.endswith('browser_all_locales') else 'доступность и PDF'))
+service_count=sum(x.startswith('service:') for x in remaining)
+if not remaining.issubset(initial):
+    raise ValueError('New release criteria require checklist review')
+summary=f'Обновлено {today}. Открыто {len(rows)} из {len(initial)}. Проверки сервисов — {service_count}, общие критерии — {len(rows)-service_count}.'
+
+for g,name in titles.items():
+ group=[x for x in rows if x[0]==g]
+ if not group:continue
+ items=[]
+ seen=set()
+ for x in group:
+  k=x[4];service=k.startswith('service:')
+  if service:
+   title=x[5]
+   note=x[8]
+   label='Интерфейс' if k.endswith('browser_all_locales') else 'Доступность и PDF'
+   if title not in seen:seen.add(title);items.append('<h3>'+h(title)+'</h3><p>'+h(note)+'</p>')
+   line=label+' · '+('RU, UK, EN, мобильный и настольный режимы' if label=='Интерфейс' else 'фокус, диктор, контраст и экспорт')
+  else:
+   title,note=meta[k]
+   line=title
+  items.append(f'<label><input type="checkbox" data-id="{h(k)}"><span>{h(line)}</span></label>')
+  if not service:items.append('<p>'+h(note)+'</p>')
+  out.append((name,title,line,note,k))
+ desc='Для каждого сервиса подтвердить оба пункта. Записать версию браузера, язык, устройство, результат и найденные дефекты.' if g in ['15','16','17','18'] else ''
+ out_html=f'<details {"open" if g in ["03","19","21"] else ""}><summary>{name}<b>0 / {len(group)}</b></summary><article><p>{desc}</p>'+''.join(items)+'</article></details>'
+
+ blocks.append(out_html)
+if len(out)!=len(rows): raise ValueError('Unmapped checklist section')
+path=P(sys.argv[1])
+with path.with_suffix('.md').open('w') as f:
+ print('# AIVisiory · Приёмка кабинета\n\n'+summary+'\n\n## Закрыто по реестру\n',file=f)
+ for item in history: print('- [x] '+item,file=f)
+ print('',file=f)
+ last=prev=None
+ for g,title,line,note,k in out:
+  if last!=g:print('## '+g+'\n',file=f)
+  if k.startswith('service:'):
+   if prev!=title:print('### '+title+'\n\n'+note+'\n',file=f)
+   print('- [ ] '+line,file=f)
+  else:print('- [ ] **'+title+'** — '+note+'\n',file=f)
+  last,prev=g,title
+path.with_suffix('.html').write_text('''<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AIVisiory · Что осталось</title>
+<style>*{box-sizing:border-box}body{margin:0 auto;max-width:930px;font:16px/1.48 system-ui;color:#202440;background:#f3f5fb;padding:clamp(12px,3vw,30px);overflow-wrap:anywhere}header,details{background:white;border:1px solid #dde2f1;border-radius:14px;margin-bottom:12px}header,article{padding:18px}small{color:#5441cb;font-weight:700}h1{font-size:clamp(23px,4vw,32px);margin:10px 0}h3{font-size:17px;border-top:1px solid #e3e6f2;padding-top:15px}p{color:#485473;margin:6px 0 15px;font-size:15px}summary{cursor:pointer;padding:16px;font-weight:700;display:flex;align-items:center;justify-content:space-between;gap:10px}summary:before{content:"+";color:#5240d0}details[open] summary:before{content:"−"}b{margin-left:auto;white-space:nowrap;font-size:14px;color:#5544bf}label{display:flex;align-items:flex-start;gap:12px;padding:11px 8px;background:#f5f6fc;border-radius:8px;margin:5px 0;cursor:pointer;font-weight:550}input{margin:3px 0 0;width:19px;height:19px;flex:none;accent-color:#087455}input:checked+span{color:#067155;text-decoration:line-through}button{font:inherit;cursor:pointer;background:#5947cb;color:#fff;border:0;padding:9px 13px;border-radius:8px}progress{width:100%;accent-color:#087455}article{padding-top:0}p:empty{display:none}nav{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}strong{color:#087455}</style>
+<header><small>AIVisiory.com · Приёмка кабинета</small><h1>Что осталось до запуска</h1><p>'''+h(summary)+'''</p><p>Выполнены 26 прежних локальных задач. Проверки на физическом устройстве и работа с внешними данными учитываются отдельно.</p><strong>Закрыто по реестру · '''+str(len(history))+'''</strong>'''+''.join('<p>✓ '+h(entry)+'</p>' for entry in history)+'''<nav><strong id="count" aria-live="polite"></strong><button id="expand">Раскрыть все</button></nav><progress max="'''+str(max(1,len(rows)))+'''"  value="0" aria-label="Личные отметки"></progress><p id="save">Ваши отметки сохраняются только в этом браузере. Официальный реестр они не меняют.</p></header>'''+''.join(blocks)+'''
+<script>
+const boxes=Array.from(document.querySelectorAll('input')),groups=Array.from(document.querySelectorAll('details')),key='av-todo-88-e8b4677b';
+function refresh(){
+ const active=boxes.filter(b=>b.checked).map(b=>b.dataset.id);
+ document.querySelector('#count').textContent='Личный список · осталось '+(boxes.length-active.length)+' из '+boxes.length;
+ document.querySelector('progress').value=active.length;
+ groups.forEach(d=>d.querySelector('b').textContent=d.querySelectorAll('input:checked').length+' / '+d.querySelectorAll('input').length);
+ try{const shown=new Set(boxes.map(b=>b.dataset.id));const prior=JSON.parse(localStorage.getItem(key)||'[]');localStorage.setItem(key,JSON.stringify([...prior.filter(id=>!shown.has(id)),...active]))}catch{document.querySelector('#save').textContent='Браузер не разрешил сохранение. Отметки действуют до перезагрузки.'}
+}
+try{const ids=JSON.parse(localStorage.getItem(key)||'[]');boxes.forEach(b=>b.checked=ids.includes(b.dataset.id))}catch{}
+document.addEventListener('change',refresh);
+const btn=document.querySelector('button');
+function update(){btn.textContent=groups.every(d=>d.open)?'Свернуть все':'Раскрыть все'}
+groups.forEach(d=>d.addEventListener('toggle',update));
+btn.onclick=()=>{const open=!groups.every(d=>d.open);groups.forEach(d=>d.open=open);update()};refresh()
+</script></html>''')
