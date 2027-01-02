@@ -26,6 +26,8 @@ jobs:
         with:
           php-version: '8.3'
           extensions: pdo_mysql, mbstring, dom, curl
+      - name: Reject reused or ambiguous restore reports
+        run: python3 -m unittest discover -s tests -p test_compare_restore_reports.py -v
       - name: Restore encrypted snapshot into a clean disposable schema
         env:
           AIVISIORY_ENV: test

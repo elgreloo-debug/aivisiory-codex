@@ -15,7 +15,8 @@ def manifest(data):
         raise ValueError('invalid table inventory')
     rows = 0
     for name, entry in tables.items():
-        if (not name or not isinstance(entry, dict) or type(entry.get('rows')) is not int
+        if (not isinstance(name, str) or not re.fullmatch(r"[a-zA-Z0-9_]{1,64}", name)
+                or not isinstance(entry, dict) or type(entry.get('rows')) is not int
                 or entry['rows'] < 0 or not isinstance(entry.get('digest'), str)
                 or not re.fullmatch('[0-9a-f]{64}', entry['digest'])):
             raise ValueError('invalid table summary')
@@ -30,12 +31,29 @@ def compare(before, after):
         raise ValueError('restore content differs')
 
 
+def unique_fields(pairs):
+    fields = {}
+    for key, value in pairs:
+        if key in fields:
+            raise ValueError('duplicate JSON field')
+        fields[key] = value
+    return fields
+
+
+def read_reports(before, after):
+    if not before.is_file() or not after.is_file():
+        raise ValueError('two regular verification files required')
+    if before.samefile(after):
+        raise ValueError('two distinct verification files required')
+    return [json.loads(p.read_text(encoding='utf-8'), object_pairs_hook=unique_fields)
+            for p in (before, after)]
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('reports', nargs=2, type=Path)
     try:
-        original, restored = [json.loads(p.read_text(encoding='utf-8'))
-                              for p in parser.parse_args().reports]
+        original, restored = read_reports(*parser.parse_args().reports)
         compare(original, restored)
     except (OSError, ValueError) as error:
         raise SystemExit(f'RESTORE_CHECK_FAILED {error}') from None
