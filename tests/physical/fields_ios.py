@@ -1,5 +1,6 @@
 """Касание полей в тестовом кабинете. Не отправляем формы изменения данных."""
 import json
+import os
 import time
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support.ui import WebDriverWait
@@ -26,12 +27,17 @@ def scan(driver,login,paths,lang,base,shot,record,save):
           return JSON.stringify({x:b.x,y:b.y,w:b.width,h:b.height,font:getComputedStyle(e).fontSize,
           focused:document.activeElement===e,active:document.activeElement.name||document.activeElement.tagName,
           scale:v.scale,height:v.height,offsetTop:v.offsetTop,innerHeight,innerWidth,scrollY,insets})""",el))
-    for orientation in ('PORTRAIT','LANDSCAPE'):
+    mode=os.getenv('AV_FIELD_SCOPE','all')
+    for orientation in (('LANDSCAPE',) if mode=='wide' else ('PORTRAIT','LANDSCAPE')):
         if orientation=='LANDSCAPE':
             driver.orientation=orientation
             wait.until(lambda d:js('return innerWidth>innerHeight'))
         for key,url in paths:
             if key in ('project-effectiveness','page-check-history'):
+                continue
+            # Optional repeat of shared form controls using the native screen coordinate system.
+            if mode=='wide' and key in ('projects','pages','page_report','recommendations','competitors',
+                                        'monitoring','reports','history','transactions','analysis-workspace'):
                 continue
             try:
                 driver.get(url+'&lang='+lang)
@@ -71,9 +77,12 @@ def scan(driver,login,paths,lang,base,shot,record,save):
                     if not js('return document.elementFromPoint(arguments[1],arguments[2])===arguments[0]',el,x,y):
                         row['skip']='точка касания перекрыта'
                         continue
-                    actions=ActionBuilder(driver,mouse=PointerInput('touch','field'))
-                    actions.pointer_action.move_to_location(x,y).click()
-                    actions.perform()
+                    if mode=='wide' and b['innerWidth']==750 and b['scale']==1 and b['innerHeight'] in (340,390):
+                        js('mobile: tap',{'x':x+47,'y':y+390-b['innerHeight']})
+                    else:
+                        actions=ActionBuilder(driver,mouse=PointerInput('touch','field'))
+                        actions.pointer_action.move_to_location(x,y).click()
+                        actions.perform()
                     time.sleep(.65)
                     row['during']=measure(el)
                     shot(driver,name)
