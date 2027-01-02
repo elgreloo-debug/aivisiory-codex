@@ -2,9 +2,9 @@
 from http.cookiejar import CookieJar
 from urllib.request import build_opener, HTTPCookieProcessor
 from urllib.parse import urlencode
-from iphone import fixture, BASE, require
+from iphone import fixture, BASE, PORT, require
 import re,json
-local='http://127.0.0.1:8123/aivisiory'
+local=f'http://127.0.0.1:{PORT}/aivisiory'
 with fixture() as ((email,password),paths):
     client=build_opener(HTTPCookieProcessor(CookieJar()))
     for lang,expected in [('ua','uk'),('uk','uk'),('ru','ru'),('en','en'),('xx','en')]:
