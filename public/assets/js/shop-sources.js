@@ -116,15 +116,20 @@ async function pair(files,id,project,url){
     manifest=parseSource(files.get(id+'.manifest.json'));
     json=raw;
   }
-  const data=json===raw?exportData:parseSource(json);
-  const common=['factor','project','page_url','captured_at','source'];
+  return verifyPair(id,manifest,json,project,url,false);
+}
+async function verifyPair(id,manifest,json,project,url,allowUnbound){
+  const data=parseSource(json);
+  const common=['factor','project','captured_at','source'];
+  const unbound=allowUnbound&&!Object.hasOwn(manifest,'page_url')&&!Object.hasOwn(data,'page_url');
+  if(!unbound)common.push('page_url');
   const extra={M11:['sku','variant','price','currency'],M18:['sku','warehouse','status'],
     M22:['from','to','cohort','funnel']}[id];
   fields(manifest,[...common,...extra,'row_count','max_age_seconds','sha256']);
   fields(data,[...common,'rows']);
   check(typeof json==='string'&&common.every(key=>typeof manifest[key]==='string'&&manifest[key]===data[key]));
   identifier(manifest.source);
-  check(id===manifest.factor&&project===manifest.project&&url===manifest.page_url,'scope');
+  check(id===manifest.factor&&project===manifest.project&&(unbound||url===manifest.page_url),'scope');
   check(extra.every(key=>key==='funnel'
     ? Array.isArray(manifest[key])&&manifest[key].length===4&&manifest[key].every(v=>Number.isSafeInteger(v)&&v>=0)
     : typeof manifest[key]==='string'&&manifest[key].length>0));
@@ -144,6 +149,97 @@ async function pair(files,id,project,url){
   if(id==='M22')verifyFunnel(manifest,data.rows);
   else verifyProduct(manifest,data.rows);
   return {manifest,json};
+}
+
+// A direct import can be a native Merchant file or a packaged schema review.
+// Older exports omit page_url in both records. Never drop an existing binding.
+async function verifySingle(text,project,url){
+  let parsed;
+  try{parsed=JSON.parse(text);}catch{return;} // Generic JSON diagnostics belong to the workbench.
+  if(!object(parsed))return;
+  const review=Object.hasOwn(parsed,'exports')?parsed:parsed.schema_review;
+  if(!object(review)||!Object.hasOwn(review,'exports'))return;
+  parseSource(text);
+  check(review.store===true&&object(review.exports)&&Object.keys(review.exports).length>0);
+  if(review.exports.M11&&review.exports.M18)check(review.feed_sku===review.stock_sku,'sku');
+  for(const [id,item] of Object.entries(review.exports)){
+    check(['M11','M18','M22'].includes(id));
+    fields(item,['manifest','json']);
+    const {manifest:m,json}=item;
+    check(object(m)&&typeof json==='string');
+    await verifyPair(id,m,json,project,url,true);
+    if(id==='M11'){
+      check(review.feed_sku===m.sku,'item');
+      check(review.feed_currency===m.currency&&typeof review.feed_price==='string'&&amount(review.feed_price)===amount(m.price),'price');
+    }else if(id==='M18'){
+      check(review.stock_sku===m.sku&&review.stock_status===m.status,'stock');
+    }else check(JSON.stringify(review.funnel)===JSON.stringify(m.funnel),'totals');
+  }
+}
+
+// The normal file reader owns draft edits. Only forward a selection after checking
+// its immutable bytes, and never replay a change after a later selection or edit.
+function guardSingle(original,service,project,url,run,errors,t){
+  const message=document.createElement('p');
+  message.id='shop-single-status';
+  message.setAttribute('role','status');
+  message.hidden=true;
+  original.closest('label').after(message);
+  const accepted=new WeakSet();
+  const forward=()=>{
+    const event=new Event('change',{bubbles:true});
+    accepted.add(event);
+    original.dispatchEvent(event);
+  };
+  let pending=null;
+  function reset(){
+    if(pending){
+      pending=null;
+      run.disabled=false;
+    }
+    if(!message.hidden){
+      original.setCustomValidity('');
+      original.removeAttribute('aria-invalid');
+      const ids=original.getAttribute('aria-describedby')?.split(/\s+/).filter(id=>id!==message.id);
+      if(ids?.length)original.setAttribute('aria-describedby',ids.join(' '));
+      else original.removeAttribute('aria-describedby');
+      message.hidden=true;
+      message.textContent='';
+    }
+  }
+  service.addEventListener('change',reset);
+  document.getElementById('selected-url-id')?.addEventListener('change',reset);
+  original.form.addEventListener('input',e=>{
+    if(e.target!==original&&!e.target.closest('#shop-sources'))reset();
+  });
+  original.addEventListener('change',async event=>{
+    reset();
+    const file=original.files[0];
+    if(accepted.has(event)||service.value!=='schema'||!file||!file.size||file.size>limit||/\.csv$/i.test(file.name))return;
+    event.stopImmediatePropagation();
+    const selected=url();
+    pending=file;
+    run.disabled=true;
+    message.hidden=false;
+    message.textContent=t('Проверяем файл…','Перевіряємо файл…','Checking file…');
+    original.setCustomValidity(message.textContent);
+    let problem;
+    try{
+      const bytes=await file.arrayBuffer();
+      await verifySingle(new TextDecoder('utf-8',{fatal:true}).decode(bytes),project,selected);
+    }catch(error){problem=Object.hasOwn(errors,error.message)?errors[error.message]:errors.format;}
+    if(pending!==file)return;
+    reset();
+    if(original.files[0]!==file||service.value!=='schema'||url()!==selected)return;
+    if(!problem){forward();return;}
+    message.hidden=false;
+    message.textContent=problem;
+    original.setCustomValidity(problem);
+    original.setAttribute('aria-invalid','true');
+    original.setAttribute('aria-describedby',((original.getAttribute('aria-describedby')||'')+' '+message.id).trim());
+    original.focus();
+  },true);
+  return forward;
 }
 
 async function assemble(selected,project,url){
@@ -281,6 +377,7 @@ export function mountShopSources(service,t){
     https:t('Откройте кабинет по HTTPS.','Відкрийте кабінет через HTTPS.','Open the dashboard via HTTPS.'),
     format:t('Проверьте структуру JSON и поля выгрузки.','Перевірте структуру JSON і поля вивантаження.','Check the JSON structure and export fields.')
   };
+  const forward=guardSingle(original,service,project,url,run,errors,t);
   let generation=0;
   const reset=()=>{
     generation++;panel.hidden=service.value!=='schema';
@@ -327,7 +424,7 @@ export function mountShopSources(service,t){
       const transfer=new DataTransfer();
       transfer.items.add(new File([raw],'shop.json',{type:'application/json'}));
       original.files=transfer.files;
-      original.dispatchEvent(new Event('change',{bubbles:true}));
+      forward();
       status.textContent=t('Файл собран. При запуске проверим содержимое.','Файл зібрано. Під час запуску перевіримо вміст.','File assembled. Its contents will be checked on analysis.');
     }catch(error){
       if(ticket!==generation)return;

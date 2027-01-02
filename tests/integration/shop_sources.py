@@ -213,6 +213,84 @@ def check_public(page,missing,pdf):
         assert re.search(r'\b'+code+r'\s+—\s+[^:]{1,40}:\s*'+re.escape(missing),' '.join(pdf.split())),code
 
 
+def single_import(page, native, lang):
+    source = native['large.example-M11.json']
+    field = page.locator('#service-data-file')
+    draft = page.locator('#service-data')
+    html = page.input_value('#service-html')
+    def select(raw):
+        field.set_input_files({'name':'large.example-M11.json','mimeType':'application/json','buffer':raw.encode()})
+        page.wait_for_function("()=>!document.querySelector('#service-run').disabled")
+    select(source)
+    assert json.loads(draft.input_value()) == {'schema_review':json.loads(source)}
+    previous = draft.input_value()
+    def modify(key, value):
+        data = json.loads(source)
+        data['exports']['M11']['manifest'][key] = value
+        return json.dumps(data)
+    bad_source = json.loads(source)
+    record = bad_source['exports']['M11']
+    data = json.loads(record['json'])
+    data['source'] = record['manifest']['source'] = 'private@example.invalid'
+    record['json'] = json.dumps(data)
+    record['manifest']['sha256'] = hashlib.sha256(record['json'].encode()).hexdigest()
+    for reason, invalid in [
+        ('digest', modify('sha256','0'*64)),
+        ('source', json.dumps(bad_source)),
+        ('duplicate', '{"feed_price":"0",'+source[1:]),
+        ('price', json.dumps({**json.loads(source),'feed_price':'0'})),
+        ('project', modify('project','99999999')),
+        ('page', modify('page_url',url+'?other')),
+    ]:
+        select(invalid)
+        assert field.evaluate('e=>e.validity.customError'), reason
+        assert draft.input_value()==previous and page.input_value('#service-html')==html, reason
+        message = field.evaluate('e=>e.validationMessage')
+        assert 'private@' not in message and 'AX-108' not in message
+        if reason=='source':
+            assert {'ru':'идентификатор','ua':'ідентифікатор','en':'identifier'}[lang] in message
+    select(source)
+    assert field.evaluate('e=>e.validity.valid') and draft.input_value()==previous
+    assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
+    # Keep old, project-bound exports usable without accepting one-sided URL removal.
+    legacy = json.loads(source)
+    item = legacy['exports']['M11']
+    content = json.loads(item['json'])
+    del content['page_url']
+    item['json'] = json.dumps(content)
+    item['manifest']['sha256'] = hashlib.sha256(item['json'].encode()).hexdigest()
+    select(json.dumps(legacy))
+    assert field.evaluate('e=>e.validity.customError') and draft.input_value()==previous
+    del item['manifest']['page_url']
+    select(json.dumps(legacy))
+    assert field.evaluate('e=>e.validity.valid')
+    assert json.loads(draft.input_value()) == {'schema_review':legacy}
+
+    # Hold one read until a newer selection or manual edit supersedes it.
+    for manual in (False, True):
+        page.evaluate("""() => {
+            const read=File.prototype.arrayBuffer;
+            File.prototype.arrayBuffer=function(){
+                File.prototype.arrayBuffer=read;
+                return new Promise(resolve=>{window.resumeRead=()=>resolve(read.call(this));});
+            };
+        }""")
+        field.set_input_files({'name':'old.json','mimeType':'application/json','buffer':modify('sha256','0'*64).encode()})
+        page.wait_for_function("()=>!!window.resumeRead && document.querySelector('#service-run').disabled")
+        if manual:
+            draft.evaluate("""e=>{e.value='{}';e.dispatchEvent(new Event('input',{bubbles:true}));}""")
+        else:
+            select(source)
+        page.evaluate("""async()=>{window.resumeRead();delete window.resumeRead;
+          await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));}""")
+        assert field.evaluate('e=>e.validity.valid') and page.locator('#service-run').is_enabled()
+        assert draft.input_value()==('{}' if manual else previous)
+        assert page.locator('#shop-single-status').is_hidden()
+    select(source)
+    assert draft.input_value()==previous
+    print('PASS',engine,lang,'single Merchant import, 7 invalid replacements, legacy, two interrupted reads, recovery',flush=True)
+
+
 def run(page, landing, lang, data, seen):
     files, native, expected, controls, failures = data
     for fixed in (False, True):
@@ -275,6 +353,7 @@ def run(page, landing, lang, data, seen):
         html = '<html><body><script type="application/ld+json">'+json.dumps(sample)+'</script></body></html>'
         page.fill('#service-html',html)
         if not fixed:
+            single_import(page, native, lang)
             initial = draft.input_value()
             for factor,bad,*reason in failures:
                 upload(page,bad)
