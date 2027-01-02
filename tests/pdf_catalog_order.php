@@ -12,6 +12,17 @@ pdfCheck($split===[["Title","a","b"],["c"]],"orphan heading with full-page parag
 $dir=$argv[1];
 $manifest=json_decode(pdfRead('php tests/support/catalog_pdf_matrix.php',$dir),true,512,JSON_THROW_ON_ERROR);
 pdfCheck(count($manifest)===117,'catalog coverage');
+foreach(['ru'=>'Важность: критическая','uk'=>'Важливість: критична','en'=>'Severity: critical'] as $lang=>$line){
+    $text=pdfRead('pdftotext -enc UTF-8',"$dir/$lang-action_plan.pdf");
+    pdfCheck(str_contains($text,$line)&&($lang==='en'||!str_contains($text,'critical')),"Localized action plan severity $lang");
+    pdfCheck(str_contains($text,'REVIEW_NOINDEX_META'),"Keep technical code $lang");
+}
+foreach(['en','ru','uk','ua'] as $lang){
+    foreach(['critical','high','medium','low'] as $level){
+        pdfCheck(\AIVisiory\ServiceWorkbench\PdfText::field('severity',$level,$lang)===\AIVisiory\ServiceWorkbench\PdfText::state($level,$lang),"Consistent severity $level $lang");
+    }
+    pdfCheck(\AIVisiory\ServiceWorkbench\PdfText::field('severity','vendor_code',$lang)==='vendor_code',"Keep unknown severity $lang");
+}
 foreach(['en','ru','uk','ua'] as $lang){
     $title='A01';
     $long='https://example.com/'.str_repeat('abc',650);

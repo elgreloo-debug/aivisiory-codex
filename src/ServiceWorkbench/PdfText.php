@@ -9,6 +9,7 @@ require_once __DIR__."/../Audit/RuleBook.php";
 final class PdfText {
  // Translate known system fields only. Imported queries, snippets and unknown methods stay verbatim.
  public static function field(string $key,string $value,string $lang):string {
+  if($key==="severity"&&in_array($value,["low","medium","high","critical"],true))return self::state($value,$lang);
   $i=match($lang){'ru'=>1,'ua','uk'=>2,default=>0};
   $labels=match($key){
    'classification'=>match($value){
