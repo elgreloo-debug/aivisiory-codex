@@ -58,6 +58,22 @@ try {
             case 'recheck':
                 $analyze('/queue-1/','uk',"$uk ".bin2hex(random_bytes(6)));
                 break;
+            case 'alternates':
+                $analyze('/catalog/','uk',$uk);
+                $analyze('/ru/catalog','ru',$uk);
+                $analyze('/catalog/?type=oil','uk',$uk);
+                $analyze('/','uk',$uk);
+                $analyze('/ru','ru',$uk);
+                break;
+            case 'wrong-address':
+                // An inconsistent report must not identify either side as a duplicate.
+                $db->prepare("UPDATE seo_page_checks SET report_json=JSON_SET(report_json,'$.url','https://large.example/ru/Catalog')
+                    WHERE tenant_id=? AND project_id=? AND url_id=?")->execute([$f->tenant,$p,$ids['/ru/catalog']]);
+                break;
+            case 'translated':
+                $analyze('/ru/catalog','ru',$ru);
+                $analyze('/ru','ru',$ru);
+                break;
             case 'regional':
                 $analyze('/uk-UA/offers/','uk-UA',$uk);
                 $analyze('/ru-UA/offers/','uk-UA',$uk);

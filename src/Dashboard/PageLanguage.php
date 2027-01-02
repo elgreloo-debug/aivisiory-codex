@@ -2,9 +2,6 @@
 declare(strict_types=1);
 namespace AIVisiory\Dashboard;
 
-use AIVisiory\Ui\CheckScore;
-require_once __DIR__.'/../Ui/CheckScore.php';
-
 /** Supplemental review hints for the displayed URLs only. No effect on audit scores. */
 final class PageLanguage
 {
@@ -31,11 +28,23 @@ final class PageLanguage
             if(!$row['check_id'])continue;
             $url=$row['url'];
             if(!preg_match('~^(https?://[^/]+)(/.*)$~D',$url,$parts))continue;
-            $suffix=preg_replace(self::ROUTE,'',$parts[2]);
-            foreach(['','/ru','/uk','/ua','/en','/ru-UA','/uk-UA','/ru-RU','/ru-ua','/uk-ua','/ru-ru'] as $prefix){
-                $variant=$parts[1].$prefix.($suffix===''?'/':$suffix);
-                $paths[$variant]=true;
-                if($variant!==$url)$variants[$url][]=$variant;
+            // Compare language routes with either trailing-slash convention. Keep
+            // the query literal so different product filters do not become peers.
+            $boundary=strcspn($parts[2],'?#');
+            $path=substr($parts[2],0,$boundary);
+            $query=substr($parts[2],$boundary);
+            $suffix=preg_replace(self::ROUTE,'',$path);
+            $suffixes=[$suffix];
+            if(!str_ends_with($suffix,'//')){
+                $suffixes[]=str_ends_with($suffix,'/')?substr($suffix,0,-1):$suffix.'/';
+            }
+            foreach($suffixes as $tail){
+                foreach(['','/ru','/uk','/ua','/en','/ru-UA','/uk-UA','/ru-RU','/ru-ua','/uk-ua','/ru-ru'] as $prefix){
+                    if($prefix==='' && $tail==='')continue;
+                    $variant=$parts[1].$prefix.$tail.$query;
+                    $paths[$variant]=true;
+                    if($variant!==$url)$variants[$url][]=$variant;
+                }
             }
             $paths[$url]=true;
         }
@@ -46,7 +55,11 @@ final class PageLanguage
         $sql="SELECT pu.id,pu.url,c.id check_id,SHA2(s.visible_text,256) digest,
             IF(pu.id IN ($ids),LEFT(s.visible_text,12000),NULL) sample,
             IF(pu.id IN ($ids),c.report_json->>'$.canonical_factor_report.factors.N11.evidence.html_lang',NULL) declared_lang
-            FROM project_urls pu ".CheckScore::LATEST."
+            FROM project_urls pu JOIN seo_page_checks c ON c.tenant_id=pu.tenant_id
+                AND c.project_id=pu.project_id AND c.url_id=pu.id
+                AND c.id=(SELECT last_check.id FROM seo_page_checks last_check FORCE INDEX (idx_seo_history_scope)
+                    WHERE last_check.tenant_id=pu.tenant_id AND last_check.project_id=pu.project_id AND last_check.url_id=pu.id
+                    ORDER BY last_check.id DESC LIMIT 1)
             LEFT JOIN seo_page_text_snapshots s ON s.tenant_id=pu.tenant_id AND s.project_id=pu.project_id AND s.url_id=pu.id
                 AND s.captured_at>=c.checked_at AND CHAR_LENGTH(s.visible_text)>=40
             WHERE pu.tenant_id=? AND pu.project_id=? AND pu.url_hash IN ($marks)

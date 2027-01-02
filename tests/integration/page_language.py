@@ -2,7 +2,7 @@
 import json
 import os
 import subprocess
-from urllib.parse import parse_qs, urlsplit
+from urllib.parse import parse_qs, quote, urlsplit
 from playwright.sync_api import sync_playwright, expect
 
 assert __debug__ and os.environ['AIVISIORY_ENV']=='test' and os.environ['AIVISIORY_DISPOSABLE_DB']=='YES'
@@ -124,6 +124,24 @@ with subprocess.Popen([os.environ['PHP_BIN'],'-d','display_errors=stderr','tests
                 assert page.locator('.av-url').count()==1 and not page.locator('.page-warning').count()
             assert not errors,errors
             print('PASS',engine,'regional routes, copied lang tag, mixed text and absent language',flush=True)
+            for command in ('alternates','wrong-address','translated'):
+                proc.stdin.write(command+'\n')
+                proc.stdin.flush()
+                assert proc.stdout.readline().strip()=='ok'
+                for path,peer in [('/catalog/','/ru/catalog'),('/ru/catalog','/catalog/'),('/','/ru'),('/ru','/'),('/catalog/?type=oil',None)]:
+                    assert page.goto(url+'&queue_sort=url&queue_dir=asc&queue_search='+quote('large.example'+path,safe='')).ok
+                    addresses=page.locator('.av-url > a:first-child').evaluate_all('links=>links.map(a=>a.firstChild.textContent)')
+                    row=page.locator('.av-url').nth(addresses.index('https://large.example'+path))
+                    if command=='translated' or peer is None or (command=='wrong-address' and 'catalog' in path):
+                        expect(row.locator('.page-warning')).to_have_count(0)
+                    else:
+                        link=row.locator('a.page-warning')
+                        expect(link).to_have_text('Duplicate text · '+peer+' →')
+                        own=parse_qs(urlsplit(row.locator('a').first.get_attribute('href')).query)
+                        linked=parse_qs(urlsplit(link.get_attribute('href')).query)
+                        assert own['check_id']!=linked['check_id'] and own['url_id']!=linked['url_id']
+                        expect(row.locator('span.page-warning')).to_have_count(int(path.startswith('/ru')))
+                print('PASS',engine,command,'slash variants, home pages and query isolation',flush=True)
             browser.close()
     finally:
         proc.stdin.close()
