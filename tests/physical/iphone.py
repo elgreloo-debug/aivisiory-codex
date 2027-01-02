@@ -300,7 +300,10 @@ def run():
                 verify_session(api('sessions/'+sid+'.json')['automation_session'],sid,device,ios)
                 if os.getenv('AV_KEYBOARD') in ('yes','both'):
                     import keyboard
-                    if os.getenv('AV_SEARCH_IOS')=='yes':
+                    if os.getenv('AV_VOICE_IOS')=='yes':
+                        import voice_ios
+                        voice_ios.check(driver,LANG,BASE,screenshot,record,save)
+                    elif os.getenv('AV_SEARCH_IOS')=='yes':
                         import search_ios
                         search_ios.check(driver,login,paths,LANG,BASE,screenshot,record,save)
                     elif os.getenv('AV_FIELDS')=='yes':
