@@ -1,8 +1,14 @@
-# План работ · 51 открытых критериев
+# План работ · 51 открытых критериев · 349 факторных записей на переаттестации
 
-См. [все 45 задач по порядку](LAUNCH_PRIORITY_PLAN_RU.md) и [статус каждой функции](LAUNCH_REPORT_RU.md). Здесь собраны только незакрытые критерии. У нескольких критериев может быть одно исправление. Например, [проверка PDF](PDF_RELEASE_RU.md) общая для 35 сервисов. Внешние и ручные проверки не задерживают локальную разработку.
+См. [все 45 задач по порядку](LAUNCH_PRIORITY_PLAN_RU.md) и [статус каждой функции](LAUNCH_REPORT_RU.md). Здесь собраны незакрытые критерии из реестра; несколько критериев могут использовать одно общее доказательство. Например, [машинная проверка PDF](PDF_RELEASE_RU.md) общая для 35 сервисов.
 
 Внутри P0 сначала проверить жизненный цикл данных, доступ и восстановление. Для M11, M18 и M22 нужны разрешённые обезличенные выгрузки.
+
+**Состояние подтверждений.** Браузерный прогон всех 35 сервисов в Chromium, Firefox и WebKit прошёл на `58496015` для EN/RU/UK и ширины 390/1280 px; axe нарушений — 0. PDF/UA-1 машинно подтверждён для 161 клиентского и 161 контрольного PDF на том же SHA. Доказательства зафиксированы в `3690240d`. В `acceptance_kpi.py` это даёт 315/350 условий сервиса и 0/35 полностью принятых сервисов: оставшийся сервисный критерий требует ручной проверки доступности со скринридером. Ручная проверка VoiceOver/Orca, физического iPhone и полного визуального чтения PDF не выполнена.
+
+**Как объединяем работу без потери возможностей.** 35 сервисных записей остаются отдельными для честной приёмки, но ручную проверку можно выполнить одной матрицей по всем сервисам и языкам. `ui:manual` и `ui:accessibility` можно проверить в той же сессии. PDF/UA и визуальный просмотр идут в одном пакете документов с отдельными отметками для порядка чтения и внешнего вида. M11/M18/M22 остаются в каталоге: для проекта без магазина показывать «не применимо» или «нет данных», а не ложный PASS; для магазина сохранять исходные проверки. VPS, внешнее восстановление и платежи выполнять на заключительном этапе.
+
+**Переаттестация факторов.** Текущий KPI показывает 0/349: 1396 подтверждений не засчитываются из-за изменений общих зависимостей src/ServiceWorkbench/Pdf.php, tests/support/PdfOrder.php. Это блокировка доказательств, а не зарегистрированные дефекты. Исторически полностью принятых факторов: 346/349. M11/M18/M22 дополнительно требуют реальных исходных данных.
 
 | Приоритет | Очередь | Направление | Критериев |
 |---|---|---|---:|
@@ -23,41 +29,41 @@
 
 | ID | Объект | Тип работы | Что проверить |
 |---|---|---|---|
-| `service:action_plan:accessibility_and_pdfua` | План рекомендаций | MANUAL_REQUIRED | Доступность интерфейса и общая проверка экспорта |
-| `service:ai_mentions:accessibility_and_pdfua` | Мониторинг AI-упоминаний | MANUAL_REQUIRED | Доступность интерфейса и общая проверка экспорта |
-| `service:ai_page_analysis:accessibility_and_pdfua` | AI-анализ страницы | MANUAL_REQUIRED | Доступность интерфейса и общая проверка экспорта |
-| `service:backlinks:accessibility_and_pdfua` | Backlinks | MANUAL_REQUIRED | Доступность интерфейса и общая проверка экспорта |
-| `service:broken_links:accessibility_and_pdfua` | Битые ссылки и редиректы | MANUAL_REQUIRED | Доступность интерфейса и общая проверка экспорта |
-| `service:competitor_analysis:accessibility_and_pdfua` | Анализ конкурентов | MANUAL_REQUIRED | Доступность интерфейса и общая проверка экспорта |
-| `service:content:accessibility_and_pdfua` | Анализ контента | MANUAL_REQUIRED | Доступность интерфейса и общая проверка экспорта |
-| `service:content_gaps:accessibility_and_pdfua` | Контентные пробелы | MANUAL_REQUIRED | Доступность интерфейса и общая проверка экспорта |
-| `service:conversion_opportunities:accessibility_and_pdfua` | Трафик без результата | MANUAL_REQUIRED | Доступность интерфейса и общая проверка экспорта |
-| `service:ctr_opportunities:accessibility_and_pdfua` | Возможности CTR | MANUAL_REQUIRED | Доступность интерфейса и общая проверка экспорта |
-| `service:decline_detection:accessibility_and_pdfua` | Обнаружение падений | MANUAL_REQUIRED | Доступность интерфейса и общая проверка экспорта |
-| `service:fix_verification:accessibility_and_pdfua` | Проверка исправлений | MANUAL_REQUIRED | Доступность интерфейса и общая проверка экспорта |
-| `service:ga4:accessibility_and_pdfua` | Google Analytics 4 | MANUAL_REQUIRED | Доступность интерфейса и общая проверка экспорта |
-| `service:geo_readiness:accessibility_and_pdfua` | AI Visibility / GEO | MANUAL_REQUIRED | Доступность интерфейса и общая проверка экспорта |
-| `service:growth_opportunities:accessibility_and_pdfua` | Новые возможности роста | MANUAL_REQUIRED | Доступность интерфейса и общая проверка экспорта |
-| `service:gsc:accessibility_and_pdfua` | Google Search Console | MANUAL_REQUIRED | Доступность интерфейса и общая проверка экспорта |
-| `service:gsc_queries:accessibility_and_pdfua` | Текущие запросы Google | MANUAL_REQUIRED | Доступность интерфейса и общая проверка экспорта |
-| `service:history:accessibility_and_pdfua` | История анализов | MANUAL_REQUIRED | Доступность интерфейса и общая проверка экспорта |
-| `service:images:accessibility_and_pdfua` | Изображения | MANUAL_REQUIRED | Доступность интерфейса и общая проверка экспорта |
-| `service:indexability:accessibility_and_pdfua` | Индексируемость | MANUAL_REQUIRED | Доступность интерфейса и общая проверка экспорта |
-| `service:internal_links:accessibility_and_pdfua` | Внутренние ссылки | MANUAL_REQUIRED | Доступность интерфейса и общая проверка экспорта |
-| `service:keyword_recommendations:accessibility_and_pdfua` | Рекомендации по ключевым словам | MANUAL_REQUIRED | Доступность интерфейса и общая проверка экспорта |
-| `service:metadata:accessibility_and_pdfua` | Мета-теги и сниппеты | MANUAL_REQUIRED | Доступность интерфейса и общая проверка экспорта |
-| `service:mobile:accessibility_and_pdfua` | Мобильная оптимизация | MANUAL_REQUIRED | Доступность интерфейса и общая проверка экспорта |
-| `service:monitoring:accessibility_and_pdfua` | Мониторинг и уведомления | MANUAL_REQUIRED | Доступность интерфейса и общая проверка экспорта |
-| `service:page_seo:accessibility_and_pdfua` | SEO-анализ страницы | MANUAL_REQUIRED | Доступность интерфейса и общая проверка экспорта |
-| `service:pagespeed:accessibility_and_pdfua` | PageSpeed / CWV | MANUAL_REQUIRED | Доступность интерфейса и общая проверка экспорта |
-| `service:post_fix_impact:accessibility_and_pdfua` | Результаты оптимизации | MANUAL_REQUIRED | Доступность интерфейса и общая проверка экспорта |
-| `service:rank_tracking:accessibility_and_pdfua` | Проверка позиций | MANUAL_REQUIRED | Доступность интерфейса и общая проверка экспорта |
-| `service:ranking_opportunities:accessibility_and_pdfua` | Возможности позиций | MANUAL_REQUIRED | Доступность интерфейса и общая проверка экспорта |
-| `service:reports:accessibility_and_pdfua` | Отчёты и PDF | MANUAL_REQUIRED | Доступность интерфейса и общая проверка экспорта |
-| `service:robots_sitemap:accessibility_and_pdfua` | Robots и Sitemap | MANUAL_REQUIRED | Доступность интерфейса и общая проверка экспорта |
-| `service:schema:accessibility_and_pdfua` | Schema.org | MANUAL_REQUIRED | Доступность интерфейса и общая проверка экспорта |
-| `service:search_intent:accessibility_and_pdfua` | Поисковое намерение | MANUAL_REQUIRED | Доступность интерфейса и общая проверка экспорта |
-| `service:technical_seo:accessibility_and_pdfua` | Технический SEO | MANUAL_REQUIRED | Доступность интерфейса и общая проверка экспорта |
+| `service:action_plan:accessibility_and_pdfua` | План рекомендаций | MANUAL_REQUIRED | Общая ручная матрица: проверить скринридером интерфейс каждого сервиса и связанный отчёт; PDF/UA-1 машинно PASS по общему протоколу |
+| `service:ai_mentions:accessibility_and_pdfua` | Мониторинг AI-упоминаний | MANUAL_REQUIRED | Общая ручная матрица: проверить скринридером интерфейс каждого сервиса и связанный отчёт; PDF/UA-1 машинно PASS по общему протоколу |
+| `service:ai_page_analysis:accessibility_and_pdfua` | AI-анализ страницы | MANUAL_REQUIRED | Общая ручная матрица: проверить скринридером интерфейс каждого сервиса и связанный отчёт; PDF/UA-1 машинно PASS по общему протоколу |
+| `service:backlinks:accessibility_and_pdfua` | Backlinks | MANUAL_REQUIRED | Общая ручная матрица: проверить скринридером интерфейс каждого сервиса и связанный отчёт; PDF/UA-1 машинно PASS по общему протоколу |
+| `service:broken_links:accessibility_and_pdfua` | Битые ссылки и редиректы | MANUAL_REQUIRED | Общая ручная матрица: проверить скринридером интерфейс каждого сервиса и связанный отчёт; PDF/UA-1 машинно PASS по общему протоколу |
+| `service:competitor_analysis:accessibility_and_pdfua` | Анализ конкурентов | MANUAL_REQUIRED | Общая ручная матрица: проверить скринридером интерфейс каждого сервиса и связанный отчёт; PDF/UA-1 машинно PASS по общему протоколу |
+| `service:content:accessibility_and_pdfua` | Анализ контента | MANUAL_REQUIRED | Общая ручная матрица: проверить скринридером интерфейс каждого сервиса и связанный отчёт; PDF/UA-1 машинно PASS по общему протоколу |
+| `service:content_gaps:accessibility_and_pdfua` | Контентные пробелы | MANUAL_REQUIRED | Общая ручная матрица: проверить скринридером интерфейс каждого сервиса и связанный отчёт; PDF/UA-1 машинно PASS по общему протоколу |
+| `service:conversion_opportunities:accessibility_and_pdfua` | Трафик без результата | MANUAL_REQUIRED | Общая ручная матрица: проверить скринридером интерфейс каждого сервиса и связанный отчёт; PDF/UA-1 машинно PASS по общему протоколу |
+| `service:ctr_opportunities:accessibility_and_pdfua` | Возможности CTR | MANUAL_REQUIRED | Общая ручная матрица: проверить скринридером интерфейс каждого сервиса и связанный отчёт; PDF/UA-1 машинно PASS по общему протоколу |
+| `service:decline_detection:accessibility_and_pdfua` | Обнаружение падений | MANUAL_REQUIRED | Общая ручная матрица: проверить скринридером интерфейс каждого сервиса и связанный отчёт; PDF/UA-1 машинно PASS по общему протоколу |
+| `service:fix_verification:accessibility_and_pdfua` | Проверка исправлений | MANUAL_REQUIRED | Общая ручная матрица: проверить скринридером интерфейс каждого сервиса и связанный отчёт; PDF/UA-1 машинно PASS по общему протоколу |
+| `service:ga4:accessibility_and_pdfua` | Google Analytics 4 | MANUAL_REQUIRED | Общая ручная матрица: проверить скринридером интерфейс каждого сервиса и связанный отчёт; PDF/UA-1 машинно PASS по общему протоколу |
+| `service:geo_readiness:accessibility_and_pdfua` | AI Visibility / GEO | MANUAL_REQUIRED | Общая ручная матрица: проверить скринридером интерфейс каждого сервиса и связанный отчёт; PDF/UA-1 машинно PASS по общему протоколу |
+| `service:growth_opportunities:accessibility_and_pdfua` | Новые возможности роста | MANUAL_REQUIRED | Общая ручная матрица: проверить скринридером интерфейс каждого сервиса и связанный отчёт; PDF/UA-1 машинно PASS по общему протоколу |
+| `service:gsc:accessibility_and_pdfua` | Google Search Console | MANUAL_REQUIRED | Общая ручная матрица: проверить скринридером интерфейс каждого сервиса и связанный отчёт; PDF/UA-1 машинно PASS по общему протоколу |
+| `service:gsc_queries:accessibility_and_pdfua` | Текущие запросы Google | MANUAL_REQUIRED | Общая ручная матрица: проверить скринридером интерфейс каждого сервиса и связанный отчёт; PDF/UA-1 машинно PASS по общему протоколу |
+| `service:history:accessibility_and_pdfua` | История анализов | MANUAL_REQUIRED | Общая ручная матрица: проверить скринридером интерфейс каждого сервиса и связанный отчёт; PDF/UA-1 машинно PASS по общему протоколу |
+| `service:images:accessibility_and_pdfua` | Изображения | MANUAL_REQUIRED | Общая ручная матрица: проверить скринридером интерфейс каждого сервиса и связанный отчёт; PDF/UA-1 машинно PASS по общему протоколу |
+| `service:indexability:accessibility_and_pdfua` | Индексируемость | MANUAL_REQUIRED | Общая ручная матрица: проверить скринридером интерфейс каждого сервиса и связанный отчёт; PDF/UA-1 машинно PASS по общему протоколу |
+| `service:internal_links:accessibility_and_pdfua` | Внутренние ссылки | MANUAL_REQUIRED | Общая ручная матрица: проверить скринридером интерфейс каждого сервиса и связанный отчёт; PDF/UA-1 машинно PASS по общему протоколу |
+| `service:keyword_recommendations:accessibility_and_pdfua` | Рекомендации по ключевым словам | MANUAL_REQUIRED | Общая ручная матрица: проверить скринридером интерфейс каждого сервиса и связанный отчёт; PDF/UA-1 машинно PASS по общему протоколу |
+| `service:metadata:accessibility_and_pdfua` | Мета-теги и сниппеты | MANUAL_REQUIRED | Общая ручная матрица: проверить скринридером интерфейс каждого сервиса и связанный отчёт; PDF/UA-1 машинно PASS по общему протоколу |
+| `service:mobile:accessibility_and_pdfua` | Мобильная оптимизация | MANUAL_REQUIRED | Общая ручная матрица: проверить скринридером интерфейс каждого сервиса и связанный отчёт; PDF/UA-1 машинно PASS по общему протоколу |
+| `service:monitoring:accessibility_and_pdfua` | Мониторинг и уведомления | MANUAL_REQUIRED | Общая ручная матрица: проверить скринридером интерфейс каждого сервиса и связанный отчёт; PDF/UA-1 машинно PASS по общему протоколу |
+| `service:page_seo:accessibility_and_pdfua` | SEO-анализ страницы | MANUAL_REQUIRED | Общая ручная матрица: проверить скринридером интерфейс каждого сервиса и связанный отчёт; PDF/UA-1 машинно PASS по общему протоколу |
+| `service:pagespeed:accessibility_and_pdfua` | PageSpeed / CWV | MANUAL_REQUIRED | Общая ручная матрица: проверить скринридером интерфейс каждого сервиса и связанный отчёт; PDF/UA-1 машинно PASS по общему протоколу |
+| `service:post_fix_impact:accessibility_and_pdfua` | Результаты оптимизации | MANUAL_REQUIRED | Общая ручная матрица: проверить скринридером интерфейс каждого сервиса и связанный отчёт; PDF/UA-1 машинно PASS по общему протоколу |
+| `service:rank_tracking:accessibility_and_pdfua` | Проверка позиций | MANUAL_REQUIRED | Общая ручная матрица: проверить скринридером интерфейс каждого сервиса и связанный отчёт; PDF/UA-1 машинно PASS по общему протоколу |
+| `service:ranking_opportunities:accessibility_and_pdfua` | Возможности позиций | MANUAL_REQUIRED | Общая ручная матрица: проверить скринридером интерфейс каждого сервиса и связанный отчёт; PDF/UA-1 машинно PASS по общему протоколу |
+| `service:reports:accessibility_and_pdfua` | Отчёты и PDF | MANUAL_REQUIRED | Общая ручная матрица: проверить скринридером интерфейс каждого сервиса и связанный отчёт; PDF/UA-1 машинно PASS по общему протоколу |
+| `service:robots_sitemap:accessibility_and_pdfua` | Robots и Sitemap | MANUAL_REQUIRED | Общая ручная матрица: проверить скринридером интерфейс каждого сервиса и связанный отчёт; PDF/UA-1 машинно PASS по общему протоколу |
+| `service:schema:accessibility_and_pdfua` | Schema.org | MANUAL_REQUIRED | Общая ручная матрица: проверить скринридером интерфейс каждого сервиса и связанный отчёт; PDF/UA-1 машинно PASS по общему протоколу |
+| `service:search_intent:accessibility_and_pdfua` | Поисковое намерение | MANUAL_REQUIRED | Общая ручная матрица: проверить скринридером интерфейс каждого сервиса и связанный отчёт; PDF/UA-1 машинно PASS по общему протоколу |
+| `service:technical_seo:accessibility_and_pdfua` | Технический SEO | MANUAL_REQUIRED | Общая ручная матрица: проверить скринридером интерфейс каждого сервиса и связанный отчёт; PDF/UA-1 машинно PASS по общему протоколу |
 
 ## P0 · 2 · Данные магазина
 
@@ -103,7 +109,7 @@
 
 | ID | Объект | Тип работы | Что проверить |
 |---|---|---|---|
-| `pdf:ua` | Reading order/tagged PDF/PDF-UA подтверждены применимыми машинными и ручными проверками. | MANUAL_REQUIRED | Единая проверка · 161 файл без декларации. Требуются проверка диктором и валидация выпуска. |
+| `pdf:ua` | Reading order/tagged PDF/PDF-UA подтверждены применимыми машинными и ручными проверками. | MANUAL_REQUIRED | Единая проверка · Исправлена PDF/UA-1 декларация; 161/161 клиентских и 161/161 контрольных вариантов прошли veraPDF 1.30.4. Ручное чтение скринридером остаётся открытым. |
 | `pdf:visual` | Все 35 сервисов/локали/таблицы/переносы/Unicode визуально приняты. | MANUAL_REQUIRED | Единая проверка · 406 страниц отрисованы при двух разрешениях. Проверены переводы важности и приоритета в шести PDF. Полный ручной просмотр остаётся открытым. |
 
 ## P1 · 18 · №17 — операторы

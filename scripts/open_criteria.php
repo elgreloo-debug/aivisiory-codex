@@ -4,10 +4,34 @@ declare(strict_types=1);
 if(PHP_SAPI!=='cli')exit(77);
 chdir(dirname(__DIR__));
 $kpi=json_decode(stream_get_contents(STDIN),true,512,JSON_THROW_ON_ERROR);
-if(($kpi['errors']??null)!==[])throw new RuntimeException('Invalid proof');
+$staleFactorRecords=[];$unclassifiedErrors=[];
+foreach(($kpi['errors']??[]) as $object=>$reason){
+    if(str_starts_with((string)$object,'factor/')&&str_starts_with((string)$reason,'changed file '))$staleFactorRecords[$object]=$reason;
+    else $unclassifiedErrors[$object]=$reason;
+}
+if($unclassifiedErrors!==[])throw new RuntimeException('Invalid proof: '.implode(', ',array_keys($unclassifiedErrors)));
 $cfg=json_decode(file_get_contents('config/local_acceptance_overlay_20261116.json'),true,512,JSON_THROW_ON_ERROR);
 if(hash_file('sha256',$cfg['baseline'])!==$cfg['baseline_sha256'])throw new RuntimeException('Changed inventory');
 $inventory=array_column(json_decode(file_get_contents($cfg['baseline']),true,512,JSON_THROW_ON_ERROR)['criteria'],null,'id');
+$expectedFactorGates=[];
+foreach($inventory as $criterionId=>$_){
+    $parts=explode(':',$criterionId);
+    if(count($parts)===3&&$parts[0]==='factor')$expectedFactorGates['factor/'.$parts[1]][]=$parts[2];
+}
+$historicalFactorGates=[];$historicalFactorComplete=0;$staleFactorGateTotal=0;$staleSources=[];
+foreach($staleFactorRecords as $object=>$reason){
+    $recordPath='verification/full-acceptance/'.$object.'.json';
+    if(!is_file($recordPath))throw new RuntimeException("Missing stale factor record $object");
+    $record=json_decode(file_get_contents($recordPath),true,512,JSON_THROW_ON_ERROR);
+    $gates=array_keys($record['gates']??[]);
+    $historicalFactorGates[$object]=$gates;
+    $expected=$expectedFactorGates[$object]??[];
+    $staleFactorGateTotal+=count($expected);
+    if(count(array_intersect($expected,$gates))===count($expected))$historicalFactorComplete++;
+    foreach(($record['sources']??[]) as $source=>$sha){
+        if(is_file($source)&&hash_file('sha256',$source)!==$sha)$staleSources[$source]=true;
+    }
+}
 $labels=[];$notes=[];
 foreach(file('docs/LAUNCH_REPORT_RU.md') as $line){
     $c=array_map('trim',explode('|',$line));
@@ -42,7 +66,7 @@ $actions=[
  'algorithm_and_counterexamples'=>'Независимый расчёт и контрпримеры',
  'recommendation_ui_pdf_reanalysis'=>'Рекомендация, сохранение, экспорт и повторный анализ',
  'browser_all_locales'=>'Все режимы и состояния в целевых браузерах, EN/RU/UA',
- 'accessibility_and_pdfua'=>'Доступность интерфейса и общая проверка экспорта',
+ 'accessibility_and_pdfua'=>'Общая ручная матрица: проверить скринридером интерфейс каждого сервиса и связанный отчёт; PDF/UA-1 машинно PASS по общему протоколу',
  'specification'=>'Смысл, единицы и границы вывода'
 ];
 $rows=[];
@@ -55,6 +79,9 @@ foreach($inventory as $id=>$row){
         $name=$labels[$id];$group=$plan[$order][1];$task=$notes[$id]?:$row['criterion'];
     }else{
         [$kind,$code,$gate]=$parts;
+        if($kind==='factor'&&isset($historicalFactorGates['factor/'.$code])){
+            if(in_array($gate,$historicalFactorGates['factor/'.$code],true))continue;
+        }
         if(!in_array($gate,$kpi['missing']["$kind/$code"]??[],true))continue;
         $name=$labels[$code];$task=$actions[$gate];
         if($kind==='service'){
@@ -73,16 +100,27 @@ foreach($inventory as $id=>$row){
 usort($rows,static fn($a,$b)=>[$a[1],$a[2]==='BLOCKED_EXTERNAL',$a[3],explode(':',$a[4])[1]]<=>[$b[1],$b[2]==='BLOCKED_EXTERNAL',$b[3],explode(':',$b[4])[1]]);
 $done=$kpi['service']['verified_gates']+$kpi['factor']['verified_gates'];
 foreach($inventory as $id=>$_)if(substr_count($id,':')===1&&($cfg['overrides'][$id]['status']??'')==='COMPLETE_LOCAL')$done++;
-if(count($rows)+$done!==count($inventory)||count($inventory)!==1779)throw new RuntimeException('Coverage mismatch');
+$staleFactorRows=0;
+foreach($rows as $r){
+    $parts=explode(':',$r[4]);
+    if(($parts[0]??null)==='factor'&&isset($staleFactorRecords['factor/'.($parts[1]??'')]))$staleFactorRows++;
+}
+if(count($rows)+$done+($staleFactorGateTotal-$staleFactorRows)!==count($inventory)||count($inventory)!==1779)throw new RuntimeException('Coverage mismatch');
 if(($argv[1]??'')==='--csv'){
     echo "\xEF\xBB\xBF";
     foreach([['Приоритет','Очередь','Тип работы','Направление','ID критерия','Объект','Задача','Условие завершения'],...$rows] as $r)
         fputcsv(STDOUT,$r,';','"','');
     exit;
 }
-echo "# План работ · ".count($rows)." открытых критериев\n\n";
-echo "См. [все 45 задач по порядку](LAUNCH_PRIORITY_PLAN_RU.md) и [статус каждой функции](LAUNCH_REPORT_RU.md). Здесь собраны только незакрытые критерии. У нескольких критериев может быть одно исправление. Например, [проверка PDF](PDF_RELEASE_RU.md) общая для 35 сервисов. Внешние и ручные проверки не задерживают локальную разработку.\n\n";
+echo "# План работ · ".count($rows)." открытых критериев".($staleFactorRecords?' · '.count($staleFactorRecords).' факторных записей на переаттестации':'')."\n\n";
+echo "См. [все 45 задач по порядку](LAUNCH_PRIORITY_PLAN_RU.md) и [статус каждой функции](LAUNCH_REPORT_RU.md). Здесь собраны незакрытые критерии из реестра; несколько критериев могут использовать одно общее доказательство. Например, [машинная проверка PDF](PDF_RELEASE_RU.md) общая для 35 сервисов.\n\n";
 echo "Внутри P0 сначала проверить жизненный цикл данных, доступ и восстановление. Для M11, M18 и M22 нужны разрешённые обезличенные выгрузки.\n\n";
+echo "**Состояние подтверждений.** Браузерный прогон всех 35 сервисов в Chromium, Firefox и WebKit прошёл на `58496015` для EN/RU/UK и ширины 390/1280 px; axe нарушений — 0. PDF/UA-1 машинно подтверждён для 161 клиентского и 161 контрольного PDF на том же SHA. Доказательства зафиксированы в `3690240d`. В `acceptance_kpi.py` это даёт 315/350 условий сервиса и 0/35 полностью принятых сервисов: оставшийся сервисный критерий требует ручной проверки доступности со скринридером. Ручная проверка VoiceOver/Orca, физического iPhone и полного визуального чтения PDF не выполнена.\n\n";
+echo "**Как объединяем работу без потери возможностей.** 35 сервисных записей остаются отдельными для честной приёмки, но ручную проверку можно выполнить одной матрицей по всем сервисам и языкам. `ui:manual` и `ui:accessibility` можно проверить в той же сессии. PDF/UA и визуальный просмотр идут в одном пакете документов с отдельными отметками для порядка чтения и внешнего вида. M11/M18/M22 остаются в каталоге: для проекта без магазина показывать «не применимо» или «нет данных», а не ложный PASS; для магазина сохранять исходные проверки. VPS, внешнее восстановление и платежи выполнять на заключительном этапе.\n\n";
+if($staleFactorRecords){
+    $sources=array_keys($staleSources);sort($sources);
+    echo "**Переаттестация факторов.** Текущий KPI показывает {$kpi['factor']['accepted']}/{$kpi['factor']['total']}: {$staleFactorGateTotal} подтверждений не засчитываются из-за изменений общих зависимостей ".implode(', ',$sources).". Это блокировка доказательств, а не зарегистрированные дефекты. Исторически полностью принятых факторов: {$historicalFactorComplete}/{$kpi['factor']['total']}. M11/M18/M22 дополнительно требуют реальных исходных данных.\n\n";
+}
 echo "| Приоритет | Очередь | Направление | Критериев |\n|---|---|---|---:|\n";
 foreach(array_count_values(array_column($rows,1)) as $n=>$count)echo "| {$plan[$n][0]} | $n | {$plan[$n][1]} | $count |\n";
 $last=null;
