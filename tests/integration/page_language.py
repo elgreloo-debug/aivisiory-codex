@@ -190,6 +190,16 @@ with subprocess.Popen([os.environ['PHP_BIN'],'-d','display_errors=stderr','tests
                 assert page.goto(route+'neutral-').ok
                 expect(rows).to_have_count(4)
                 expect(rows.locator('.page-warning')).to_have_count(0)
+                assert page.goto(route+'nav-').ok
+                expect(rows).to_have_count(4)
+                for row in rows.all():
+                    path=urlsplit(row.locator('a').first.evaluate('a=>a.firstChild.textContent')).path
+                    flag=row.locator('span.page-warning')
+                    if path.endswith('/nav-order/'):
+                        assert flag.count()==1 and flag.inner_text().endswith(uk if path.startswith('/ru/') else ru),path
+                    else:
+                        assert flag.count()==0,path
+                print('PASS',engine,locale,'language selector, menu and mixed copy',flush=True)
                 print('PASS',engine,locale,'order instructions, repeated words, mixed and translated text',flush=True)
             assert not errors,errors
             browser.close()

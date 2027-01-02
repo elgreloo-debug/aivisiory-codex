@@ -26,13 +26,15 @@ final class PageLanguage
             if(count(array_intersect($common,$english[0]))>=6)return 'en';
         }
         if($cyrillic<10 || $cyrillic<2*$latin)return null;
-        $words=array_unique($matches[0]);
+        // The language selector is often the only translated part of a page.
+        $words=array_diff(array_unique($matches[0]),['українська','русский']);
         // Common instructions can contain very few language-specific letters.
         // Count each distinctive word once, even if both rules match it.
         $uk=count(preg_grep('/[іїєґ]|^(?:щоб|якщо|або|також|його|отримати|замовити|замовлення|звернутися|послуги|умови|допомогу|можна)$/u',$words));
         $ru=count(preg_grep('/[ыэёъ]|^(?:если|когда|или|также|нет|его|получить|заказать|заказаться|услуги|условия|помощь|нужно|можно|сейчас|после|связаться|поддержки|укажите)$/u',$words));
-        if($uk>=4 && $ru===0)return 'uk';
-        if($ru>=4 && $uk===0)return 'ru';
+        // Allow one opposing menu word only when the prose gives stronger evidence.
+        if(($uk>=4 && $ru===0)||($uk>=7 && $ru===1))return 'uk';
+        if(($ru>=4 && $uk===0)||($ru>=7 && $uk===1))return 'ru';
         return null;
     }
 

@@ -96,6 +96,12 @@ try {
                 $analyze('/ru/neutral-mixed/','ru',$orderRu.' '.$orderUk);
                 $analyze('/ru/neutral-order/','ru',$orderRu);
                 $analyze('/uk/neutral-order/','uk',$orderUk);
+
+                $switch='Українська Русский English ';
+                $analyze('/uk/nav-order/','uk',$switch.$orderRu);
+                $analyze('/ru/nav-order/','ru','Контакты '.$switch.$orderUk);
+                $analyze('/uk/nav-mixed/','uk',$switch.$orderUk.' '.$orderRu);
+                $analyze('/ru/nav-short/','ru',str_repeat($switch,6));
                 break;
             case 'regional':
                 $analyze('/uk-UA/offers/','uk-UA',$uk);
