@@ -1,0 +1,578 @@
+{
+  "ai_mentions-en": {
+    "service": "ai_mentions",
+    "language": "en",
+    "metric": "entity_match_rate_percent",
+    "display_and_speech": "Literal entity match rate [entity_match_rate_percent]: 100 → 0 %",
+    "pdf_sha256": "4423768ddc5de43764c6af6c8a1f6e1f9ce3b878b7c9d46a390f6457c976d2e4",
+    "retry": false
+  },
+  "ai_mentions-ru": {
+    "service": "ai_mentions",
+    "language": "ru",
+    "metric": "entity_match_rate_percent",
+    "display_and_speech": "Доля буквальных совпадений названия [entity_match_rate_percent]: 100 → 0 %",
+    "pdf_sha256": "7706ccf4729f17019d2b0ad3b13c384be09472eca1e4c7a9f029d1ad1a660fa6",
+    "retry": true
+  },
+  "ai_mentions-ua": {
+    "service": "ai_mentions",
+    "language": "ua",
+    "metric": "entity_match_rate_percent",
+    "display_and_speech": "Частка буквальних збігів назви [entity_match_rate_percent]: 100 → 0 %",
+    "pdf_sha256": "7585b53a7341ba1ddbf3103b633baeb4f908d576c2021517c16e62e64d5a9f47",
+    "retry": true
+  },
+  "ai_page_analysis-en": {
+    "service": "ai_page_analysis",
+    "language": "en",
+    "metric": "reviewable_suggestions",
+    "display_and_speech": "Suggestions for review [reviewable_suggestions]: 1 → 2 count",
+    "pdf_sha256": "e48ebc0f284b73930ccd7c2919a4bb66f2f52b940b97cb7b0228ad56e6e6e7f0",
+    "retry": true
+  },
+  "ai_page_analysis-ru": {
+    "service": "ai_page_analysis",
+    "language": "ru",
+    "metric": "reviewable_suggestions",
+    "display_and_speech": "Предложения для проверки [reviewable_suggestions]: 1 → 2 шт.",
+    "pdf_sha256": "3182182dbd1a3bd787d7a00588ee2f247936fd83ed0bcf26d5422b49a6123f3d",
+    "retry": true
+  },
+  "ai_page_analysis-ua": {
+    "service": "ai_page_analysis",
+    "language": "ua",
+    "metric": "reviewable_suggestions",
+    "display_and_speech": "Пропозиції для перевірки [reviewable_suggestions]: 1 → 2 шт.",
+    "pdf_sha256": "5c06f909cfee663bd7afc4b340da603f016912795e0ca765e2c9d6789432bbdd",
+    "retry": true
+  },
+  "backlinks-en": {
+    "service": "backlinks",
+    "language": "en",
+    "metric": "backlinks",
+    "display_and_speech": "Backlinks [backlinks]: 1 → 1 count",
+    "pdf_sha256": "f67b196cbfe58f008569b54c57013dfa5217b0e222e8c94fb34afd99599e3374",
+    "retry": false
+  },
+  "backlinks-ru": {
+    "service": "backlinks",
+    "language": "ru",
+    "metric": "backlinks",
+    "display_and_speech": "Обратные ссылки [backlinks]: 1 → 1 шт.",
+    "pdf_sha256": "4825db7b2208d9afdf76a782199993ea1184c847f755337adc643665ef4699ea",
+    "retry": true
+  },
+  "backlinks-ua": {
+    "service": "backlinks",
+    "language": "ua",
+    "metric": "backlinks",
+    "display_and_speech": "Зворотні посилання [backlinks]: 1 → 1 шт.",
+    "pdf_sha256": "89d794a12eca8350dc7d766d0a86377da7a0c4dc035520356c5c82c5314082f8",
+    "retry": false
+  },
+  "broken_links-en": {
+    "service": "broken_links",
+    "language": "en",
+    "metric": "available_link_observations",
+    "display_and_speech": "Available URLs [available_link_observations]: 0 → 0 count",
+    "pdf_sha256": "4598701aa41181f6fc7f5ac7cb0cd03b5d134bb9a4816db0b8d80ce2b776a96c",
+    "retry": true
+  },
+  "broken_links-ru": {
+    "service": "broken_links",
+    "language": "ru",
+    "metric": "available_link_observations",
+    "display_and_speech": "Доступные адреса [available_link_observations]: 0 → 0 шт.",
+    "pdf_sha256": "c58bd93df99ab9ea0f2a89ac23856c1ddd092f5955161a5eed2de73b39d82f0d",
+    "retry": true
+  },
+  "broken_links-ua": {
+    "service": "broken_links",
+    "language": "ua",
+    "metric": "available_link_observations",
+    "display_and_speech": "Доступні адреси [available_link_observations]: 0 → 0 шт.",
+    "pdf_sha256": "22268630fc887ee68f9e39682167d1572217be6949243f1bcea7bd1ad15d37d7",
+    "retry": true
+  },
+  "cannibalization-en": {
+    "service": "cannibalization",
+    "language": "en",
+    "metric": "overlap_contexts",
+    "display_and_speech": "Overlaps by date, country and device [overlap_contexts]: 1 → 0 count",
+    "pdf_sha256": "799e882aacaff818ae18044eeb8c22380c52cf32992655da9223f19f90503df0",
+    "retry": true
+  },
+  "cannibalization-ru": {
+    "service": "cannibalization",
+    "language": "ru",
+    "metric": "overlap_contexts",
+    "display_and_speech": "Совпадения по дате, стране и устройству [overlap_contexts]: 1 → 0 шт.",
+    "pdf_sha256": "f58a939fb1cf2f7b7683cf91cdf476fad62624eaa08d55f589e07359b0a56193",
+    "retry": false
+  },
+  "cannibalization-ua": {
+    "service": "cannibalization",
+    "language": "ua",
+    "metric": "overlap_contexts",
+    "display_and_speech": "Збіги за датою, країною та пристроєм [overlap_contexts]: 1 → 0 шт.",
+    "pdf_sha256": "2d8b12d4f50ccb81f865dfb8da8a3e9ff19d8fa72b07a73101eb106cc952effb",
+    "retry": true
+  },
+  "competitor_analysis-en": {
+    "service": "competitor_analysis",
+    "language": "en",
+    "metric": "competitor_pages",
+    "display_and_speech": "Comparison pages [competitor_pages]: 1 → 1 count",
+    "pdf_sha256": "58befe7173b0f36a7f2e8d8c4b2eb86bb47c03a505d29519ad33a7f91b47f9b0",
+    "retry": false
+  },
+  "competitor_analysis-ru": {
+    "service": "competitor_analysis",
+    "language": "ru",
+    "metric": "competitor_pages",
+    "display_and_speech": "Страницы для сравнения [competitor_pages]: 1 → 1 шт.",
+    "pdf_sha256": "b7f05cbae32379b6e08c6d61755db3e5360c4bec2c86780d60de89ee8078dad8",
+    "retry": true
+  },
+  "competitor_analysis-ua": {
+    "service": "competitor_analysis",
+    "language": "ua",
+    "metric": "competitor_pages",
+    "display_and_speech": "Сторінки для порівняння [competitor_pages]: 1 → 1 шт.",
+    "pdf_sha256": "f6946f4f194151ee5f8aa86bbc416b34e7d0f4f1ca61a30443dee14db725ae4c",
+    "retry": false
+  },
+  "content-en": {
+    "service": "content",
+    "language": "en",
+    "metric": "checks",
+    "display_and_speech": "Checks [checks]: 12 → 12 count",
+    "pdf_sha256": "3b284a0323f8929c285a5f9af73274cc20ef81e42a937a254b8fab89e3f2286d",
+    "retry": false
+  },
+  "content-ru": {
+    "service": "content",
+    "language": "ru",
+    "metric": "checks",
+    "display_and_speech": "Проверки [checks]: 12 → 12 шт.",
+    "pdf_sha256": "0eb5f1b0c42752f712f8216f2ced1979cf55d9338db64582c04f4ce2113bfe31",
+    "retry": false
+  },
+  "content-ua": {
+    "service": "content",
+    "language": "ua",
+    "metric": "checks",
+    "display_and_speech": "Перевірки [checks]: 12 → 12 шт.",
+    "pdf_sha256": "6eebb5ca675c9e8f40fece9a30063a4a7fdbbdc916692f3f7524f7c30d41437e",
+    "retry": false
+  },
+  "content_gaps-en": {
+    "service": "content_gaps",
+    "language": "en",
+    "metric": "competitor_pages",
+    "display_and_speech": "Comparison pages [competitor_pages]: 1 → 1 count",
+    "pdf_sha256": "b4e91fc6fc12baced7d04c45041c4ea10982b86abe040330cef73b056f8e5873",
+    "retry": true
+  },
+  "content_gaps-ru": {
+    "service": "content_gaps",
+    "language": "ru",
+    "metric": "competitor_pages",
+    "display_and_speech": "Страницы для сравнения [competitor_pages]: 1 → 1 шт.",
+    "pdf_sha256": "51a691506f2760493df4e68b0289d94f44896f3bfc7a671a349056cf75e36dd8",
+    "retry": false
+  },
+  "content_gaps-ua": {
+    "service": "content_gaps",
+    "language": "ua",
+    "metric": "competitor_pages",
+    "display_and_speech": "Сторінки для порівняння [competitor_pages]: 1 → 1 шт.",
+    "pdf_sha256": "8ee78105119c24d2e2d05e9406c626c772fac61d2409637de24a7ede16604bce",
+    "retry": false
+  },
+  "geo_readiness-en": {
+    "service": "geo_readiness",
+    "language": "en",
+    "metric": "checks",
+    "display_and_speech": "Checks [checks]: 6 → 6 count",
+    "pdf_sha256": "da9a26f528c3ae9ec9885676c9c99d1cd1a772549e159d38b42818fcca6adfd5",
+    "retry": false
+  },
+  "geo_readiness-ru": {
+    "service": "geo_readiness",
+    "language": "ru",
+    "metric": "checks",
+    "display_and_speech": "Проверки [checks]: 6 → 6 шт.",
+    "pdf_sha256": "31e29dfc4a64184dce6ec506437381c56dad95393a353eb1c421e1aeb6f3b706",
+    "retry": true
+  },
+  "geo_readiness-ua": {
+    "service": "geo_readiness",
+    "language": "ua",
+    "metric": "checks",
+    "display_and_speech": "Перевірки [checks]: 6 → 6 шт.",
+    "pdf_sha256": "71c0381f857b9651e7c08154c6966883d25390fc9a1cd366b52abe0f3b49e3e2",
+    "retry": false
+  },
+  "images-en": {
+    "service": "images",
+    "language": "en",
+    "metric": "checks",
+    "display_and_speech": "Checks [checks]: 5 → 5 count",
+    "pdf_sha256": "ecbc5e69915eeafe1c9df8f7aa70b44df95c42548e893e2f6305eefe56ef060c",
+    "retry": true
+  },
+  "images-ru": {
+    "service": "images",
+    "language": "ru",
+    "metric": "checks",
+    "display_and_speech": "Проверки [checks]: 5 → 5 шт.",
+    "pdf_sha256": "d33f2651b8b5cfbe74494330a73fc80b3b3e9dbdbfd51eb8c4e1ddbae3c0592e",
+    "retry": true
+  },
+  "images-ua": {
+    "service": "images",
+    "language": "ua",
+    "metric": "checks",
+    "display_and_speech": "Перевірки [checks]: 5 → 5 шт.",
+    "pdf_sha256": "fe1dec4db53af8730fbd32dd843a290bda85f1156cbd28f63691c9187eb92fc5",
+    "retry": true
+  },
+  "indexability-en": {
+    "service": "indexability",
+    "language": "en",
+    "metric": "checks",
+    "display_and_speech": "Checks [checks]: 2 → 2 count",
+    "pdf_sha256": "d09f2c705944f3dddf23b276565072666ebd8b6a614c4f2e056ef16ed1117306",
+    "retry": true
+  },
+  "indexability-ru": {
+    "service": "indexability",
+    "language": "ru",
+    "metric": "checks",
+    "display_and_speech": "Проверки [checks]: 2 → 2 шт.",
+    "pdf_sha256": "b85d0866565184a610617b142aaa8f01ff075ac45d1a35903bc301d427807dba",
+    "retry": true
+  },
+  "indexability-ua": {
+    "service": "indexability",
+    "language": "ua",
+    "metric": "checks",
+    "display_and_speech": "Перевірки [checks]: 2 → 2 шт.",
+    "pdf_sha256": "dfff7d9658d8004f7bb69fc1c552e12d07d359f2a017f769ae077c1af3e2cba4",
+    "retry": true
+  },
+  "internal_links-en": {
+    "service": "internal_links",
+    "language": "en",
+    "metric": "checks",
+    "display_and_speech": "Checks [checks]: 7 → 7 count",
+    "pdf_sha256": "0e43b6697ff74eaa2f47c01cd5f56aabd42c3bab2e93ae49677e5d3dbbda8369",
+    "retry": true
+  },
+  "internal_links-ru": {
+    "service": "internal_links",
+    "language": "ru",
+    "metric": "checks",
+    "display_and_speech": "Проверки [checks]: 7 → 7 шт.",
+    "pdf_sha256": "4f8cfc8977f57c037ac2be4f2c85933db79d11998a6bab3a9c08f87e0c74494d",
+    "retry": false
+  },
+  "internal_links-ua": {
+    "service": "internal_links",
+    "language": "ua",
+    "metric": "checks",
+    "display_and_speech": "Перевірки [checks]: 7 → 7 шт.",
+    "pdf_sha256": "044001dc21929b5570c3435b2617bcbeaac74333211e852b85b4b50e89d5a241",
+    "retry": true
+  },
+  "keyword_recommendations-en": {
+    "service": "keyword_recommendations",
+    "language": "en",
+    "metric": "clusters",
+    "display_and_speech": "Lexical groups [clusters]: 1 → 1 count",
+    "pdf_sha256": "893a4c687d4734ed005795b90453b56e10d47d2c5cc8bc64e9b434ddf80e76fc",
+    "retry": true
+  },
+  "keyword_recommendations-ru": {
+    "service": "keyword_recommendations",
+    "language": "ru",
+    "metric": "clusters",
+    "display_and_speech": "Лексические группы [clusters]: 1 → 1 шт.",
+    "pdf_sha256": "96b7f066915f04c111b32a54afdb672e4f84b2b69a8a473177c38758b43b1399",
+    "retry": false
+  },
+  "keyword_recommendations-ua": {
+    "service": "keyword_recommendations",
+    "language": "ua",
+    "metric": "clusters",
+    "display_and_speech": "Лексичні групи [clusters]: 1 → 1 шт.",
+    "pdf_sha256": "06405ac20b1b40cb03a2b696b14909607e4c796bc03c82c2a83397f139f7f64c",
+    "retry": true
+  },
+  "keyword_research-en": {
+    "service": "keyword_research",
+    "language": "en",
+    "metric": "clusters",
+    "display_and_speech": "Lexical groups [clusters]: 1 → 1 count",
+    "pdf_sha256": "f14c059b848e8a151381caea7e156725be4f473878064c270dc9ef634fe83c97",
+    "retry": true
+  },
+  "keyword_research-ru": {
+    "service": "keyword_research",
+    "language": "ru",
+    "metric": "clusters",
+    "display_and_speech": "Лексические группы [clusters]: 1 → 1 шт.",
+    "pdf_sha256": "b6fc59d9ea117a51c2d3b6f4db7977f8c1dd4b51d64df584f3b9d85b457a846f",
+    "retry": false
+  },
+  "keyword_research-ua": {
+    "service": "keyword_research",
+    "language": "ua",
+    "metric": "clusters",
+    "display_and_speech": "Лексичні групи [clusters]: 1 → 1 шт.",
+    "pdf_sha256": "c5433a36637aab4996e3d606fb37e7354dd359de5b025d5a2d97208e12b5588c",
+    "retry": true
+  },
+  "metadata-en": {
+    "service": "metadata",
+    "language": "en",
+    "metric": "checks",
+    "display_and_speech": "Checks [checks]: 8 → 8 count",
+    "pdf_sha256": "2c5ee79aa377d185cd89b089189e427bcaf84ceee767f96f881c600891a91d8c",
+    "retry": true
+  },
+  "metadata-ru": {
+    "service": "metadata",
+    "language": "ru",
+    "metric": "checks",
+    "display_and_speech": "Проверки [checks]: 8 → 8 шт.",
+    "pdf_sha256": "116a62078288ee2ac7f2ad7bf2f4aff0706ba22eabb0f6dd3a5b8b1f32f05975",
+    "retry": true
+  },
+  "metadata-ua": {
+    "service": "metadata",
+    "language": "ua",
+    "metric": "checks",
+    "display_and_speech": "Перевірки [checks]: 8 → 8 шт.",
+    "pdf_sha256": "eb1af9f749d84a388155559904c59714bedb4060ea577aa105a4ade70966692e",
+    "retry": true
+  },
+  "mobile-en": {
+    "service": "mobile",
+    "language": "en",
+    "metric": "horizontal_overflow",
+    "display_and_speech": "horizontal_overflow [horizontal_overflow]: true → false",
+    "pdf_sha256": "193ed6f496dfee9d57598a60f29b0d9e431c76de321cbcf073be1ea09f8011ad",
+    "retry": false
+  },
+  "mobile-ru": {
+    "service": "mobile",
+    "language": "ru",
+    "metric": "horizontal_overflow",
+    "display_and_speech": "horizontal_overflow [horizontal_overflow]: true → false",
+    "pdf_sha256": "e3e3f20f890b6b3596a9b590bcc98830b20de89b592f3dce4613a9d44860e263",
+    "retry": true
+  },
+  "mobile-ua": {
+    "service": "mobile",
+    "language": "ua",
+    "metric": "horizontal_overflow",
+    "display_and_speech": "horizontal_overflow [horizontal_overflow]: true → false",
+    "pdf_sha256": "acd002973e723937c433c33c50fe1ce7d109ce20bb9d5237e575b123f292c608",
+    "retry": false
+  },
+  "page_seo-en": {
+    "service": "page_seo",
+    "language": "en",
+    "metric": "checks",
+    "display_and_speech": "Checks [checks]: 90 → 90 count",
+    "pdf_sha256": "7a6e7093569a31422570280a3faf04da4a30e018810340749c2cd2133db554f9",
+    "retry": false
+  },
+  "page_seo-ru": {
+    "service": "page_seo",
+    "language": "ru",
+    "metric": "checks",
+    "display_and_speech": "Проверки [checks]: 90 → 90 шт.",
+    "pdf_sha256": "33414ddfcf8f83cfb556303aa9f9ea0885c53e222216da92e0636351ec9b6b80",
+    "retry": true
+  },
+  "page_seo-ua": {
+    "service": "page_seo",
+    "language": "ua",
+    "metric": "checks",
+    "display_and_speech": "Перевірки [checks]: 90 → 90 шт.",
+    "pdf_sha256": "a68756b378842fdc19202771eec790e3bccc98edc84f9fa9bdb2c05c5a98f034",
+    "retry": true
+  },
+  "pagespeed-en": {
+    "service": "pagespeed",
+    "language": "en",
+    "metric": "lcp_ms",
+    "display_and_speech": "lcp_ms [lcp_ms]: 4500 → 1800 ms",
+    "pdf_sha256": "7f3fc84f65bbae2690d3beebe6d5924d727939c9ea15534d0fb29264163af5b6",
+    "retry": true
+  },
+  "pagespeed-ru": {
+    "service": "pagespeed",
+    "language": "ru",
+    "metric": "lcp_ms",
+    "display_and_speech": "lcp_ms [lcp_ms]: 4500 → 1800 мс",
+    "pdf_sha256": "682c8f11963939e147105dca604c32e630f172bbedbffb29b31366418f403b89",
+    "retry": true
+  },
+  "pagespeed-ua": {
+    "service": "pagespeed",
+    "language": "ua",
+    "metric": "lcp_ms",
+    "display_and_speech": "lcp_ms [lcp_ms]: 4500 → 1800 мс",
+    "pdf_sha256": "99854fc698efd0c2692c6b82a26cb6c7ba7c48d177fdb2c7b71c86c6e4169f1e",
+    "retry": true
+  },
+  "rank_tracking-en": {
+    "service": "rank_tracking",
+    "language": "en",
+    "metric": "observations",
+    "display_and_speech": "Observations [observations]: 1 → 1 count",
+    "pdf_sha256": "c14958fc8525c3276611f3d31dacb2b258575ca14d639cab0b16eb3ab7c7eb03",
+    "retry": true
+  },
+  "rank_tracking-ru": {
+    "service": "rank_tracking",
+    "language": "ru",
+    "metric": "observations",
+    "display_and_speech": "Наблюдения [observations]: 1 → 1 шт.",
+    "pdf_sha256": "f877a91dbb115fec25139c77fc0f51d42c529fe93b5c8a667b04ea3fd34d4ef9",
+    "retry": false
+  },
+  "rank_tracking-ua": {
+    "service": "rank_tracking",
+    "language": "ua",
+    "metric": "observations",
+    "display_and_speech": "Спостереження [observations]: 1 → 1 шт.",
+    "pdf_sha256": "52cbfcdc76151df5f20816d466cc6cf3faf877c815cd115981f60dc5ccf1eae5",
+    "retry": false
+  },
+  "revenue_attribution-en": {
+    "service": "revenue_attribution",
+    "language": "en",
+    "metric": "orders",
+    "display_and_speech": "Orders [orders]: 1 → 1 count",
+    "pdf_sha256": "ef255e9eef5df94c7ea2d6a1118f54e5b12afb2a95df194a963963bab31b1659",
+    "retry": false
+  },
+  "revenue_attribution-ru": {
+    "service": "revenue_attribution",
+    "language": "ru",
+    "metric": "orders",
+    "display_and_speech": "Заказы [orders]: 1 → 1 шт.",
+    "pdf_sha256": "abb0fdad32d77683c314927259b6e37c77491cf8f60465de2c39d7ced3fcee7f",
+    "retry": false
+  },
+  "revenue_attribution-ua": {
+    "service": "revenue_attribution",
+    "language": "ua",
+    "metric": "orders",
+    "display_and_speech": "Замовлення [orders]: 1 → 1 шт.",
+    "pdf_sha256": "b89c8c48fe9a2a4b171cbe744eea19a6385a0edc6699e0a1c8b390877e918f82",
+    "retry": true
+  },
+  "robots_sitemap-en": {
+    "service": "robots_sitemap",
+    "language": "en",
+    "metric": "checks",
+    "display_and_speech": "Checks [checks]: 1 → 1 count",
+    "pdf_sha256": "b95256a674c04bcfe9fe338d2d0833df1f4f0eeec590e7d6897dd6dcaf1ddd75",
+    "retry": true
+  },
+  "robots_sitemap-ru": {
+    "service": "robots_sitemap",
+    "language": "ru",
+    "metric": "checks",
+    "display_and_speech": "Проверки [checks]: 1 → 1 шт.",
+    "pdf_sha256": "e9d2195dad11cb9a402e1fb0e3eda63e8b36b31a957fba2ec3d0ca3e2e6cab8f",
+    "retry": true
+  },
+  "robots_sitemap-ua": {
+    "service": "robots_sitemap",
+    "language": "ua",
+    "metric": "checks",
+    "display_and_speech": "Перевірки [checks]: 1 → 1 шт.",
+    "pdf_sha256": "68b7430785b3abdc6f04c0941376b587eb6aea354dbe660cbe6f7cbf5a8017dc",
+    "retry": true
+  },
+  "schema-en": {
+    "service": "schema",
+    "language": "en",
+    "metric": "checks",
+    "display_and_speech": "Checks [checks]: 50 → 50 count",
+    "pdf_sha256": "a78ffea9deff2af8ed3a5c844df95617aa27523bef750cd113b04b62f8de73e3",
+    "retry": true
+  },
+  "schema-ru": {
+    "service": "schema",
+    "language": "ru",
+    "metric": "checks",
+    "display_and_speech": "Проверки [checks]: 50 → 50 шт.",
+    "pdf_sha256": "a2e5f094fa5acf413cdc7dad6d007a5b586a847e4a8abb04a5084e52d3a54b11",
+    "retry": true
+  },
+  "schema-ua": {
+    "service": "schema",
+    "language": "ua",
+    "metric": "checks",
+    "display_and_speech": "Перевірки [checks]: 50 → 50 шт.",
+    "pdf_sha256": "cd9d9ddd7a2aa07d909344ab57e416dd14dbc1d5a5c6c9b42915591ac579110b",
+    "retry": true
+  },
+  "search_intent-en": {
+    "service": "search_intent",
+    "language": "en",
+    "metric": "reviewable_suggestions",
+    "display_and_speech": "Suggestions for review [reviewable_suggestions]: 1 → 2 count",
+    "pdf_sha256": "16064c31ff70e1b0452381680e7a28bdde7e45497e1943ccfa0731a5ba9edffc",
+    "retry": true
+  },
+  "search_intent-ru": {
+    "service": "search_intent",
+    "language": "ru",
+    "metric": "reviewable_suggestions",
+    "display_and_speech": "Предложения для проверки [reviewable_suggestions]: 1 → 2 шт.",
+    "pdf_sha256": "e11103fb5521b900051c4a0b3415ac48e1950fcff1e8b14dc50cd97e7e41ad6e",
+    "retry": true
+  },
+  "search_intent-ua": {
+    "service": "search_intent",
+    "language": "ua",
+    "metric": "reviewable_suggestions",
+    "display_and_speech": "Пропозиції для перевірки [reviewable_suggestions]: 1 → 2 шт.",
+    "pdf_sha256": "3c1d53f7291c97bbbbb798a7d2990b8712f07b62ca88858f6aad0a74445f95c7",
+    "retry": true
+  },
+  "technical_seo-en": {
+    "service": "technical_seo",
+    "language": "en",
+    "metric": "checks",
+    "display_and_speech": "Checks [checks]: 9 → 9 count",
+    "pdf_sha256": "78d2ca0bd42d5da27213eedf1cbe961f1110daa72469eeb531a8c1a7cc437bd6",
+    "retry": true
+  },
+  "technical_seo-ru": {
+    "service": "technical_seo",
+    "language": "ru",
+    "metric": "checks",
+    "display_and_speech": "Проверки [checks]: 9 → 9 шт.",
+    "pdf_sha256": "db9def29914c983139486f8b8739e4907ca97d69c1b4d48769dfbf9c01b7b605",
+    "retry": false
+  },
+  "technical_seo-ua": {
+    "service": "technical_seo",
+    "language": "ua",
+    "metric": "checks",
+    "display_and_speech": "Перевірки [checks]: 9 → 9 шт.",
+    "pdf_sha256": "b508f5dfd62b922142c5dc9f8d69789f1b40c8b6ec9bdada789b293a4c390da8",
+    "retry": false
+  }
+}

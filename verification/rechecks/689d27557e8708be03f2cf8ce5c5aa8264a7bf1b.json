@@ -1,0 +1,1266 @@
+{
+    "target": "689d27557e8708be03f2cf8ce5c5aa8264a7bf1b",
+    "affected": {
+        "factor": 71,
+        "service": 2,
+        "gates": 300
+    },
+    "changed_sources": {
+        "src/ServiceWorkbench/ComparisonPresentation.php": 73,
+        "tests/history_group_options.php": 73
+    },
+    "objects_by_source": {
+        "src/ServiceWorkbench/ComparisonPresentation.php": [
+            "factor/A01",
+            "factor/A03",
+            "factor/A04",
+            "factor/A05",
+            "factor/A06",
+            "factor/A07",
+            "factor/A08",
+            "factor/A09",
+            "factor/A10",
+            "factor/A11",
+            "factor/A12",
+            "factor/A13",
+            "factor/A23",
+            "factor/A26",
+            "factor/A27",
+            "factor/A28",
+            "factor/A32",
+            "factor/A35",
+            "factor/B01",
+            "factor/B02",
+            "factor/B03",
+            "factor/B04",
+            "factor/B18",
+            "factor/B26",
+            "factor/C01",
+            "factor/C02",
+            "factor/C03",
+            "factor/C04",
+            "factor/C05",
+            "factor/C06",
+            "factor/D05",
+            "factor/E01",
+            "factor/E12",
+            "factor/F01",
+            "factor/F02",
+            "factor/F03",
+            "factor/F04",
+            "factor/F05",
+            "factor/F06",
+            "factor/F07",
+            "factor/F08",
+            "factor/F09",
+            "factor/F10",
+            "factor/F11",
+            "factor/F12",
+            "factor/F13",
+            "factor/F14",
+            "factor/F15",
+            "factor/G20",
+            "factor/G21",
+            "factor/H25",
+            "factor/H27",
+            "factor/H31",
+            "factor/I01",
+            "factor/J15",
+            "factor/J18",
+            "factor/K01",
+            "factor/K02",
+            "factor/K03",
+            "factor/K04",
+            "factor/K05",
+            "factor/K06",
+            "factor/K07",
+            "factor/K08",
+            "factor/N11",
+            "factor/O11",
+            "factor/O13",
+            "factor/P01",
+            "factor/P02",
+            "factor/P05",
+            "factor/P07",
+            "service/backlinks",
+            "service/decline_detection"
+        ],
+        "tests/history_group_options.php": [
+            "factor/A01",
+            "factor/A03",
+            "factor/A04",
+            "factor/A05",
+            "factor/A06",
+            "factor/A07",
+            "factor/A08",
+            "factor/A09",
+            "factor/A10",
+            "factor/A11",
+            "factor/A12",
+            "factor/A13",
+            "factor/A23",
+            "factor/A26",
+            "factor/A27",
+            "factor/A28",
+            "factor/A32",
+            "factor/A35",
+            "factor/B01",
+            "factor/B02",
+            "factor/B03",
+            "factor/B04",
+            "factor/B18",
+            "factor/B26",
+            "factor/C01",
+            "factor/C02",
+            "factor/C03",
+            "factor/C04",
+            "factor/C05",
+            "factor/C06",
+            "factor/D05",
+            "factor/E01",
+            "factor/E12",
+            "factor/F01",
+            "factor/F02",
+            "factor/F03",
+            "factor/F04",
+            "factor/F05",
+            "factor/F06",
+            "factor/F07",
+            "factor/F08",
+            "factor/F09",
+            "factor/F10",
+            "factor/F11",
+            "factor/F12",
+            "factor/F13",
+            "factor/F14",
+            "factor/F15",
+            "factor/G20",
+            "factor/G21",
+            "factor/H25",
+            "factor/H27",
+            "factor/H31",
+            "factor/I01",
+            "factor/J15",
+            "factor/J18",
+            "factor/K01",
+            "factor/K02",
+            "factor/K03",
+            "factor/K04",
+            "factor/K05",
+            "factor/K06",
+            "factor/K07",
+            "factor/K08",
+            "factor/N11",
+            "factor/O11",
+            "factor/O13",
+            "factor/P01",
+            "factor/P02",
+            "factor/P05",
+            "factor/P07",
+            "service/backlinks",
+            "service/decline_detection"
+        ]
+    },
+    "blocked": [],
+    "reviewer": "Codex · проверка подписей разрезов, чтения истории и зависимых сценариев",
+    "jobs": {
+        "verification/address-return-20261218/acceptance.md": {
+            "coverage": {
+                "factor/A10": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/A12": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/A13": [
+                    "specification",
+                    "source_contract"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/customer-path.yml": 53311002724,
+                ".github/workflows/decline-pdf.yml": 53311011198,
+                ".github/workflows/journey32.yml": 53311002805,
+                ".github/workflows/mobile-webkit.yml": 53311005686,
+                ".github/workflows/services32.yml": 53311005600,
+                ".github/workflows/history-presentation.yml": 53311002731
+            },
+            "results": {
+                "positive": "Проверка address-return-20261218 для 3 объектов. На 689d2755 прошли customer-path, decline-pdf, journey32, mobile-webkit, services32. Подписи групп сверены в 132 вариантах HTML и PDF.",
+                "negative": "В матрице истории подтверждены 22 отказа. Для 72 несовместимых пар и 77 нарушений области данных сравнение не построено. Для старых меток и новых групп точки в адресах сохранены.",
+                "integration": "Затронут общий вывод сравнения. Проверены язык, статус, суммы и причины в HTML и PDF. Старые ссылки проверены в Chromium, WebKit и Firefox. Новых критериев принятия сервиса эти проверки не добавляют."
+            },
+            "sources": []
+        },
+        "verification/address-return-20261218/review.json": {
+            "coverage": {
+                "factor/A10": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/A12": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/A13": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/customer-path.yml": 53311002724,
+                ".github/workflows/decline-pdf.yml": 53311011198,
+                ".github/workflows/journey32.yml": 53311002805,
+                ".github/workflows/mobile-webkit.yml": 53311005686,
+                ".github/workflows/services32.yml": 53311005600,
+                ".github/workflows/history-presentation.yml": 53311002731
+            },
+            "results": {
+                "positive": "Проверка address-return-20261218 для 3 объектов. На 689d2755 прошли customer-path, decline-pdf, journey32, mobile-webkit, services32. Подписи групп сверены в 132 вариантах HTML и PDF.",
+                "negative": "В матрице истории подтверждены 22 отказа. Для 72 несовместимых пар и 77 нарушений области данных сравнение не построено. Для старых меток и новых групп точки в адресах сохранены.",
+                "integration": "Затронут общий вывод сравнения. Проверены язык, статус, суммы и причины в HTML и PDF. Старые ссылки проверены в Chromium, WebKit и Firefox. Новых критериев принятия сервиса эти проверки не добавляют."
+            },
+            "sources": []
+        },
+        "verification/backlink-history-20261218/review.json": {
+            "coverage": {
+                "factor/F04": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/F06": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/F07": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/F08": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/backlinks.yml": 53311008184,
+                ".github/workflows/customer-path.yml": 53311002724,
+                ".github/workflows/journey32.yml": 53311002805,
+                ".github/workflows/pdf-visual.yml": 53311016000,
+                ".github/workflows/service-rules.yml": 53311018792,
+                ".github/workflows/services32.yml": 53311005600,
+                ".github/workflows/history-presentation.yml": 53311002731
+            },
+            "results": {
+                "positive": "Проверка backlink-history-20261218 для 4 объектов. На 689d2755 прошли backlinks, customer-path, journey32, pdf-visual, service-rules, services32. Подписи групп сверены в 132 вариантах HTML и PDF.",
+                "negative": "В матрице истории подтверждены 22 отказа. Для 72 несовместимых пар и 77 нарушений области данных сравнение не построено. Для старых меток и новых групп точки в адресах сохранены.",
+                "integration": "Затронут общий вывод сравнения. Проверены язык, статус, суммы и причины в HTML и PDF. Старые ссылки проверены в Chromium, WebKit и Firefox. Новых критериев принятия сервиса эти проверки не добавляют."
+            },
+            "sources": []
+        },
+        "verification/backlink-patterns-20261218/review.json": {
+            "coverage": {
+                "factor/F09": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/F15": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/backlinks.yml": 53311008184,
+                ".github/workflows/customer-path.yml": 53311002724,
+                ".github/workflows/journey32.yml": 53311002805,
+                ".github/workflows/pdf-visual.yml": 53311016000,
+                ".github/workflows/service-rules.yml": 53311018792,
+                ".github/workflows/services32.yml": 53311005600,
+                ".github/workflows/history-presentation.yml": 53311002731
+            },
+            "results": {
+                "positive": "Проверка backlink-patterns-20261218 для 2 объектов. На 689d2755 прошли backlinks, customer-path, journey32, pdf-visual, service-rules, services32. Подписи групп сверены в 132 вариантах HTML и PDF.",
+                "negative": "В матрице истории подтверждены 22 отказа. Для 72 несовместимых пар и 77 нарушений области данных сравнение не построено. Для старых меток и новых групп точки в адресах сохранены.",
+                "integration": "Затронут общий вывод сравнения. Проверены язык, статус, суммы и причины в HTML и PDF. Старые ссылки проверены в Chromium, WebKit и Firefox. Новых критериев принятия сервиса эти проверки не добавляют."
+            },
+            "sources": []
+        },
+        "verification/backlink-topics-20261218/review.json": {
+            "coverage": {
+                "factor/F03": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/backlinks.yml": 53311008184,
+                ".github/workflows/customer-path.yml": 53311002724,
+                ".github/workflows/journey32.yml": 53311002805,
+                ".github/workflows/pdf-visual.yml": 53311016000,
+                ".github/workflows/service-rules.yml": 53311018792,
+                ".github/workflows/services32.yml": 53311005600,
+                ".github/workflows/history-presentation.yml": 53311002731
+            },
+            "results": {
+                "positive": "Проверка backlink-topics-20261218 для 1 объектов. На 689d2755 прошли backlinks, customer-path, journey32, pdf-visual, service-rules, services32. Подписи групп сверены в 132 вариантах HTML и PDF.",
+                "negative": "В матрице истории подтверждены 22 отказа. Для 72 несовместимых пар и 77 нарушений области данных сравнение не построено. Для старых меток и новых групп точки в адресах сохранены.",
+                "integration": "Затронут общий вывод сравнения. Проверены язык, статус, суммы и причины в HTML и PDF. Старые ссылки проверены в Chromium, WebKit и Firefox. Новых критериев принятия сервиса эти проверки не добавляют."
+            },
+            "sources": []
+        },
+        "verification/backlinks-chain-20261218/review.json": {
+            "coverage": {
+                "service/backlinks": [
+                    "complete_specification",
+                    "all_branch_oracles",
+                    "recommendation_chain"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/backlinks.yml": 53311008184,
+                ".github/workflows/customer-path.yml": 53311002724,
+                ".github/workflows/journey32.yml": 53311002805,
+                ".github/workflows/pdf-visual.yml": 53311016000,
+                ".github/workflows/service-rules.yml": 53311018792,
+                ".github/workflows/services32.yml": 53311005600,
+                ".github/workflows/history-presentation.yml": 53311002731
+            },
+            "results": {
+                "positive": "Проверка backlinks-chain-20261218 для 1 объектов. На 689d2755 прошли backlinks, customer-path, journey32, pdf-visual, service-rules, services32. Подписи групп сверены в 132 вариантах HTML и PDF.",
+                "negative": "В матрице истории подтверждены 22 отказа. Для 72 несовместимых пар и 77 нарушений области данных сравнение не построено. Для старых меток и новых групп точки в адресах сохранены.",
+                "integration": "Затронут общий вывод сравнения. Проверены язык, статус, суммы и причины в HTML и PDF. Старые ссылки проверены в Chromium, WebKit и Firefox. Новых критериев принятия сервиса эти проверки не добавляют."
+            },
+            "sources": []
+        },
+        "verification/backlinks-service-20261218/review.json": {
+            "coverage": {
+                "service/backlinks": [
+                    "invalid_empty_boundary",
+                    "persistence_and_access",
+                    "row_size_time_limits",
+                    "repeat_cancel_retry"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/backlinks.yml": 53311008184,
+                ".github/workflows/customer-path.yml": 53311002724,
+                ".github/workflows/journey32.yml": 53311002805,
+                ".github/workflows/pdf-visual.yml": 53311016000,
+                ".github/workflows/service-rules.yml": 53311018792,
+                ".github/workflows/services32.yml": 53311005600,
+                ".github/workflows/history-presentation.yml": 53311002731
+            },
+            "results": {
+                "positive": "Проверка backlinks-service-20261218 для 1 объектов. На 689d2755 прошли backlinks, customer-path, journey32, pdf-visual, service-rules, services32. Подписи групп сверены в 132 вариантах HTML и PDF.",
+                "negative": "В матрице истории подтверждены 22 отказа. Для 72 несовместимых пар и 77 нарушений области данных сравнение не построено. Для старых меток и новых групп точки в адресах сохранены.",
+                "integration": "Затронут общий вывод сравнения. Проверены язык, статус, суммы и причины в HTML и PDF. Старые ссылки проверены в Chromium, WebKit и Firefox. Новых критериев принятия сервиса эти проверки не добавляют."
+            },
+            "sources": []
+        },
+        "verification/crawl-access-20261218/acceptance.md": {
+            "coverage": {
+                "factor/A05": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/A06": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/A32": [
+                    "specification",
+                    "source_contract"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/customer-path.yml": 53311002724,
+                ".github/workflows/decline-pdf.yml": 53311011198,
+                ".github/workflows/decline-workspace.yml": 53311014053,
+                ".github/workflows/journey32.yml": 53311002805,
+                ".github/workflows/mobile-webkit.yml": 53311005686,
+                ".github/workflows/service-rules.yml": 53311018792,
+                ".github/workflows/services32.yml": 53311005600,
+                ".github/workflows/history-presentation.yml": 53311002731
+            },
+            "results": {
+                "positive": "Проверка crawl-access-20261218 для 3 объектов. На 689d2755 прошли customer-path, decline-pdf, decline-workspace, journey32, mobile-webkit, service-rules, services32. Подписи групп сверены в 132 вариантах HTML и PDF.",
+                "negative": "В матрице истории подтверждены 22 отказа. Для 72 несовместимых пар и 77 нарушений области данных сравнение не построено. Для старых меток и новых групп точки в адресах сохранены.",
+                "integration": "Затронут общий вывод сравнения. Проверены язык, статус, суммы и причины в HTML и PDF. Старые ссылки проверены в Chromium, WebKit и Firefox. Новых критериев принятия сервиса эти проверки не добавляют."
+            },
+            "sources": []
+        },
+        "verification/crawl-access-20261218/review.json": {
+            "coverage": {
+                "factor/A05": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/A06": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/A32": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/customer-path.yml": 53311002724,
+                ".github/workflows/decline-pdf.yml": 53311011198,
+                ".github/workflows/decline-workspace.yml": 53311014053,
+                ".github/workflows/journey32.yml": 53311002805,
+                ".github/workflows/mobile-webkit.yml": 53311005686,
+                ".github/workflows/service-rules.yml": 53311018792,
+                ".github/workflows/services32.yml": 53311005600,
+                ".github/workflows/history-presentation.yml": 53311002731
+            },
+            "results": {
+                "positive": "Проверка crawl-access-20261218 для 3 объектов. На 689d2755 прошли customer-path, decline-pdf, decline-workspace, journey32, mobile-webkit, service-rules, services32. Подписи групп сверены в 132 вариантах HTML и PDF.",
+                "negative": "В матрице истории подтверждены 22 отказа. Для 72 несовместимых пар и 77 нарушений области данных сравнение не построено. Для старых меток и новых групп точки в адресах сохранены.",
+                "integration": "Затронут общий вывод сравнения. Проверены язык, статус, суммы и причины в HTML и PDF. Старые ссылки проверены в Chromium, WebKit и Firefox. Новых критериев принятия сервиса эти проверки не добавляют."
+            },
+            "sources": []
+        },
+        "verification/decline-contract-20261217/review.json": {
+            "coverage": {
+                "service/decline_detection": [
+                    "complete_specification",
+                    "persistence_and_access"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/customer-path.yml": 53311002724,
+                ".github/workflows/decline-acceptance.yml": 53311010895,
+                ".github/workflows/decline-pdf.yml": 53311011198,
+                ".github/workflows/decline-recovery.yml": 53311011491,
+                ".github/workflows/decline-source-ui.yml": 53311013536,
+                ".github/workflows/decline-workspace.yml": 53311014053,
+                ".github/workflows/journey32.yml": 53311002805,
+                ".github/workflows/pdf-visual.yml": 53311016000,
+                ".github/workflows/services32.yml": 53311005600,
+                ".github/workflows/history-presentation.yml": 53311002731
+            },
+            "results": {
+                "positive": "Проверка decline-contract-20261217 для 1 объектов. На 689d2755 прошли customer-path, decline-acceptance, decline-pdf, decline-recovery, decline-source-ui, decline-workspace, journey32, pdf-visual, services32. Подписи групп сверены в 132 вариантах HTML и PDF.",
+                "negative": "В матрице истории подтверждены 22 отказа. Для 72 несовместимых пар и 77 нарушений области данных сравнение не построено. Для старых меток и новых групп точки в адресах сохранены.",
+                "integration": "Затронут общий вывод сравнения. Проверены язык, статус, суммы и причины в HTML и PDF. Старые ссылки проверены в Chromium, WebKit и Firefox. Новых критериев принятия сервиса эти проверки не добавляют."
+            },
+            "sources": []
+        },
+        "verification/decline-inputs-20261217/review.json": {
+            "coverage": {
+                "service/decline_detection": [
+                    "all_branch_oracles",
+                    "invalid_empty_boundary"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/customer-path.yml": 53311002724,
+                ".github/workflows/decline-acceptance.yml": 53311010895,
+                ".github/workflows/decline-pdf.yml": 53311011198,
+                ".github/workflows/decline-recovery.yml": 53311011491,
+                ".github/workflows/decline-source-ui.yml": 53311013536,
+                ".github/workflows/decline-workspace.yml": 53311014053,
+                ".github/workflows/journey32.yml": 53311002805,
+                ".github/workflows/pdf-visual.yml": 53311016000,
+                ".github/workflows/services32.yml": 53311005600,
+                ".github/workflows/history-presentation.yml": 53311002731
+            },
+            "results": {
+                "positive": "Проверка decline-inputs-20261217 для 1 объектов. На 689d2755 прошли customer-path, decline-acceptance, decline-pdf, decline-recovery, decline-source-ui, decline-workspace, journey32, pdf-visual, services32. Подписи групп сверены в 132 вариантах HTML и PDF.",
+                "negative": "В матрице истории подтверждены 22 отказа. Для 72 несовместимых пар и 77 нарушений области данных сравнение не построено. Для старых меток и новых групп точки в адресах сохранены.",
+                "integration": "Затронут общий вывод сравнения. Проверены язык, статус, суммы и причины в HTML и PDF. Старые ссылки проверены в Chromium, WebKit и Firefox. Новых критериев принятия сервиса эти проверки не добавляют."
+            },
+            "sources": []
+        },
+        "verification/decline-pdf-20261218/review.json": {
+            "coverage": {
+                "service/decline_detection": [
+                    "visual_pdf_and_reading_order"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/customer-path.yml": 53311002724,
+                ".github/workflows/decline-acceptance.yml": 53311010895,
+                ".github/workflows/decline-pdf.yml": 53311011198,
+                ".github/workflows/decline-recovery.yml": 53311011491,
+                ".github/workflows/decline-source-ui.yml": 53311013536,
+                ".github/workflows/decline-workspace.yml": 53311014053,
+                ".github/workflows/journey32.yml": 53311002805,
+                ".github/workflows/pdf-visual.yml": 53311016000,
+                ".github/workflows/services32.yml": 53311005600,
+                ".github/workflows/history-presentation.yml": 53311002731
+            },
+            "results": {
+                "positive": "Проверка decline-pdf-20261218 для 1 объектов. На 689d2755 прошли customer-path, decline-acceptance, decline-pdf, decline-recovery, decline-source-ui, decline-workspace, journey32, pdf-visual, services32. Подписи групп сверены в 132 вариантах HTML и PDF.",
+                "negative": "В матрице истории подтверждены 22 отказа. Для 72 несовместимых пар и 77 нарушений области данных сравнение не построено. Для старых меток и новых групп точки в адресах сохранены.",
+                "integration": "Затронут общий вывод сравнения. Проверены язык, статус, суммы и причины в HTML и PDF. Старые ссылки проверены в Chromium, WebKit и Firefox. Новых критериев принятия сервиса эти проверки не добавляют."
+            },
+            "sources": []
+        },
+        "verification/decline-recovery-20261217/review.json": {
+            "coverage": {
+                "service/decline_detection": [
+                    "row_size_time_limits",
+                    "repeat_cancel_retry",
+                    "recommendation_chain"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/customer-path.yml": 53311002724,
+                ".github/workflows/decline-acceptance.yml": 53311010895,
+                ".github/workflows/decline-pdf.yml": 53311011198,
+                ".github/workflows/decline-recovery.yml": 53311011491,
+                ".github/workflows/decline-source-ui.yml": 53311013536,
+                ".github/workflows/decline-workspace.yml": 53311014053,
+                ".github/workflows/journey32.yml": 53311002805,
+                ".github/workflows/pdf-visual.yml": 53311016000,
+                ".github/workflows/services32.yml": 53311005600,
+                ".github/workflows/history-presentation.yml": 53311002731
+            },
+            "results": {
+                "positive": "Проверка decline-recovery-20261217 для 1 объектов. На 689d2755 прошли customer-path, decline-acceptance, decline-pdf, decline-recovery, decline-source-ui, decline-workspace, journey32, pdf-visual, services32. Подписи групп сверены в 132 вариантах HTML и PDF.",
+                "negative": "В матрице истории подтверждены 22 отказа. Для 72 несовместимых пар и 77 нарушений области данных сравнение не построено. Для старых меток и новых групп точки в адресах сохранены.",
+                "integration": "Затронут общий вывод сравнения. Проверены язык, статус, суммы и причины в HTML и PDF. Старые ссылки проверены в Chromium, WebKit и Firefox. Новых критериев принятия сервиса эти проверки не добавляют."
+            },
+            "sources": []
+        },
+        "verification/ga4-20261217/acceptance.md": {
+            "coverage": {
+                "factor/H25": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/H27": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/H31": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/O11": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/O13": [
+                    "specification",
+                    "source_contract"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/customer-path.yml": 53311002724,
+                ".github/workflows/dashboard-metrics.yml": 53311008314,
+                ".github/workflows/import-factors.yml": 53311014288,
+                ".github/workflows/journey32.yml": 53311002805,
+                ".github/workflows/pdf-visual.yml": 53311016000,
+                ".github/workflows/service-rules.yml": 53311018792,
+                ".github/workflows/services32.yml": 53311005600,
+                ".github/workflows/history-presentation.yml": 53311002731
+            },
+            "results": {
+                "positive": "Проверка ga4-20261217 для 5 объектов. На 689d2755 прошли customer-path, dashboard-metrics, import-factors, journey32, pdf-visual, service-rules, services32. Подписи групп сверены в 132 вариантах HTML и PDF.",
+                "negative": "В матрице истории подтверждены 22 отказа. Для 72 несовместимых пар и 77 нарушений области данных сравнение не построено. Для старых меток и новых групп точки в адресах сохранены.",
+                "integration": "Затронут общий вывод сравнения. Проверены язык, статус, суммы и причины в HTML и PDF. Старые ссылки проверены в Chromium, WebKit и Firefox. Новых критериев принятия сервиса эти проверки не добавляют."
+            },
+            "sources": []
+        },
+        "verification/growth-20261217/acceptance.json": {
+            "coverage": {
+                "factor/A01": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/A03": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/A07": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/A11": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/A23": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/B01": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/B02": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/B03": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/B04": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/C01": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/C02": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/C03": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/C04": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/C05": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/C06": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/H25": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/H27": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/H31": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/K01": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/K02": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/K03": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/K04": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/K05": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/K06": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/K07": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/K08": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/N11": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/O11": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/O13": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/cabinet-checks.yml": 53311008441,
+                ".github/workflows/customer-path.yml": 53311002724,
+                ".github/workflows/dashboard-metrics.yml": 53311008314,
+                ".github/workflows/import-factors.yml": 53311014288,
+                ".github/workflows/journey32.yml": 53311002805,
+                ".github/workflows/mobile-webkit.yml": 53311005686,
+                ".github/workflows/pdf-visual.yml": 53311016000,
+                ".github/workflows/retention-access.yml": 53311017623,
+                ".github/workflows/service-rules.yml": 53311018792,
+                ".github/workflows/services32.yml": 53311005600,
+                ".github/workflows/history-presentation.yml": 53311002731
+            },
+            "results": {
+                "positive": "Проверка growth-20261217 для 29 объектов. На 689d2755 прошли cabinet-checks, customer-path, dashboard-metrics, import-factors, journey32, mobile-webkit, pdf-visual, retention-access, service-rules, services32. Подписи групп сверены в 132 вариантах HTML и PDF.",
+                "negative": "В матрице истории подтверждены 22 отказа. Для 72 несовместимых пар и 77 нарушений области данных сравнение не построено. Для старых меток и новых групп точки в адресах сохранены.",
+                "integration": "Затронут общий вывод сравнения. Проверены язык, статус, суммы и причины в HTML и PDF. Старые ссылки проверены в Chromium, WebKit и Firefox. Новых критериев принятия сервиса эти проверки не добавляют."
+            },
+            "sources": []
+        },
+        "verification/gsc-20261217/acceptance.md": {
+            "coverage": {
+                "factor/K01": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/K02": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/K03": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/K04": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/K05": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/K06": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/K07": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/K08": [
+                    "specification",
+                    "source_contract"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/customer-path.yml": 53311002724,
+                ".github/workflows/dashboard-metrics.yml": 53311008314,
+                ".github/workflows/import-factors.yml": 53311014288,
+                ".github/workflows/journey32.yml": 53311002805,
+                ".github/workflows/pdf-visual.yml": 53311016000,
+                ".github/workflows/service-rules.yml": 53311018792,
+                ".github/workflows/services32.yml": 53311005600,
+                ".github/workflows/history-presentation.yml": 53311002731
+            },
+            "results": {
+                "positive": "Проверка gsc-20261217 для 8 объектов. На 689d2755 прошли customer-path, dashboard-metrics, import-factors, journey32, pdf-visual, service-rules, services32. Подписи групп сверены в 132 вариантах HTML и PDF.",
+                "negative": "В матрице истории подтверждены 22 отказа. Для 72 несовместимых пар и 77 нарушений области данных сравнение не построено. Для старых меток и новых групп точки в адресах сохранены.",
+                "integration": "Затронут общий вывод сравнения. Проверены язык, статус, суммы и причины в HTML и PDF. Старые ссылки проверены в Chromium, WebKit и Firefox. Новых критериев принятия сервиса эти проверки не добавляют."
+            },
+            "sources": []
+        },
+        "verification/html9-20261217/acceptance.md": {
+            "coverage": {
+                "factor/A01": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/A03": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/A07": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/A11": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/A23": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/B01": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/B02": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/B03": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/B04": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/N11": [
+                    "specification",
+                    "source_contract"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/cabinet-checks.yml": 53311008441,
+                ".github/workflows/customer-path.yml": 53311002724,
+                ".github/workflows/dashboard-metrics.yml": 53311008314,
+                ".github/workflows/import-factors.yml": 53311014288,
+                ".github/workflows/journey32.yml": 53311002805,
+                ".github/workflows/mobile-webkit.yml": 53311005686,
+                ".github/workflows/retention-access.yml": 53311017623,
+                ".github/workflows/service-rules.yml": 53311018792,
+                ".github/workflows/services32.yml": 53311005600,
+                ".github/workflows/history-presentation.yml": 53311002731
+            },
+            "results": {
+                "positive": "Проверка html9-20261217 для 10 объектов. На 689d2755 прошли cabinet-checks, customer-path, dashboard-metrics, import-factors, journey32, mobile-webkit, retention-access, service-rules, services32. Подписи групп сверены в 132 вариантах HTML и PDF.",
+                "negative": "В матрице истории подтверждены 22 отказа. Для 72 несовместимых пар и 77 нарушений области данных сравнение не построено. Для старых меток и новых групп точки в адресах сохранены.",
+                "integration": "Затронут общий вывод сравнения. Проверены язык, статус, суммы и причины в HTML и PDF. Старые ссылки проверены в Chromium, WebKit и Firefox. Новых критериев принятия сервиса эти проверки не добавляют."
+            },
+            "sources": []
+        },
+        "verification/local-pack-20261218/acceptance.md": {
+            "coverage": {
+                "factor/A27": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/A28": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/B18": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/D05": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/E01": [
+                    "specification",
+                    "source_contract"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/customer-path.yml": 53311002724,
+                ".github/workflows/journey32.yml": 53311002805,
+                ".github/workflows/service-rules.yml": 53311018792,
+                ".github/workflows/services32.yml": 53311005600,
+                ".github/workflows/six33.yml": 53311005587,
+                ".github/workflows/history-presentation.yml": 53311002731
+            },
+            "results": {
+                "positive": "Проверка local-pack-20261218 для 5 объектов. На 689d2755 прошли customer-path, journey32, service-rules, services32, six33. Подписи групп сверены в 132 вариантах HTML и PDF.",
+                "negative": "В матрице истории подтверждены 22 отказа. Для 72 несовместимых пар и 77 нарушений области данных сравнение не построено. Для старых меток и новых групп точки в адресах сохранены.",
+                "integration": "Затронут общий вывод сравнения. Проверены язык, статус, суммы и причины в HTML и PDF. Старые ссылки проверены в Chromium, WebKit и Firefox. Новых критериев принятия сервиса эти проверки не добавляют."
+            },
+            "sources": []
+        },
+        "verification/local-pack-20261218/review.json": {
+            "coverage": {
+                "factor/A27": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/A28": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/B18": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/D05": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/E01": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/customer-path.yml": 53311002724,
+                ".github/workflows/journey32.yml": 53311002805,
+                ".github/workflows/service-rules.yml": 53311018792,
+                ".github/workflows/services32.yml": 53311005600,
+                ".github/workflows/six33.yml": 53311005587,
+                ".github/workflows/history-presentation.yml": 53311002731
+            },
+            "results": {
+                "positive": "Проверка local-pack-20261218 для 5 объектов. На 689d2755 прошли customer-path, journey32, service-rules, services32, six33. Подписи групп сверены в 132 вариантах HTML и PDF.",
+                "negative": "В матрице истории подтверждены 22 отказа. Для 72 несовместимых пар и 77 нарушений области данных сравнение не построено. Для старых меток и новых групп точки в адресах сохранены.",
+                "integration": "Затронут общий вывод сравнения. Проверены язык, статус, суммы и причины в HTML и PDF. Старые ссылки проверены в Chromium, WebKit и Firefox. Новых критериев принятия сервиса эти проверки не добавляют."
+            },
+            "sources": []
+        },
+        "verification/p0-20261218/acceptance.md": {
+            "coverage": {
+                "factor/A08": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/A09": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/A26": [
+                    "specification",
+                    "source_contract"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/customer-path.yml": 53311002724,
+                ".github/workflows/dashboard-metrics.yml": 53311008314,
+                ".github/workflows/decline-pdf.yml": 53311011198,
+                ".github/workflows/decline-workspace.yml": 53311014053,
+                ".github/workflows/journey32.yml": 53311002805,
+                ".github/workflows/mobile-webkit.yml": 53311005686,
+                ".github/workflows/retention-access.yml": 53311017623,
+                ".github/workflows/service-rules.yml": 53311018792,
+                ".github/workflows/services32.yml": 53311005600,
+                ".github/workflows/history-presentation.yml": 53311002731
+            },
+            "results": {
+                "positive": "Проверка p0-20261218 для 3 объектов. На 689d2755 прошли customer-path, dashboard-metrics, decline-pdf, decline-workspace, journey32, mobile-webkit, retention-access, service-rules, services32. Подписи групп сверены в 132 вариантах HTML и PDF.",
+                "negative": "В матрице истории подтверждены 22 отказа. Для 72 несовместимых пар и 77 нарушений области данных сравнение не построено. Для старых меток и новых групп точки в адресах сохранены.",
+                "integration": "Затронут общий вывод сравнения. Проверены язык, статус, суммы и причины в HTML и PDF. Старые ссылки проверены в Chromium, WebKit и Firefox. Новых критериев принятия сервиса эти проверки не добавляют."
+            },
+            "sources": []
+        },
+        "verification/p0-20261218/review.json": {
+            "coverage": {
+                "factor/A08": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/A09": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/A26": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "service/backlinks": [
+                    "visual_pdf_and_reading_order"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/customer-path.yml": 53311002724,
+                ".github/workflows/dashboard-metrics.yml": 53311008314,
+                ".github/workflows/decline-pdf.yml": 53311011198,
+                ".github/workflows/decline-workspace.yml": 53311014053,
+                ".github/workflows/journey32.yml": 53311002805,
+                ".github/workflows/mobile-webkit.yml": 53311005686,
+                ".github/workflows/pdf-visual.yml": 53311016000,
+                ".github/workflows/retention-access.yml": 53311017623,
+                ".github/workflows/service-rules.yml": 53311018792,
+                ".github/workflows/services32.yml": 53311005600,
+                ".github/workflows/history-presentation.yml": 53311002731
+            },
+            "results": {
+                "positive": "Проверка p0-20261218 для 4 объектов. На 689d2755 прошли customer-path, dashboard-metrics, decline-pdf, decline-workspace, journey32, mobile-webkit, pdf-visual, retention-access, service-rules, services32. Подписи групп сверены в 132 вариантах HTML и PDF.",
+                "negative": "В матрице истории подтверждены 22 отказа. Для 72 несовместимых пар и 77 нарушений области данных сравнение не построено. Для старых меток и новых групп точки в адресах сохранены.",
+                "integration": "Затронут общий вывод сравнения. Проверены язык, статус, суммы и причины в HTML и PDF. Старые ссылки проверены в Chromium, WebKit и Firefox. Новых критериев принятия сервиса эти проверки не добавляют."
+            },
+            "sources": []
+        },
+        "verification/p05-20261217/acceptance.json": {
+            "coverage": {
+                "factor/B26": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/E12": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/F01": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/F02": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/F05": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/G20": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/G21": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/I01": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/J15": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/J18": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/P01": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/P02": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/P05": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/P07": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/customer-path.yml": 53311002724,
+                ".github/workflows/decline-acceptance.yml": 53311010895,
+                ".github/workflows/decline-pdf.yml": 53311011198,
+                ".github/workflows/decline-recovery.yml": 53311011491,
+                ".github/workflows/decline-source-ui.yml": 53311013536,
+                ".github/workflows/decline-workspace.yml": 53311014053,
+                ".github/workflows/journey32.yml": 53311002805,
+                ".github/workflows/pdf-visual.yml": 53311016000,
+                ".github/workflows/services32.yml": 53311005600,
+                ".github/workflows/history-presentation.yml": 53311002731
+            },
+            "results": {
+                "positive": "Проверка p05-20261217 для 14 объектов. На 689d2755 прошли customer-path, decline-acceptance, decline-pdf, decline-recovery, decline-source-ui, decline-workspace, journey32, pdf-visual, services32. Подписи групп сверены в 132 вариантах HTML и PDF.",
+                "negative": "В матрице истории подтверждены 22 отказа. Для 72 несовместимых пар и 77 нарушений области данных сравнение не построено. Для старых меток и новых групп точки в адресах сохранены.",
+                "integration": "Затронут общий вывод сравнения. Проверены язык, статус, суммы и причины в HTML и PDF. Старые ссылки проверены в Chromium, WebKit и Firefox. Новых критериев принятия сервиса эти проверки не добавляют."
+            },
+            "sources": []
+        },
+        "verification/pagespeed-20261217/acceptance.md": {
+            "coverage": {
+                "factor/C01": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/C02": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/C03": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/C04": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/C05": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/C06": [
+                    "specification",
+                    "source_contract"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/customer-path.yml": 53311002724,
+                ".github/workflows/dashboard-metrics.yml": 53311008314,
+                ".github/workflows/import-factors.yml": 53311014288,
+                ".github/workflows/journey32.yml": 53311002805,
+                ".github/workflows/pdf-visual.yml": 53311016000,
+                ".github/workflows/service-rules.yml": 53311018792,
+                ".github/workflows/services32.yml": 53311005600,
+                ".github/workflows/history-presentation.yml": 53311002731
+            },
+            "results": {
+                "positive": "Проверка pagespeed-20261217 для 6 объектов. На 689d2755 прошли customer-path, dashboard-metrics, import-factors, journey32, pdf-visual, service-rules, services32. Подписи групп сверены в 132 вариантах HTML и PDF.",
+                "negative": "В матрице истории подтверждены 22 отказа. Для 72 несовместимых пар и 77 нарушений области данных сравнение не построено. Для старых меток и новых групп точки в адресах сохранены.",
+                "integration": "Затронут общий вывод сравнения. Проверены язык, статус, суммы и причины в HTML и PDF. Старые ссылки проверены в Chromium, WebKit и Firefox. Новых критериев принятия сервиса эти проверки не добавляют."
+            },
+            "sources": []
+        },
+        "verification/publications-20261218/review.json": {
+            "coverage": {
+                "factor/F10": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/F11": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/F12": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/F13": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/F14": [
+                    "specification",
+                    "source_contract",
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/backlinks.yml": 53311008184,
+                ".github/workflows/customer-path.yml": 53311002724,
+                ".github/workflows/journey32.yml": 53311002805,
+                ".github/workflows/pdf-visual.yml": 53311016000,
+                ".github/workflows/service-rules.yml": 53311018792,
+                ".github/workflows/services32.yml": 53311005600,
+                ".github/workflows/history-presentation.yml": 53311002731
+            },
+            "results": {
+                "positive": "Проверка publications-20261218 для 5 объектов. На 689d2755 прошли backlinks, customer-path, journey32, pdf-visual, service-rules, services32. Подписи групп сверены в 132 вариантах HTML и PDF.",
+                "negative": "В матрице истории подтверждены 22 отказа. Для 72 несовместимых пар и 77 нарушений области данных сравнение не построено. Для старых меток и новых групп точки в адресах сохранены.",
+                "integration": "Затронут общий вывод сравнения. Проверены язык, статус, суммы и причины в HTML и PDF. Старые ссылки проверены в Chromium, WebKit и Firefox. Новых критериев принятия сервиса эти проверки не добавляют."
+            },
+            "sources": []
+        },
+        "verification/robots-return-20261218/acceptance.md": {
+            "coverage": {
+                "factor/A04": [
+                    "specification",
+                    "source_contract"
+                ],
+                "factor/A35": [
+                    "specification",
+                    "source_contract"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/customer-path.yml": 53311002724,
+                ".github/workflows/decline-pdf.yml": 53311011198,
+                ".github/workflows/journey32.yml": 53311002805,
+                ".github/workflows/mobile-webkit.yml": 53311005686,
+                ".github/workflows/reauth.yml": 53311016818,
+                ".github/workflows/service-rules.yml": 53311018792,
+                ".github/workflows/services32.yml": 53311005600,
+                ".github/workflows/history-presentation.yml": 53311002731
+            },
+            "results": {
+                "positive": "Проверка robots-return-20261218 для 2 объектов. На 689d2755 прошли customer-path, decline-pdf, journey32, mobile-webkit, reauth, service-rules, services32. Подписи групп сверены в 132 вариантах HTML и PDF.",
+                "negative": "В матрице истории подтверждены 22 отказа. Для 72 несовместимых пар и 77 нарушений области данных сравнение не построено. Для старых меток и новых групп точки в адресах сохранены.",
+                "integration": "Затронут общий вывод сравнения. Проверены язык, статус, суммы и причины в HTML и PDF. Старые ссылки проверены в Chromium, WebKit и Firefox. Новых критериев принятия сервиса эти проверки не добавляют."
+            },
+            "sources": []
+        },
+        "verification/robots-return-20261218/review.json": {
+            "coverage": {
+                "factor/A04": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ],
+                "factor/A35": [
+                    "algorithm_and_counterexamples",
+                    "recommendation_ui_pdf_reanalysis"
+                ]
+            },
+            "status": "PASS",
+            "runs": {
+                ".github/workflows/customer-path.yml": 53311002724,
+                ".github/workflows/decline-pdf.yml": 53311011198,
+                ".github/workflows/journey32.yml": 53311002805,
+                ".github/workflows/mobile-webkit.yml": 53311005686,
+                ".github/workflows/reauth.yml": 53311016818,
+                ".github/workflows/service-rules.yml": 53311018792,
+                ".github/workflows/services32.yml": 53311005600,
+                ".github/workflows/history-presentation.yml": 53311002731
+            },
+            "results": {
+                "positive": "Проверка robots-return-20261218 для 2 объектов. На 689d2755 прошли customer-path, decline-pdf, journey32, mobile-webkit, reauth, service-rules, services32. Подписи групп сверены в 132 вариантах HTML и PDF.",
+                "negative": "В матрице истории подтверждены 22 отказа. Для 72 несовместимых пар и 77 нарушений области данных сравнение не построено. Для старых меток и новых групп точки в адресах сохранены.",
+                "integration": "Затронут общий вывод сравнения. Проверены язык, статус, суммы и причины в HTML и PDF. Старые ссылки проверены в Chromium, WebKit и Firefox. Новых критериев принятия сервиса эти проверки не добавляют."
+            },
+            "sources": []
+        }
+    }
+}

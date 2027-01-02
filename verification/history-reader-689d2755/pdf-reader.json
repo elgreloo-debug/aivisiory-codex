@@ -1,0 +1,38 @@
+{
+  "ga4-en": {
+    "pdf_sha256": "cfdff2f61e83fced0624079a23613b0db3b8191bd1a5baa75f7bb4beefb5d410",
+    "group": "URL — https://example.org/a",
+    "metric": "Revenue · 100 → 150 minor currency units USD",
+    "reason": "The metric was not measured in one report."
+  },
+  "ga4-ru": {
+    "pdf_sha256": "172f5042046feb2283de65ff1daacdd440fbcd02a6f602f1c6857e4e14ac6a15",
+    "group": "URL — https://example.org/a",
+    "metric": "Выручка · 100 → 150 мин. ден. ед. USD",
+    "reason": "Метрика не измерена в одном из отчётов."
+  },
+  "ga4-ua": {
+    "pdf_sha256": "701ea8ad0522921af53d8acf162dfa6a86b95d55cb83eaed1ad00069fd27d816",
+    "group": "URL — https://example.org/a",
+    "metric": "Дохід · 100 → 150 мін. грош. од. USD",
+    "reason": "Метрику не виміряно в одному зі звітів."
+  },
+  "gsc-en": {
+    "pdf_sha256": "48db612836c98f040b199cdc557d3f98e9f0277bd3ee381b800db692fb2374cf",
+    "group": "Query — alpha",
+    "metric": "Clicks · 5 → 10 count",
+    "reason": "The metric was not measured in one report."
+  },
+  "gsc-ru": {
+    "pdf_sha256": "152b79130d212aeae935a89957a1756aae4b0721ef0c65ac7da841759fa795eb",
+    "group": "Запрос — alpha",
+    "metric": "Клики · 5 → 10 шт.",
+    "reason": "Метрика не измерена в одном из отчётов."
+  },
+  "gsc-ua": {
+    "pdf_sha256": "99247bfaca78e3076e4b2087afdcdbd731ff64c1291ffcbbee20a2364931f6fd",
+    "group": "Запит — alpha",
+    "metric": "Кліки · 5 → 10 шт.",
+    "reason": "Метрику не виміряно в одному зі звітів."
+  }
+}

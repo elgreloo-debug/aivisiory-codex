@@ -1,5 +1,5 @@
 {
-  "version": "local-acceptance-overlay-20270102-v43",
+  "version": "local-acceptance-overlay-20270102-v44",
   "baseline": "verification/local-completion-matrix-saved-metrics-2026-11-10/matrix.json",
   "baseline_sha256": "8639ed958b68401d77970a6b85a818d07b5229c0f81f4e98251ce707409233ff",
   "overrides": {
@@ -28,6 +28,12 @@
       "execution": "LOCAL",
       "evidence": "verification/retention-14f31de3/review.json",
       "next_action": "Повторять на изолированной MySQL при изменениях. Планировщик только для пересмотра. Отдельно проверить хостинг и внешнюю копию."
+    },
+    "history:presentation": {
+      "status": "COMPLETE_LOCAL",
+      "execution": "LOCAL",
+      "evidence": "verification/history-reader-689d2755/review.json",
+      "next_action": "При изменениях повторить сравнение версий, старые ссылки и чтение причин на трёх языках. PDF/UA и физические устройства проверяются отдельно."
     },
     "history:dimensions": {
       "status": "COMPLETE_LOCAL",

@@ -41,6 +41,45 @@ foreach ($general as $id=>[, $score]) {
     if ($score!==($accepted?100:0)) throw new RuntimeException("General status mismatch $id");
     if (!$accepted) continue;
     $confirmed++;
+    if ($id==='history:presentation') {
+        $path=$entry['evidence'];
+        if (!preg_match('~^verification/history-reader-([0-9a-f]{8})/review\.json$~D',$path,$m))
+            throw new RuntimeException('History reader evidence missing');
+        $proof=json_decode(file_get_contents("$root/$path"),true,512,JSON_THROW_ON_ERROR);
+        if ($proof['criterion']!==$id || $proof['status']!=='COMPLETE_LOCAL'
+            || !str_starts_with($proof['revision'],$m[1]) || $proof['local']['group_options']!==132
+            || $proof['local']['html_pdf_contexts']!==240 || $proof['orca']['scalar_comparisons']!==72
+            || array_column($proof['ci'],'path')!==['.github/workflows/history-presentation.yml','.github/workflows/customer-path.yml'])
+            throw new RuntimeException('Incomplete history presentation checks');
+        foreach ($proof['ci'] as $run) {
+            if ($run['head_sha']!==$proof['revision'] || $run['conclusion']!=='success')
+                throw new RuntimeException('Unverified history reader revision');
+        }
+        $dir=dirname($path);
+        foreach (['public/assets/js/dataset-comparison.js','src/ServiceWorkbench/DatasetComparisonStore.php',
+                  'src/ServiceWorkbench/ComparisonPresentation.php',"$dir/metric-reader.json","$dir/pdf-reader.json"] as $file)
+            if (!isset($proof['sources'][$file])) throw new RuntimeException("Missing history dependency $file");
+        foreach ($proof['sources'] as $file=>$digest)
+            if (!hash_equals($digest,hash_file('sha256',"$root/$file"))) throw new RuntimeException("Stale reader evidence $file");
+        $readings=json_decode(file_get_contents("$root/$dir/metric-reader.json"),true,512,JSON_THROW_ON_ERROR);
+        $pdfReadings=json_decode(file_get_contents("$root/$dir/pdf-reader.json"),true,512,JSON_THROW_ON_ERROR);
+        if (count($readings)!==72 || count(array_unique(array_column($readings,'service')))!==24)
+            throw new RuntimeException('Incomplete comparison inventory');
+        foreach (['en','ru','ua'] as $lang) {
+            foreach (array_unique(array_column($readings,'service')) as $service) {
+                $row=$readings["$service-$lang"]??[];
+                if (empty($row['metric']) || !str_contains($row['display_and_speech'],'['.$row['metric'].']')
+                    || !str_contains($row['display_and_speech'],' → '))
+                    throw new RuntimeException("Incomplete spoken value $service $lang");
+            }
+            foreach (['ga4','gsc'] as $source) {
+                $row=$pdfReadings["$source-$lang"]??[];
+                if (empty($row['group']) || empty($row['reason']) || empty($row['metric']))
+                    throw new RuntimeException("Missing spoken dimension $source $lang");
+            }
+        }
+        echo "PASS comparison reader evidence, 72 values and 6 PDFs\n";
+    }
     if (in_array($id,['operators:finance','operators:archives'],true)) {
         $path=$entry['evidence'];
         if (!preg_match('~^verification/operator-review-([a-f0-9]{8})/review\.json$~D',$path,$parts))

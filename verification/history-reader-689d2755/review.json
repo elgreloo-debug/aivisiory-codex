@@ -1,0 +1,93 @@
+{
+  "criterion": "history:presentation",
+  "status": "COMPLETE_LOCAL",
+  "revision": "689d27557e8708be03f2cf8ce5c5aa8264a7bf1b",
+  "ci": [
+    {
+      "id": 53311002731,
+      "status": "completed",
+      "conclusion": "success",
+      "path": ".github/workflows/history-presentation.yml",
+      "name": "History presentation",
+      "head_sha": "689d27557e8708be03f2cf8ce5c5aa8264a7bf1b",
+      "run_attempt": 1,
+      "html_url": "https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/53311002731",
+      "created_at": "2027-01-02T14:31:37Z",
+      "updated_at": "2027-01-02T14:33:16Z"
+    },
+    {
+      "id": 53311002724,
+      "status": "completed",
+      "conclusion": "success",
+      "path": ".github/workflows/customer-path.yml",
+      "name": "Customer path from registration to report recovery",
+      "head_sha": "689d27557e8708be03f2cf8ce5c5aa8264a7bf1b",
+      "run_attempt": 1,
+      "html_url": "https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/53311002724",
+      "created_at": "2027-01-02T14:31:37Z",
+      "updated_at": "2027-01-02T14:40:20Z"
+    }
+  ],
+  "sources": {
+    "tests/integration/page_history.php": "2c9b4c5b7ea4f63e53e1658312eea6a545f1ebefec01ee3b5a7c3be6e4256c4d",
+    "tests/integration/page_history_ui.py": "4ea12d5a434ad2199d4402d3b406284fc44d167d87f5443852a49b1abb651f8b",
+    "tests/integration/history_links.py": "c12262cb5c91fde35e94c3512c4f993a9adfedc5199938cd0c69e596ee5963d7",
+    "tests/history_group_options.php": "a0e7fe11199e04a9875cd5483c6d44dd2fa28d685741e6f7d84e55233c4e9d82",
+    "tests/history_context_display.php": "996686799e653f919ca515496d7dc7a4bc4674315dcaad280f80a08f2cf57dd7",
+    "src/ServiceWorkbench/DatasetComparisonStore.php": "4fa652c85514a309560513359da207a9f5df81ccd478abeec32e55e3c9381d42",
+    "src/ServiceWorkbench/ComparisonPresentation.php": "3c144748d7bc9eafb756ee2c77728c931012e93b49dd997aafb04fe7885a8f45",
+    "src/ServiceWorkbench/ComparisonContextText.php": "33085c71ee653de474253bb6cbd7c5d1ec90b0f658f6403c1c45af57d5cd3498",
+    "src/ServiceWorkbench/Pdf.php": "d68ece5ae8400feaefbf6ca38e43bbe176e4e518474a12d2baa90f0f82ab794c",
+    "src/ServiceWorkbench/View.php": "195d687ba35b2c67cc9d334afd79501ca9fda99acf7594fdc32e1c694e7f4c31",
+    "src/ServiceWorkbench/SavedMetricComparison.php": "5d998b4b9c96f91b11f85e34f08d6e72ec8473d7a1adb83358b779878e51fcfd",
+    "public/assets/js/dataset-comparison.js": "ee34edefeb7cc1c9415c9d059718953a28bffb972c6ca1a889aa2e1e8c786032",
+    "verification/orca-history-c900a89c/utterances.json": "87ee92b35d2e88f1a612e1c62961a0c2be12c176b73139c3c293ce0070b45490",
+    "verification/history-reader-689d2755/metric-reader.json": "0efd1a44e98d77d87cdd785766dd220bad9b1dec5cb52e80442490a49e941fe2",
+    "verification/history-reader-689d2755/pdf-reader.json": "b581f513f59751f05b4f207f0d8330b7bb6813b07ebc35f596e0d32f607d37ec"
+  },
+  "local": {
+    "language_codes": [
+      "ru",
+      "ua",
+      "en"
+    ],
+    "group_options": 132,
+    "html_pdf_contexts": 240,
+    "identity_refusals": 72,
+    "scope_refusals": 77,
+    "history_pairs": 492,
+    "history_refusals": 22,
+    "old_link_requests_per_browser": 36,
+    "browsers": [
+      "chromium",
+      "webkit",
+      "firefox"
+    ]
+  },
+  "orca": {
+    "version": "48.1",
+    "browser_ui": "Chromium 156.0.8078.79",
+    "pdf": "Firefox 153.0 PDF.js",
+    "scalar_comparisons": 72,
+    "first_pass": 25,
+    "second_pass": 41,
+    "third_pass": 5,
+    "third_pass_cases": [
+      "ai_page_analysis-en.json",
+      "indexability-en.json",
+      "keyword_recommendations-en.json",
+      "robots_sitemap-en.json",
+      "search_intent-ru.json"
+    ],
+    "fourth_pass": [
+      "ai_mentions-ua.json"
+    ],
+    "pdf_samples": 6
+  },
+  "excludes": [
+    "general PDF/UA",
+    "voice pronunciation quality",
+    "physical device",
+    "production data"
+  ]
+}

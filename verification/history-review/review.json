@@ -44,7 +44,7 @@
         "tests/decline_content_comparison_20261115.php": "072f8842c36e7035b8feca941280d9122e5f2d258f3e8e86cdbb747d7b9edf60",
         "tests/integration/dataset_comparison_20261105.php": "736345c22c5ad2bab927acf5c4edb6682322e8cca81c5480be4344bfcef210b3",
         "src/ServiceWorkbench/DatasetComparison.php": "590afc5def1885a15bdc4ab9e70673d57d0d038e9770048e50f5a0604384307c",
-        "src/ServiceWorkbench/DatasetComparisonStore.php": "58b18d4e89b2e94117bb30fb949c6bf0538e380ff007cbe4a09a6bb5c7208f91",
+        "src/ServiceWorkbench/DatasetComparisonStore.php": "4fa652c85514a309560513359da207a9f5df81ccd478abeec32e55e3c9381d42",
         "src/ServiceWorkbench/DatasetComparisonText.php": "c54e207fca151fb1c2d7a53842e39bbb95725d8664d5e0bd01251910ad681a36",
         ".github/workflows/decline-pdf.yml": "8ba58d4e3841ba3cfda6f9227c72ab68a465d182cd08a2e88b31bb311a52f7b4",
         "tests/fixtures/dataset_comparison_20261105/cases.json": "ee160bfc27705c1d3d42603f70c8c4f963ca9839924ff026086e0b7ed55e4b25",
@@ -80,15 +80,15 @@
         "src/ServiceWorkbench/View.php": "195d687ba35b2c67cc9d334afd79501ca9fda99acf7594fdc32e1c694e7f4c31",
         "src/Research/Help.php": "0788a2fe6fd01cef3a5747ee6947370cacf3974c9df9a3bfaba8c85ca24a7be8",
         "src/ServiceWorkbench/DatasetComparisonView.php": "a1d6d0fc9a4a09ab6e3db1b5caf77ff315c75259f7135be2a72e99818af04156",
-        "src/ServiceWorkbench/ComparisonPresentation.php": "35c31e22411f72042b8e637198a1f34ed563b3276014759e10a0e055ccf80933",
-        "tests/history_group_options.php": "c60c0f0782372eb0ecfffd3ab03464e24d039e64c5d202d73410d6d3d14bd782",
+        "src/ServiceWorkbench/ComparisonPresentation.php": "3c144748d7bc9eafb756ee2c77728c931012e93b49dd997aafb04fe7885a8f45",
+        "tests/history_group_options.php": "a0e7fe11199e04a9875cd5483c6d44dd2fa28d685741e6f7d84e55233c4e9d82",
         "tests/comparison_currency_display.php": "21c761f64e0775d4854a9f41e262cee8946ff5624c5388ce42e2d3ba82b6e4aa",
-        "tests/integration/history_links.py": "97e808de5683bf60ae82c8596d3aa59fcf292ec924e26714fdab5b9507872918",
+        "tests/integration/history_links.py": "c12262cb5c91fde35e94c3512c4f993a9adfedc5199938cd0c69e596ee5963d7",
         "src/ServiceWorkbench/ComparisonContextText.php": "33085c71ee653de474253bb6cbd7c5d1ec90b0f658f6403c1c45af57d5cd3498",
         "tests/history_readable_context.php": "615ca14509dc1ee5f641dcf4b3c57de838091e940fc9dc189b0de790a3c5fff7",
         ".github/workflows/history-presentation.yml": "2c89062959b9e56ecfc2876ae3876c9756c9e0df3fd41c6dcdc3498dab84dcc6",
         "src/ServiceWorkbench/SavedMetricComparison.php": "5d998b4b9c96f91b11f85e34f08d6e72ec8473d7a1adb83358b779878e51fcfd",
-        "public/assets/js/dataset-comparison.js": "618fe108c0ec4770f36bac3aafb908645873049fa2e6835eb446dffb34f743b7",
+        "public/assets/js/dataset-comparison.js": "ee34edefeb7cc1c9415c9d059718953a28bffb972c6ca1a889aa2e1e8c786032",
         "tests/integration/page_history.php": "2c9b4c5b7ea4f63e53e1658312eea6a545f1ebefec01ee3b5a7c3be6e4256c4d",
         "tests/integration/page_history_ui.py": "4ea12d5a434ad2199d4402d3b406284fc44d167d87f5443852a49b1abb651f8b",
         "tests/browser_comparison_binding_20261122.cjs": "6e3758d99c7bf26e74d8a71b8e8a29acfcd1dfa27d3966ead9606caf3f31577b",
@@ -351,5 +351,55 @@
             "PASS page RU/UK/EN display, HTML, PDF"
         ],
         "scope": "Presentation only. Earlier browser and scope results retain their original revisions. No real device or assistive technology sign-off."
+    },
+    "orca_history_recheck": {
+        "target": "689d27557e8708be03f2cf8ce5c5aa8264a7bf1b",
+        "previous_sources": {
+            "src/ServiceWorkbench/DatasetComparisonStore.php": "58b18d4e89b2e94117bb30fb949c6bf0538e380ff007cbe4a09a6bb5c7208f91",
+            "src/ServiceWorkbench/ComparisonPresentation.php": "35c31e22411f72042b8e637198a1f34ed563b3276014759e10a0e055ccf80933",
+            "tests/history_group_options.php": "c60c0f0782372eb0ecfffd3ab03464e24d039e64c5d202d73410d6d3d14bd782",
+            "tests/integration/history_links.py": "97e808de5683bf60ae82c8596d3aa59fcf292ec924e26714fdab5b9507872918",
+            "public/assets/js/dataset-comparison.js": "618fe108c0ec4770f36bac3aafb908645873049fa2e6835eb446dffb34f743b7"
+        },
+        "workflows": [
+            {
+                "id": 53311002731,
+                "status": "completed",
+                "conclusion": "success",
+                "path": ".github/workflows/history-presentation.yml",
+                "name": "History presentation",
+                "head_sha": "689d27557e8708be03f2cf8ce5c5aa8264a7bf1b",
+                "run_attempt": 1,
+                "html_url": "https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/53311002731",
+                "created_at": "2027-01-02T14:31:37Z",
+                "updated_at": "2027-01-02T14:33:16Z"
+            },
+            {
+                "id": 53311002724,
+                "status": "completed",
+                "conclusion": "success",
+                "path": ".github/workflows/customer-path.yml",
+                "name": "Customer path from registration to report recovery",
+                "head_sha": "689d27557e8708be03f2cf8ce5c5aa8264a7bf1b",
+                "run_attempt": 1,
+                "html_url": "https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/53311002724",
+                "created_at": "2027-01-02T14:31:37Z",
+                "updated_at": "2027-01-02T14:40:20Z"
+            }
+        ],
+        "local": {
+            "original_checks": 10,
+            "group_options": 132,
+            "context_display": 240,
+            "grouped_comparisons_per_browser": 9,
+            "pdf_requests_per_browser": 36,
+            "browsers": [
+                "Chromium",
+                "WebKit",
+                "Firefox"
+            ]
+        },
+        "speech": "verification/orca-history-c900a89c/utterances.json",
+        "scope": "History presentation only. Does not certify general accessibility, PDF/UA or iOS."
     }
 }

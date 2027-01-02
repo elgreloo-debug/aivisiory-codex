@@ -68,7 +68,7 @@ meta={'ui:pages': ('Маршруты кабинета',
  'history:presentation': ('История и версии расчёта',
                           'В трёх браузерах на русском, украинском и английском сверены старые ссылки после нового расчёта. '
                           'Проверено по 72 сравнения, PDF и пустых фильтра в каждом браузере. '
-                          'Осталось прослушать диктором причины изменений, единицы и разрезы в кабинете и PDF.'),
+                          'В Orca сверены 72 показателя в интерфейсе и причины с единицами в шести PDF. Сертификация PDF/UA отдельно.'),
  'ui:manual': ('Safari, Firefox и диктор',
                'Повтор 2 января 2027 не получил Session ID. Бесплатное время Automate исчерпано. '
                'На физическом iPhone 15 с iOS 26.6 в BrowserStack проверены вход, меню и прокрутка отчёта. Исправлен и повторно проверен язык формы входа во всех трёх локалях. В поиске проекта устранено смещение поля на 202 px при фильтрации. Остались VoiceOver в кабинете, '
@@ -202,7 +202,7 @@ history=[]
 for k in closed:
     if k in meta:
         title,detail=meta[k]
-        history.append(title+(' · '+detail if k=='imports:real-examples' else ''))
+        history.append(title+(' · '+detail if k in {'imports:real-examples','history:presentation'} else ''))
     else:
         history.append(initial[k]+' · '+('интерфейс' if k.endswith('browser_all_locales') else 'доступность и PDF'))
 service_count=sum(x.startswith('service:') for x in remaining)
