@@ -1,5 +1,6 @@
 """Recovery must never replay a URL submission or keep links after access expires."""
 import json
+from urllib.parse import parse_qs
 from playwright.sync_api import expect
 import os
 import subprocess
@@ -59,6 +60,55 @@ with subprocess.Popen([os.environ['PHP_BIN'],'-d','display_errors=stderr','tests
                 assert saved==[True]
                 expect(draft).to_have_value(path)
                 page.unroute('**/url-intake',disconnect)
+                # A refresh after a failed "show more" must restore the requested
+                # batch. A failed save or an edited filter must never reuse it.
+                prefix='/window-'+lang+'-'
+                addresses=[prefix+str(i) for i in range(23)]
+                csrf=page.input_value('#intake-form [name=csrf]')
+                batch=page.request.post(base+'/aivisiory/url-intake',form={
+                    'project_id':project,'csrf':csrf,'mode':'save','urls':'\n'.join(addresses)})
+                assert batch.ok and batch.json()['saved_count']==23
+                search.fill(prefix)
+                rows=panel.locator('li button')
+                expect(rows).to_have_count(10)
+                more=panel.get_by_role('button',name={'ru':'Показать ещё','ua':'Показати ще','en':'Show more'}[lang])
+                resume=panel.get_by_role('button',name={'ru':'Повторить загрузку','ua':'Повторити завантаження','en':'Retry loading'}[lang])
+                def interrupt_more(route):
+                    params=parse_qs(route.request.post_data or '')
+                    if params.get('mode')==['service_pages'] and params.get('cursor')!=['0']:
+                        return route.abort()
+                    route.continue_()
+                page.route('**/url-intake',interrupt_more)
+                more.press('Enter')
+                expect(resume).to_be_focused()
+                expect(rows).to_have_count(10)
+                page.unroute('**/url-intake',interrupt_more)
+                resume.press('Enter')
+                expect(rows).to_have_count(20)
+                expect(rows.nth(10)).to_be_focused()
+                expect(search).to_have_value(prefix)
+                expect(draft).to_have_value(path)
+                page.route('**/url-intake',interrupt_more)
+                more.press('Enter')
+                expect(resume).to_be_focused()
+                page.unroute('**/url-intake',interrupt_more)
+                resume.press('Enter')
+                expect(rows).to_have_count(23)
+                expect(rows.nth(20)).to_be_focused()
+                assert rows.all_text_contents()==['https://large.example'+v for v in reversed(addresses)]
+                expect(more).to_be_hidden()
+                panel.locator('select').select_option('old')
+                expect(rows.first).to_have_text('https://large.example'+addresses[0])
+                page.route('**/url-intake',interrupt_more)
+                more.press('Enter')
+                expect(resume).to_be_focused()
+                page.unroute('**/url-intake',interrupt_more)
+                search.fill(path)
+                expect(rows).to_have_count(1)
+                expect(rows.first).to_have_text('https://large.example'+path)
+                expect(resume).to_be_hidden()
+                expect(draft).to_have_value(path)
+                print('PASS',engine,lang,'interrupted pagination 10/20/23, focus, unique URLs, filter reset',flush=True)
                 ctx.clear_cookies()
                 draft.fill('/expired')
                 with page.expect_response(lambda r:r.url.endswith('/url-intake') and 'mode=save_page' in (r.request.post_data or '')) as response:

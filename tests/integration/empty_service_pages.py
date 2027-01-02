@@ -17,10 +17,14 @@ with subprocess.Popen([os.environ['PHP_BIN'],'-d','display_errors=stderr','tests
         (sid,_),project,_=json.loads(proc.stdout.readline())
         with sync_playwright() as pw:
             browser=getattr(pw,engine).launch(**({'executable_path':os.environ['CHROME_BIN']} if engine=='chromium' else {}))
-            page=browser.new_context(viewport={'width':375,'height':667}).new_page()
-            page.context.add_cookies([dict(name='PHPSESSID',value=sid,url=base)])
-            page.route('**/*',lambda r:r.continue_() if r.request.url.startswith(base+'/') else r.abort())
-            page.set_default_timeout(7000)
+            def owner_page(sid):
+                # Pending requests in the previous tab must not set cookies for another owner.
+                ctx=browser.new_context(viewport={'width':375,'height':667})
+                ctx.add_cookies([dict(name='PHPSESSID',value=sid,url=base)])
+                ctx.route('**/*',lambda r:r.continue_() if r.request.url.startswith(base+'/') else r.abort())
+                ctx.set_default_timeout(7000)
+                return ctx.new_page()
+            page=owner_page(sid)
             services=[x['id'] for x in json.loads(Path('config/services.json').read_text())]
             assert len(services)==35
             def counts():
@@ -49,6 +53,7 @@ with subprocess.Popen([os.environ['PHP_BIN'],'-d','display_errors=stderr','tests
                 expect(guide).to_be_hidden()
                 assert counts()==before
                 print('PASS',engine,lang,'35 empty service hints, input focus, no automatic jobs or charges',flush=True)
+            page.context.close()
             # A new owner starts without accessible projects. Submit the real dashboard form.
             from local_browser_fixture import fixture
             setup="""
@@ -68,9 +73,9 @@ with subprocess.Popen([os.environ['PHP_BIN'],'-d','display_errors=stderr','tests
                                       stdout=subprocess.PIPE,text=True) as owner:
                     try:
                         sid,csrf,_=json.loads(owner.stdout.readline())
-                        page.context.clear_cookies()
-                        page.context.add_cookies([dict(name='PHPSESSID',value=sid,url=base)])
-                        assert page.goto(f'{base}/aivisiory/dashboard?lang={lang}').ok
+                        page=owner_page(sid)
+                        response=page.goto(f'{base}/aivisiory/dashboard?lang={lang}')
+                        assert response.ok and urlsplit(page.url).path=='/aivisiory/dashboard', (engine,lang,response.status,urlsplit(page.url).path)
                         host=f'first-{lang}.example'
                         form=page.locator('#create-site .create-project')
                         form.locator('#hostname').fill(host)
@@ -203,6 +208,7 @@ with subprocess.Popen([os.environ['PHP_BIN'],'-d','display_errors=stderr','tests
                         assert counts()==before
                         print('PASS',engine,lang,'domain correction, existing project link, archive isolation',flush=True)
                     finally:
+                        page.context.close()
                         owner.stdin.close()
                         assert owner.wait(timeout=10)==0
             browser.close()

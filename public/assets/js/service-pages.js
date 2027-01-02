@@ -18,6 +18,11 @@ export function mountPages(service,t){
   input.required=true;input.maxLength=2048;input.setAttribute('aria-label',t('Адрес страницы','Адреса сторінки','Page URL'));
   const save=add(form,'button',t('+ Добавить URL','+ Додати URL','+ Add URL'));
   save.type='submit';
+  // This AJAX form has no navigation method. Include even a collapsed URL
+  // draft in the project picker's existing confirmation flow.
+  document.addEventListener('aiv:before-project-switch',event=>{
+    if(input.value.trim()||save.disabled)event.preventDefault();
+  });
   const note=add(panel,'div');note.setAttribute('role','status');
   const controls=add(panel,'div');controls.className='shared-filters';
   const search=add(controls,'input');
@@ -34,7 +39,20 @@ export function mountPages(service,t){
   const state=add(panel,'div');state.setAttribute('role','status');
   const retry=add(panel,'button',t('Обновить список','Оновити список','Refresh list'));
   retry.type='button';retry.hidden=true;retry.className='secondary';
-  retry.onclick=()=>load(0,true);
+  const refreshLabel=retry.textContent;
+  const resumeLabel=t('Повторить загрузку','Повторити завантаження','Retry loading');
+  let failedBatch;
+  function offerRetry(cursor=0){
+    failedBatch=cursor?{cursor,key:filterKey()}:null;
+    retry.textContent=cursor?resumeLabel:refreshLabel;
+    retry.disabled=false;
+    retry.hidden=false;
+  }
+  retry.onclick=()=>{
+    // Retry only the failed read, never an insert or a cursor from a different filter.
+    if(failedBatch&&failedBatch.key===filterKey()&&failedBatch.cursor===next)load(next);
+    else load(0,true);
+  };
   const login=add(panel,'a',t('Войти снова','Увійти знову','Sign in again'));
   login.hidden=true;login.target='_blank';login.rel='noopener noreferrer';
   login.href='/aivisiory/login?'+new URLSearchParams({lang:config.lang});
@@ -141,6 +159,7 @@ export function mountPages(service,t){
       refreshPending=false;
     }
     clearTimeout(timer);
+    failedBatch=null;
     const token=++generation;
     controller?.abort();
     if(!panel.open)return;
@@ -188,7 +207,7 @@ export function mountPages(service,t){
         returnFocus(trigger,login.hidden?search:login);
         return;
       }
-      retry.hidden=false;retry.disabled=false;
+      offerRetry(cursor);
       returnFocus(trigger,retry);
       state.textContent=error;
     }finally{
@@ -270,7 +289,7 @@ export function mountPages(service,t){
         note.textContent=t('Нет подтверждения сохранения. Проверьте адрес в списке перед повтором.',
           'Немає підтвердження збереження. Перевірте адресу в списку перед повтором.',
           'Save not confirmed. Check the list for the URL before trying again.');
-        retry.disabled=false;retry.hidden=false;
+        offerRetry();
       }
     }finally{
       save.disabled=false;form.removeAttribute('aria-busy');

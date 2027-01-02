@@ -26,6 +26,22 @@ with subprocess.Popen([os.environ['PHP_BIN'],'-d','display_errors=stderr','tests
                 page.locator('.av-language').wait_for(state='attached')
                 picker=page.locator('#project-selector')
                 second=picker.locator('option',has_text='second.example').get_attribute('value')
+                inventory=page.locator('#service-pages-shared')
+                inventory.wait_for(state='attached')
+                if not inventory.evaluate('e=>e.open'):
+                    inventory.locator('summary').press('Enter')
+                address=inventory.locator('form input')
+                address.fill('/draft-'+lang)
+                inventory.locator('summary').press('Enter')
+                picker.select_option(second)
+                page.wait_for_timeout(850)
+                assert page.url==url and picker.input_value()==second, 'unsaved shared URL lost on domain change'
+                picker.press('Escape')
+                assert picker.input_value()==str(project)
+                inventory.locator('summary').press('Enter')
+                assert address.input_value()=='/draft-'+lang
+                address.fill('')
+                print('PASS',engine,lang,'shared URL draft survives cancelled switch',flush=True)
                 tool=page.locator('#service-select')
                 field=page.locator('#service-html')
                 draft=f'<h1>Draft {lang}</h1>'

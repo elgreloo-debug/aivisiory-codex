@@ -16,6 +16,7 @@ if ($batch) {
 $extended=preg_match("/^(coverage|journey|iphone)-(chromium|webkit|firefox)$/D",$profile,$parts);
 $catalogUi=preg_match('/^catalog-(language|saved)-(chromium|firefox|webkit)$/D',$profile,$catalogParts);
 $comparisonHistory=preg_match('/^comparison-history-(chromium|firefox|webkit)$/D',$profile,$comparisonEngine);
+$projectContext=preg_match('/^project-context-(chromium|firefox|webkit)$/D',$profile,$contextEngine);
 $cabinetAccess=preg_match('/^cabinet-access-(chromium|firefox|webkit)$/D',$profile,$cabinetEngine);
 $researchNavigation=preg_match('/^research-navigation-(chromium|firefox|webkit)$/D',$profile,$navigationEngine);
 $researchForms=preg_match('/^research-forms-(chromium|firefox|webkit)$/D',$profile,$researchEngine);
@@ -24,8 +25,8 @@ $uploadRecovery=preg_match('/^upload-recovery-(chromium|firefox|webkit)$/D',$pro
 $shopSources=preg_match('/^shop-sources-(chromium|firefox|webkit)$/D',$profile,$shopEngine);
 $reportPages=preg_match('/^report-pages-(chromium|firefox|webkit|iphone)$/D',$profile,$reportParts);
 if ($extended && $parts[1]==='iphone' && $parts[2]!=='webkit') exit(64);
-if (!$catalogUi && !$comparisonHistory && !$batch && !$extended && !$reportPages && !$cabinetAccess && !$researchNavigation && !$researchForms && !$shopSources && !$uploadRecovery && !$cabinetChecks && !in_array($profile, ['catalog-access','client-package','client-launch','page-switch','source-journey','google-import','google-reports','answer-sample','client-dashboard','client-restore','client-journey','cabinet-gallery','page-url','p0-offline','browser-history','pilot-store','client-wallet','wallet','rules','pdf','services','drafts','canonical','native','native-http','history','recovery','ui','chromium','firefox','webkit','report','service-pages','research-db','report-grid','opportunity-grid','monitor-grid','schedule-grid','search-tabs','ga-grid','source-grid','inventory-grid','action-grid','link-grid','mention-grid','imported-grid','inbox-grid','picker-grid','overlap-grid','page-decline','progress-grid','operator-grid','live-grid','site-browser','research-browser'], true)) {
-    fwrite(STDERR, "Usage: php scripts/local_ci.php catalog-access|catalog-language-ENGINE|catalog-saved-ENGINE|comparison-history-{chromium,firefox,webkit}|cabinet-checks-{chromium,firefox,webkit}|upload-recovery-{chromium,firefox,webkit}|client-package|client-launch|page-switch|source-journey|google-import|google-reports|answer-sample|client-dashboard|client-restore|client-journey|cabinet-access-ENGINE|research-navigation-ENGINE|research-forms-ENGINE|shop-sources-ENGINE|cabinet-gallery|page-url|p0-offline|browser-history|pilot-store|client-wallet|wallet|rules|pdf|services|drafts|canonical|native|native-http|history|recovery|ui|chromium|firefox|webkit|report|coverage-ENGINE|journey-ENGINE|iphone-webkit|service-pages|research-db|report-grid|opportunity-grid|monitor-grid|schedule-grid|search-tabs|ga-grid|source-grid|inventory-grid|action-grid|link-grid|mention-grid|imported-grid|inbox-grid|picker-grid|overlap-grid|page-decline|progress-grid|operator-grid|live-grid|site-browser|research-browser|report-pages-ENGINE|batch10-ENGINE WORKTREE\n");
+if (!$projectContext && !$catalogUi && !$comparisonHistory && !$batch && !$extended && !$reportPages && !$cabinetAccess && !$researchNavigation && !$researchForms && !$shopSources && !$uploadRecovery && !$cabinetChecks && !in_array($profile, ['catalog-access','client-package','client-launch','page-switch','source-journey','google-import','google-reports','answer-sample','client-dashboard','client-restore','client-journey','cabinet-gallery','page-url','p0-offline','browser-history','pilot-store','client-wallet','wallet','rules','pdf','services','drafts','canonical','native','native-http','history','recovery','ui','chromium','firefox','webkit','report','service-pages','research-db','report-grid','opportunity-grid','monitor-grid','schedule-grid','search-tabs','ga-grid','source-grid','inventory-grid','action-grid','link-grid','mention-grid','imported-grid','inbox-grid','picker-grid','overlap-grid','page-decline','progress-grid','operator-grid','live-grid','site-browser','research-browser'], true)) {
+    fwrite(STDERR, "Usage: php scripts/local_ci.php project-context-ENGINE|catalog-access|catalog-language-ENGINE|catalog-saved-ENGINE|comparison-history-{chromium,firefox,webkit}|cabinet-checks-{chromium,firefox,webkit}|upload-recovery-{chromium,firefox,webkit}|client-package|client-launch|page-switch|source-journey|google-import|google-reports|answer-sample|client-dashboard|client-restore|client-journey|cabinet-access-ENGINE|research-navigation-ENGINE|research-forms-ENGINE|shop-sources-ENGINE|cabinet-gallery|page-url|p0-offline|browser-history|pilot-store|client-wallet|wallet|rules|pdf|services|drafts|canonical|native|native-http|history|recovery|ui|chromium|firefox|webkit|report|coverage-ENGINE|journey-ENGINE|iphone-webkit|service-pages|research-db|report-grid|opportunity-grid|monitor-grid|schedule-grid|search-tabs|ga-grid|source-grid|inventory-grid|action-grid|link-grid|mention-grid|imported-grid|inbox-grid|picker-grid|overlap-grid|page-decline|progress-grid|operator-grid|live-grid|site-browser|research-browser|report-pages-ENGINE|batch10-ENGINE WORKTREE\n");
     exit(64);
 }
 
@@ -250,7 +251,7 @@ try {
         }
     } else {
         // These integration tests require a private, temporary loopback DSN.
-        if ($cabinetAccess || $researchNavigation || $researchForms || $shopSources || $uploadRecovery || $cabinetChecks || in_array($profile,['page-url','picker-grid'],true)) putenv('LOCAL_MYSQL_TRANSPORT=loopback');
+        if ($projectContext || $cabinetAccess || $researchNavigation || $researchForms || $shopSources || $uploadRecovery || $cabinetChecks || in_array($profile,['page-url','picker-grid'],true)) putenv('LOCAL_MYSQL_TRANSPORT=loopback');
         disposableMysql($dir,$server,null,$profile==='picker-grid'?'077':null);
         if ($researchNavigation) {
             localResearchBrowser($dir,$navigationEngine[1]);
@@ -299,6 +300,16 @@ try {
             launchLocal(['timeout','240s','python3','-B','tests/integration/shop_sources.py'],$log);
             if (preg_match('/(?:Warning|Notice|Fatal error|Deprecated|Parse error):/i',file_get_contents("$dir/http.log").file_get_contents($log)))
                 throw new RuntimeException('PHP diagnostics during store import');
+        } elseif ($projectContext) {
+            putenv('AIVISIORY_LARGE_DATASET_ENABLED=YES');
+            putenv('AIVISIORY_GOOGLE_REPORTS_CLIENT_ID=123-ci.apps.googleusercontent.com');
+            $engine=$contextEngine[1];
+            localResearchBrowser($dir,$engine);
+            localResearchWeb($dir,['chromium'=>8151,'firefox'=>8152,'webkit'=>8153][$engine],$web,true);
+            foreach (['service_pages_recovery','shared_service_pages','project_switch','project_draft_guard','empty_service_pages'] as $test)
+                launchLocal(['timeout','300s','python3','-B',"tests/integration/$test.py"],$log);
+            if (preg_match('/(?:Warning|Notice|Fatal error|Deprecated|Parse error):/i',file_get_contents("$dir/http.log")))
+                throw new RuntimeException('PHP diagnostics during project switching');
         } elseif ($cabinetAccess) {
             putenv('AIVISIORY_LARGE_DATASET_ENABLED=YES');
             putenv('AIVISIORY_GOOGLE_REPORTS_CLIENT_ID=123-ci.apps.googleusercontent.com');
