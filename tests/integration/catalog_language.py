@@ -47,6 +47,11 @@ with subprocess.Popen([os.environ['PHP_BIN'], '-d', 'display_errors=stderr', 'te
     try:
         (sid, _), project, reports = json.loads(fixture.stdout.readline())
         assert len(reports) == 35
+        selected = os.environ.get('CATALOG_LANGUAGE_SERVICES', '').strip()
+        if selected:
+            names = [name.strip() for name in selected.split(',') if name.strip()]
+            assert names and len(names) == len(set(names)) and set(names) <= set(reports)
+            reports = {name: reports[name] for name in names}
         with sync_playwright() as pw:
             options = {'executable_path': os.environ['CHROME_BIN']} if engine == 'chromium' else {}
             browser = getattr(pw, engine).launch(**options)
@@ -55,14 +60,20 @@ with subprocess.Popen([os.environ['PHP_BIN'], '-d', 'display_errors=stderr', 'te
             page.context.route('**/*', lambda r: r.continue_() if r.request.url.startswith(base + '/') else r.abort())
             page.set_default_timeout(10000)
             errors = []
+            failed_requests = []
             page.on('pageerror', lambda err: errors.append(str(err)))
+            page.on('requestfailed', lambda request: failed_requests.append(
+                (request.method, request.url, request.failure)))
             for index, (service, record) in enumerate(reports.items(), 1):
                 url = f"{base}/aivisiory/analysis-workspace?project_id={project}&lang=en&service_report_id={record['id']}"
                 assert page.goto(url + '#service-content').ok
                 for language in ('ru', 'uk', 'en'):
                     check_language(page, project, record, language)
+                    if errors:
+                        print('PAGE_ERRORS', service, language, page.url, errors, flush=True)
+                        print('FAILED_REQUESTS', failed_requests, flush=True)
                     assert not errors, (service, language, errors)
-                if index % 5 == 0:
+                if selected or index % 5 == 0:
                     print('PASS', engine, index, 'reports EN → RU → UK → EN', flush=True)
             browser.close()
     finally:

@@ -1,6 +1,12 @@
 name: Saved reports and repeat analysis
 on:
   workflow_dispatch:
+    inputs:
+      focused_services:
+        description: Comma-separated service IDs for a fast language-only diagnosis
+        required: false
+        default: ''
+        type: string
 permissions:
   contents: read
 jobs:
@@ -13,6 +19,7 @@ jobs:
     timeout-minutes: 35
     env:
       UI_ENGINE: ${{ matrix.engine }}
+      CATALOG_LANGUAGE_SERVICES: ${{ inputs.focused_services }}
       PUBLIC_TEST_PORT: 8193
       AIVISIORY_ENV: test
       AIVISIORY_DISPOSABLE_DB: 'YES'
@@ -58,6 +65,7 @@ jobs:
           mkdir -m 700 "$RUNNER_TEMP/catalog-sessions" "$RUNNER_TEMP/catalog-results"
           export REPEAT_SESSION_DIR="$RUNNER_TEMP/catalog-sessions"
           export AIVISIORY_RATE_SECRET="$(php -r 'echo bin2hex(random_bytes(32));')"
+          echo "::add-mask::$AIVISIORY_RATE_SECRET"
           export PHP_BIN="$RUNNER_TEMP/php-catalog"
           printf '#!/usr/bin/env bash\nexec php -d session.save_path="%s" "$@"\n' "$REPEAT_SESSION_DIR" > "$PHP_BIN"
           chmod 700 "$PHP_BIN"
@@ -76,12 +84,19 @@ jobs:
           echo "CHROME_BIN=$CHROME_BIN" >> "$GITHUB_ENV"
           echo "AIVISIORY_RATE_SECRET=$AIVISIORY_RATE_SECRET" >> "$GITHUB_ENV"
       - name: Re-run analysis and preserve previous report
-        run: python -B tests/integration/catalog_repeat_ui.py | tee "$RUNNER_TEMP/catalog-results/repeat.log"
-      - name: Re-open saved reports, layouts and language changes
+        if: ${{ inputs.focused_services == '' }}
         run: |
-          set -eu
+          set -euo pipefail
+          python -B tests/integration/catalog_repeat_ui.py | tee "$RUNNER_TEMP/catalog-results/repeat.log"
+      - name: Re-open saved reports, layouts and language changes
+        if: ${{ inputs.focused_services == '' }}
+        run: |
+          set -euo pipefail
           python -B tests/integration/catalog_saved.py | tee "$RUNNER_TEMP/catalog-results/saved-mobile.log"
           CATALOG_DESKTOP=1 python -B tests/integration/catalog_saved.py | tee "$RUNNER_TEMP/catalog-results/saved-desktop.log"
+      - name: Verify keyboard language changes
+        run: |
+          set -euo pipefail
           python -B tests/integration/catalog_language.py | tee "$RUNNER_TEMP/catalog-results/language.log"
       - name: Confirm server emitted no PHP diagnostics
         if: always()
@@ -91,7 +106,7 @@ jobs:
         if: always()
         run: |
           if test -f "$RUNNER_TEMP/catalog-server.pid"; then kill "$(cat "$RUNNER_TEMP/catalog-server.pid")" || true; fi
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         if: always()
         with:
           name: catalog-regression-${{ matrix.engine }}
