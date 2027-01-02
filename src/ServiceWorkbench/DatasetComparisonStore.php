@@ -39,10 +39,10 @@ final class DatasetComparisonStore {
   foreach(['timezone','property','filters','currency'] as $key){$left=$key==='currency'?$comparison['baseline']['currency']:($comparison['baseline']['source_context'][$key]??null);$right=$key==='currency'?$comparison['current']['currency']:($comparison['current']['source_context'][$key]??null);if($left!==$right)$flat['limitations'][]=$text['context_labels'][$key].': '.$context->value($left).' → '.$context->value($right);}
 
   foreach($comparison['groups'] as $group){
-   $label=json_encode($group['dimensions'],JSON_THROW_ON_ERROR|JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES);
-   if($group['reason']!==null)$flat['not_measured'][]=['metric'=>$label,'reason'=>ReportComparison::reasonText($group['reason'],$lang)];
-   foreach($group['changes'] as $change){$change['metric']=$label.' :: '.($metricText[$change['metric']]??$change['metric']);$change['unit']=$metricText[$change['unit']]??$change['unit'];if(is_string($change['currency']??null)){$change['unit'].=' '.$change['currency'];unset($change['currency']);}$flat['changes'][]=$change;}
-   foreach($group['not_measured'] as $missing)$flat['not_measured'][]=['metric'=>$label.' :: '.($metricText[$missing['metric']]??$missing['metric']),'reason'=>ReportComparison::reasonText($missing['reason'],$lang)];
+   $label=$context->value($group['dimensions']);
+   if($group['reason']!==null)$flat['not_measured'][]=['grouped'=>true,'metric'=>$label,'reason'=>ReportComparison::reasonText($group['reason'],$lang)];
+   foreach($group['changes'] as $change){$change['grouped']=true;$change['metric']=$label.' · '.($metricText[$change['metric']]??$change['metric']);$change['unit']=$metricText[$change['unit']]??$change['unit'];if(is_string($change['currency']??null)){$change['unit'].=' '.$change['currency'];unset($change['currency']);}$flat['changes'][]=$change;}
+   foreach($group['not_measured'] as $missing)$flat['not_measured'][]=['grouped'=>true,'metric'=>$label.' · '.($metricText[$missing['metric']]??$missing['metric']),'reason'=>ReportComparison::reasonText($missing['reason'],$lang)];
   }
   foreach(['baseline','current'] as $side){$m=$comparison[$side];$flat['limitations'][]=$text[$side].': '.($m['id']??'—').' · '.$text['method'].': '.($m['method_version']??'—');$flat['limitations'][]=$text['period'].': '.$context->period($m['period']);$flat['limitations'][]=$text['context'].': '.$context->source($m['source_context']);}
   $flat['limitations'][]=$text['filters'].': '.$context->value($comparison['filters']);

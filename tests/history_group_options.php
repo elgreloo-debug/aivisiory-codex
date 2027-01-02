@@ -14,10 +14,13 @@ $options=['query','url','device','country','query,url','query,device','query,cou
 // Preserve periods in literal keys even when the measurement is unavailable.
 foreach (['ru','en','uk','ua'] as $lang) {
     $label='{"query":"version 2.1","url":"https://example.org/a.b"} :: CTR';
-    $row=['metric'=>$label,'reason'=>'NOT_MEASURED','unit'=>'ratio'];
-    foreach (['measurement','missing'] as $method) {
-        $line=AIVisiory\ServiceWorkbench\ComparisonPresentation::$method($row,$lang);
-        if (!str_starts_with($line,$label)) throw new RuntimeException('Changed literal dimension');
+    foreach ([$label, 'URL — https://example.org/a.b · CTR'] as $key) {
+        $row=['metric'=>$key,'reason'=>'NOT_MEASURED','unit'=>'ratio'];
+        if ($key!==$label) $row['grouped']=true;
+        foreach (['measurement','missing'] as $method) {
+            $line=AIVisiory\ServiceWorkbench\ComparisonPresentation::$method($row,$lang);
+            if (!str_starts_with($line,$key)) throw new RuntimeException('Changed literal dimension');
+        }
     }
 }
 $count=0;
@@ -43,7 +46,16 @@ foreach (['ru','en','uk','ua'] as $lang) {
             foreach (['HTML'=>$html,'PDF'=>$pdf] as $type=>$text) {
                 $normalized=preg_replace('/\s+/u','',$text);
                 foreach ($comparison['groups'] as $row) {
-                    $key=json_encode($row['dimensions'],JSON_THROW_ON_ERROR|JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES);
+                    $labels=match($lang){
+                        'ru'=>['Запрос','URL','Устройство','Страна','Канал'],
+                        'uk','ua'=>['Запит','URL','Пристрій','Країна','Канал'],
+                        default=>['Query','URL','Device','Country','Channel']
+                    };
+                    $names=array_combine(['query','url','device','country','channel'],$labels);
+                    $pieces=[];
+                    foreach($row['dimensions'] as $key=>$value)$pieces[]=$names[$key].' — '.$value;
+                    $key=implode(' · ',$pieces);
+                    if(str_contains($normalized,json_encode($row["dimensions"],JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES))) throw new RuntimeException("Raw dimensions in $type");
                     if (!str_contains($normalized,preg_replace('/\s+/u','',$key))) throw new RuntimeException("Lost $type group $service $lang $choice");
                 }
             }

@@ -15,17 +15,24 @@
  async function load(page=1){
   if(busy)return;busy=true;const origin=document.activeElement;
   const mayMoveFocus=()=>document.activeElement===origin||document.activeElement===document.body;
-  showMessage(t.loading);root.setAttribute('aria-busy','true');pdf.hidden=true;pdf.removeAttribute("href");root.replaceChildren();nav.replaceChildren();
+  showMessage(t.loading);root.setAttribute('aria-busy','true');pdf.hidden=true;pdf.removeAttribute("href");root.removeAttribute('aria-labelledby');root.removeAttribute('role');root.replaceChildren();nav.replaceChildren();
   const controls=[...form.querySelectorAll('input,select,button')];controls.forEach(n=>n.disabled=true);
   const request=new AbortController();
   const deadline=setTimeout(()=>request.abort(),15000);
   try{
    const p=new URLSearchParams(selection);p.set('comparison_page',String(page));
    const response=await fetch('/aivisiory/api/local-reports?'+p,{credentials:'same-origin',signal:request.signal});if(!response.ok)throw Error('REQUEST');const data=await response.json(),r=data.comparison,d=data.display,mt=c.metric_text||{};const metric=name=>{const split=name.lastIndexOf(' :: ');return split<0?name:name.slice(0,split+4)+(mt[name.slice(split+4)]||name.slice(split+4));};const unit=value=>{const parts=String(value).split(' ');return (mt[parts[0]]||parts[0])+parts.slice(1).map(p=>' '+p).join('');};
-   root.replaceChildren();add(root,'h4',(r.comparison_kind==='SCALAR_METRICS'?t.scalar_title:t.title)+' · '+r.baseline.id+' → '+r.current.id);add(root,'p',t.states[d.status]||d.status);
+   root.replaceChildren();
+   const title=add(root,'h4',(r.comparison_kind==='SCALAR_METRICS'?t.scalar_title:t.title)+' · '+r.baseline.id+' → '+r.current.id);
+   const state=add(root,'p',t.states[d.status]||d.status);
+   // Announce the summary at focus. The individual rows remain available in reading order.
+   title.id='dataset-comparison-heading';
+   state.id='dataset-comparison-state';
+   root.setAttribute('role','region');
+   root.setAttribute('aria-labelledby',title.id+' '+state.id);
    if(d.reason)add(root,'p',d.reason);
-   for(const row of d.changes||[])add(root,'p',metric(row.metric)+': '+String(row.before)+' → '+String(row.after)+' '+unit(row.unit)+(row.currency?' '+row.currency:''));
-   for(const row of d.not_measured||[])add(root,'p',metric(row.metric)+': '+row.reason);
+   for(const row of d.changes||[])add(root,'p',(row.grouped?row.metric:metric(row.metric))+': '+String(row.before)+' → '+String(row.after)+' '+unit(row.unit)+(row.currency?' '+row.currency:''));
+   for(const row of d.not_measured||[])add(root,'p',(row.grouped?row.metric:metric(row.metric))+': '+row.reason);
    for(const limit of d.limitations||[])add(root,'p',limit);
    add(nav,'span',t.page+' '+r.page+(r.total_pages?' / '+r.total_pages:'')+' · '+(r.comparison_kind==='SCALAR_METRICS'?t.scalar_items:t.groups)+': '+r.total_groups);
    for(const [label,target] of [[t.previous,r.page-1],[t.next,r.page+1]])if(target>=1&&target<=r.total_pages){const b=add(nav,'button',label);b.type='button';b.addEventListener('click',()=>load(target));}

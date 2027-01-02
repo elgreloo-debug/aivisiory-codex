@@ -7,9 +7,9 @@ require_once __DIR__.'/Text.php';
 final class ComparisonPresentation {
  private static function metric(array $row,string $lang):string{
   $key=(string)($row['metric']??'—');
-  // Grouped reports prefix the localized metric with JSON containing literal URLs and queries.
+  // Grouped metrics already have a localized label. Older exports used JSON prefixes.
   // Dot splitting is only for ordinary metric paths, never a dimension value.
-  if(str_starts_with($key,'{')) return $key;
+  if(($row['grouped']??false)===true||str_starts_with($key,'{')) return $key;
   return MetricText::name($key,MetricText::labels($lang));
  }
  public static function measurement(array $row,string $lang):string{

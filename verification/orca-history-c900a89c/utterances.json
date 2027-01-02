@@ -1,0 +1,60 @@
+{
+  "base": "c900a89c",
+  "scope": "Local Orca 48.1, Chromium 156.0.8078.79, Xvfb 1200x850, viewport 1024x680, MySQL 8.4.13, PHP 8.4.29, synthetic GA4 reports 1 and 2",
+  "keys": [
+    "Tab",
+    "Shift+Tab",
+    "Escape",
+    "h",
+    "Down",
+    "Down",
+    "Down",
+    "Down",
+    "Down"
+  ],
+  "before_example": "{\"url\":\"https://example.org/a\"}:: Сеансы: 20 → 20 шт.",
+  "after": {
+    "ru": {
+      "summary": "Сравнение разрезов сохранённых отчётов · 1 → 2 Частично сопоставимы",
+      "paragraphs": [
+        "URL — https://example.org/a · Сеансы: 20 → 20 шт.",
+        "URL — https://example.org/a · События конверсии: 0.3 → 2 шт.",
+        "URL — https://example.org/a · Выручка: 100 → 150 мин. ден. ед. USD",
+        "URL — https://example.org/a · Сеансы с конверсией: Метрика не измерена в одном из отчётов."
+      ]
+    },
+    "uk": {
+      "summary": "Порівняння розрізів збережених звітів · 1 → 2 Частково порівнювані",
+      "paragraphs": [
+        "URL — https://example.org/a · Сеанси: 20 → 20 шт.",
+        "URL — https://example.org/a · Події конверсії: 0.3 → 2 шт.",
+        "URL — https://example.org/a · Дохід: 100 → 150 мін. грош. од. USD",
+        "URL — https://example.org/a · Сеанси з конверсією: Метрику не виміряно в одному зі звітів."
+      ]
+    },
+    "en": {
+      "summary": "Compare saved report breakdowns · 1 → 2 Partially comparable",
+      "paragraphs": [
+        "URL — https://example.org/a · Sessions: 20 → 20 count",
+        "URL — https://example.org/a · Conversion events: 0.3 → 2 count",
+        "URL — https://example.org/a · Revenue: 100 → 150 minor currency units USD",
+        "URL — https://example.org/a · Converted sessions: The metric was not measured in one report."
+      ]
+    }
+  },
+  "exclusions": [
+    "audio pronunciation",
+    "PDF reader",
+    "VoiceOver",
+    "physical Safari",
+    "other reports"
+  ],
+  "sources": {
+    "src/ServiceWorkbench/ComparisonPresentation.php": "3c144748d7bc9eafb756ee2c77728c931012e93b49dd997aafb04fe7885a8f45",
+    "src/ServiceWorkbench/DatasetComparisonStore.php": "4fa652c85514a309560513359da207a9f5df81ccd478abeec32e55e3c9381d42",
+    "public/assets/js/dataset-comparison.js": "ee34edefeb7cc1c9415c9d059718953a28bffb972c6ca1a889aa2e1e8c786032",
+    "tests/integration/history_links.php": "242e23a068757286c1f8d86ec8c3f6c977913047a02c39c0073e6fe7f138996b",
+    "tests/integration/history_links.py": "c12262cb5c91fde35e94c3512c4f993a9adfedc5199938cd0c69e596ee5963d7",
+    "tests/history_group_options.php": "a0e7fe11199e04a9875cd5483c6d44dd2fa28d685741e6f7d84e55233c4e9d82"
+  }
+}

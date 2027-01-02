@@ -90,11 +90,17 @@ with subprocess.Popen([os.environ['PHP_BIN'],'-d','display_errors=stderr','tests
                                   'GoogleSearchConsole' if mode=='query' else 'GoogleAnalytics4'):
                         assert token in text and token in screen,(lang,mode,token)
                     # Verify every displayed change, reason, unit, source and limitation against its download.
+                    prefix={'url':'URL','query':{'ru':'Запрос','ua':'Запит','en':'Query'}[lang],
+                            'channel':{'ru':'Канал','ua':'Канал','en':'Channel'}[lang]}[mode]+' — '
+                    assert block.get_attribute('role')=='region'
+                    assert block.get_attribute('aria-labelledby')=='dataset-comparison-heading dataset-comparison-state'
+                    assert '{"' not in screen and '{"' not in text
                     paragraphs=block.locator('p').all_inner_texts()
+                    assert any(line.startswith(prefix) for line in paragraphs)
                     assert len(paragraphs)>=12,(lang,mode,len(paragraphs))
                     for paragraph in paragraphs:
                         # PDF separates a metric from the numeric pair with a middle dot.
-                        if " :: " in paragraph and " → " in paragraph:
+                        if paragraph.startswith(prefix) and " → " in paragraph:
                             paragraph=" · ".join(paragraph.rsplit(": ",1))
                         assert ''.join(paragraph.split()) in text,(lang,mode,paragraph)
                     links[link]=text
