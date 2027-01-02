@@ -1,0 +1,64 @@
+name: Cabinet tables and languages
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  cabinet:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: local_only_test
+          MYSQL_DATABASE: aivisiory_integration_test
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -uroot -plocal_only_test"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=10
+    steps:
+      - uses: actions/checkout@v6
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          coverage: none
+          ini-values: opcache.jit=off, opcache.jit_buffer_size=0
+          extensions: pdo_mysql, mbstring, dom, curl
+      - name: Verify saved search, page boundaries, language and keyboard access
+        env:
+          AIVISIORY_ENV: test
+          AIVISIORY_DISPOSABLE_DB: 'YES'
+          AIVISIORY_DSN: 'mysql:host=127.0.0.1;port=3306;dbname=aivisiory_integration_test;charset=utf8mb4'
+          AIVISIORY_DB_USER: root
+          AIVISIORY_DB_PASSWORD: local_only_test
+        run: |
+          set -eu
+          php scripts/migrate.php --apply > "$RUNNER_TEMP/migrations.log"
+          php tests/cabinet_outcomes.php
+          php tests/service_page_copy_20261228.php
+          php tests/catalog_locale_integrity.php
+          php tests/content_error_translations_20261115.php
+          node tests/service_page_copy_ui_20261228.cjs
+          python3 -m venv "$RUNNER_TEMP/browser"
+          "$RUNNER_TEMP/browser/bin/pip" install -q playwright==1.56.0
+          export AIVISIORY_RATE_SECRET="$(php -r 'echo bin2hex(random_bytes(32));')"
+          export CHROME_BIN="$(command -v google-chrome)" PUBLIC_TEST_PORT=8193 UI_ENGINE=chromium
+          export AIVISIORY_GOOGLE_REPORTS_CLIENT_ID=123-ci.apps.googleusercontent.com AIVISIORY_SERP_REPORTS=1
+          export AIVISIORY_PUBLIC_URL=http://127.0.0.1:8193/aivisiory
+          export PHP_BIN="$RUNNER_TEMP/php-cabinet"
+          sessions=$(mktemp -d)
+          printf '#!/bin/bash\nexec php -d session.save_path="%s" "$@"\n' "$sessions" > "$PHP_BIN"
+          chmod 700 "$PHP_BIN"
+          "$PHP_BIN" -d opcache.enable_cli=0 -S "127.0.0.1:$PUBLIC_TEST_PORT" -t public scripts/dev_router.php > "$RUNNER_TEMP/cabinet.log" 2>&1 &
+          server=$!
+          trap 'kill "$server" || true' EXIT
+          timeout 360s "$RUNNER_TEMP/browser/bin/python" -B tests/integration/cabinet_mutation.py
+          timeout 360s "$RUNNER_TEMP/browser/bin/python" -B tests/integration/cabinet_language.py
+          if grep -Ei '(Warning|Notice|Fatal error|Deprecated|Parse error):' "$RUNNER_TEMP/cabinet.log"  > "$RUNNER_TEMP/diagnostics"; then
+            sed -E 's/[A-Za-z0-9_-]{28,}/[redacted]/g' "$RUNNER_TEMP/diagnostics" | sort -u | head -5
+            exit 1
+          fi

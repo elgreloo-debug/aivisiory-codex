@@ -2317,6 +2317,8 @@
  let evidenceGeneration=0;
  function showEvidence(){
   const section=el('traffic-evidence');
+  const saved=el('saved-search');
+  if(saved)saved.hidden=!!url||!cfg.project;
   section.replaceChildren();
   const generation=++evidenceGeneration;
   section.hidden=!cfg.project;
@@ -2361,11 +2363,6 @@
     more.hidden=visible>=rows.length;
    }
    render();
-  }
-  if(!url&&cfg.searchHistory?.length){
-   add(section,'h3',tr('Saved Google Top 10 · US, desktop','Сохранённый топ-10 Google · США, компьютер','Збережений топ-10 Google · США, комп’ютер'));
-   draw(section,[query,position,'UTC',tr('Related searches','Связанные запросы','Пов’язані запити')],
-    cfg.searchHistory.map(r=>[r.keyword,r.position??'—',r.at,r.related.join(', ')]));
   }
   const label=add(section,'label',tr('Local DataForSEO JSON · up to 5 MB','Загрузить JSON DataForSEO · до 5 МБ','Завантажити JSON DataForSEO · до 5 МБ'));
   const file=add(label,'input');file.type='file';file.accept='.json,application/json';

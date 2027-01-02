@@ -115,10 +115,13 @@ try {
         $choices=ProjectReports::choices($db,$tenant,$project,$user);
         $config=compact('client','host','project','lang','csrf','page','url','choices');
         if (!isset($_GET['check']) && getenv('AIVISIORY_SERP_REPORTS')==='1') {
-            require_once __DIR__.'/../Research/GoogleSerp.php';
-            $config['searchHistory']=array_map(static fn($row)=>[
-                'keyword'=>$row['keyword'],'at'=>$row['at'],'position'=>$row['position'],'related'=>$row['related']
-            ],\AIVisiory\Research\GoogleSerp::history($db,$tenant,$user,$project,$host));
+            require_once __DIR__.'/SavedSearchTable.php';
+            $savedSearch=AIVisiory\Google\SavedSearchTable::render($db,$tenant,$user,$project,$host,$lang,$_GET);
+            if (($_GET['serp_fragment']??null)==='1') {
+                header('Content-Type: text/html; charset=utf-8');
+                echo $savedSearch;
+                exit;
+            }
         }
         if (isset($_GET['check'])) {
             Security::requireCsrf($_SERVER['HTTP_X_REPORT_SESSION']??null);
@@ -204,6 +207,7 @@ $t=WorkspaceText::get($lang);
 <p><?=$e(match($lang){"ru"=>"Выберите проект или страницу выше. В отчёте GA4 откройте источник или кампанию, в Search Console — поисковые запросы.","uk"=>"Виберіть проєкт або сторінку вище. У звіті GA4 відкрийте джерело чи кампанію, у Search Console — пошукові запити.",default=>"Choose a project or page above. Open sources or campaigns in GA4 and queries in Search Console."})?></p>
 <div class="sources"><section class="panel" id="ga4"><h2>Google Analytics 4</h2></section>
 <section class="panel" id="gsc"><h2>Google Search Console</h2></section></div>
+<?php if(isset($savedSearch)):?><section class="panel" id="saved-search" <?=$url?'hidden':''?>><?=$savedSearch?></section><?php endif;?>
 <section class="panel" id="traffic-evidence" hidden></section>
 <section class="panel" id="merchant"><h2>Google Merchant Center</h2></section>
 <div id="google-speed">
