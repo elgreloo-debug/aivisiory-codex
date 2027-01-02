@@ -1,4 +1,4 @@
-# План работ · 86 открытых критериев
+# План работ · 51 открытых критериев
 
 См. [все 45 задач по порядку](LAUNCH_PRIORITY_PLAN_RU.md) и [статус каждой функции](LAUNCH_REPORT_RU.md). Здесь собраны только незакрытые критерии. У нескольких критериев может быть одно исправление. Например, [проверка PDF](PDF_RELEASE_RU.md) общая для 35 сервисов. Внешние и ручные проверки не задерживают локальную разработку.
 
@@ -6,7 +6,7 @@
 
 | Приоритет | Очередь | Направление | Критериев |
 |---|---|---|---:|
-| P0 | 1 | №32 — сервисы | 70 |
+| P0 | 1 | №32 — сервисы | 35 |
 | P0 | 2 | №33 — факторы | 3 |
 | P0 | 7 | №27,42 — backup/restore | 1 |
 | P0 | 8 | №41 — production подготовка | 1 |
@@ -23,75 +23,40 @@
 
 | ID | Объект | Тип работы | Что проверить |
 |---|---|---|---|
-| `service:action_plan:browser_all_locales` | План рекомендаций | MANUAL_REQUIRED | Все режимы и состояния в целевых браузерах, EN/RU/UA |
 | `service:action_plan:accessibility_and_pdfua` | План рекомендаций | MANUAL_REQUIRED | Доступность интерфейса и общая проверка экспорта |
-| `service:ai_mentions:browser_all_locales` | Мониторинг AI-упоминаний | MANUAL_REQUIRED | Все режимы и состояния в целевых браузерах, EN/RU/UA |
 | `service:ai_mentions:accessibility_and_pdfua` | Мониторинг AI-упоминаний | MANUAL_REQUIRED | Доступность интерфейса и общая проверка экспорта |
-| `service:ai_page_analysis:browser_all_locales` | AI-анализ страницы | MANUAL_REQUIRED | Все режимы и состояния в целевых браузерах, EN/RU/UA |
 | `service:ai_page_analysis:accessibility_and_pdfua` | AI-анализ страницы | MANUAL_REQUIRED | Доступность интерфейса и общая проверка экспорта |
-| `service:backlinks:browser_all_locales` | Backlinks | MANUAL_REQUIRED | Все режимы и состояния в целевых браузерах, EN/RU/UA |
 | `service:backlinks:accessibility_and_pdfua` | Backlinks | MANUAL_REQUIRED | Доступность интерфейса и общая проверка экспорта |
-| `service:broken_links:browser_all_locales` | Битые ссылки и редиректы | MANUAL_REQUIRED | Все режимы и состояния в целевых браузерах, EN/RU/UA |
 | `service:broken_links:accessibility_and_pdfua` | Битые ссылки и редиректы | MANUAL_REQUIRED | Доступность интерфейса и общая проверка экспорта |
-| `service:competitor_analysis:browser_all_locales` | Анализ конкурентов | MANUAL_REQUIRED | Все режимы и состояния в целевых браузерах, EN/RU/UA |
 | `service:competitor_analysis:accessibility_and_pdfua` | Анализ конкурентов | MANUAL_REQUIRED | Доступность интерфейса и общая проверка экспорта |
-| `service:content:browser_all_locales` | Анализ контента | MANUAL_REQUIRED | Все режимы и состояния в целевых браузерах, EN/RU/UA |
 | `service:content:accessibility_and_pdfua` | Анализ контента | MANUAL_REQUIRED | Доступность интерфейса и общая проверка экспорта |
-| `service:content_gaps:browser_all_locales` | Контентные пробелы | MANUAL_REQUIRED | Все режимы и состояния в целевых браузерах, EN/RU/UA |
 | `service:content_gaps:accessibility_and_pdfua` | Контентные пробелы | MANUAL_REQUIRED | Доступность интерфейса и общая проверка экспорта |
-| `service:conversion_opportunities:browser_all_locales` | Трафик без результата | MANUAL_REQUIRED | Все режимы и состояния в целевых браузерах, EN/RU/UA |
 | `service:conversion_opportunities:accessibility_and_pdfua` | Трафик без результата | MANUAL_REQUIRED | Доступность интерфейса и общая проверка экспорта |
-| `service:ctr_opportunities:browser_all_locales` | Возможности CTR | MANUAL_REQUIRED | Все режимы и состояния в целевых браузерах, EN/RU/UA |
 | `service:ctr_opportunities:accessibility_and_pdfua` | Возможности CTR | MANUAL_REQUIRED | Доступность интерфейса и общая проверка экспорта |
-| `service:decline_detection:browser_all_locales` | Обнаружение падений | MANUAL_REQUIRED | Все режимы и состояния в целевых браузерах, EN/RU/UA |
 | `service:decline_detection:accessibility_and_pdfua` | Обнаружение падений | MANUAL_REQUIRED | Доступность интерфейса и общая проверка экспорта |
-| `service:fix_verification:browser_all_locales` | Проверка исправлений | MANUAL_REQUIRED | Все режимы и состояния в целевых браузерах, EN/RU/UA |
 | `service:fix_verification:accessibility_and_pdfua` | Проверка исправлений | MANUAL_REQUIRED | Доступность интерфейса и общая проверка экспорта |
-| `service:ga4:browser_all_locales` | Google Analytics 4 | MANUAL_REQUIRED | Все режимы и состояния в целевых браузерах, EN/RU/UA |
 | `service:ga4:accessibility_and_pdfua` | Google Analytics 4 | MANUAL_REQUIRED | Доступность интерфейса и общая проверка экспорта |
-| `service:geo_readiness:browser_all_locales` | AI Visibility / GEO | MANUAL_REQUIRED | Все режимы и состояния в целевых браузерах, EN/RU/UA |
 | `service:geo_readiness:accessibility_and_pdfua` | AI Visibility / GEO | MANUAL_REQUIRED | Доступность интерфейса и общая проверка экспорта |
-| `service:growth_opportunities:browser_all_locales` | Новые возможности роста | MANUAL_REQUIRED | Все режимы и состояния в целевых браузерах, EN/RU/UA |
 | `service:growth_opportunities:accessibility_and_pdfua` | Новые возможности роста | MANUAL_REQUIRED | Доступность интерфейса и общая проверка экспорта |
-| `service:gsc:browser_all_locales` | Google Search Console | MANUAL_REQUIRED | Все режимы и состояния в целевых браузерах, EN/RU/UA |
 | `service:gsc:accessibility_and_pdfua` | Google Search Console | MANUAL_REQUIRED | Доступность интерфейса и общая проверка экспорта |
-| `service:gsc_queries:browser_all_locales` | Текущие запросы Google | MANUAL_REQUIRED | Все режимы и состояния в целевых браузерах, EN/RU/UA |
 | `service:gsc_queries:accessibility_and_pdfua` | Текущие запросы Google | MANUAL_REQUIRED | Доступность интерфейса и общая проверка экспорта |
-| `service:history:browser_all_locales` | История анализов | MANUAL_REQUIRED | Все режимы и состояния в целевых браузерах, EN/RU/UA |
 | `service:history:accessibility_and_pdfua` | История анализов | MANUAL_REQUIRED | Доступность интерфейса и общая проверка экспорта |
-| `service:images:browser_all_locales` | Изображения | MANUAL_REQUIRED | Все режимы и состояния в целевых браузерах, EN/RU/UA |
 | `service:images:accessibility_and_pdfua` | Изображения | MANUAL_REQUIRED | Доступность интерфейса и общая проверка экспорта |
-| `service:indexability:browser_all_locales` | Индексируемость | MANUAL_REQUIRED | Все режимы и состояния в целевых браузерах, EN/RU/UA |
 | `service:indexability:accessibility_and_pdfua` | Индексируемость | MANUAL_REQUIRED | Доступность интерфейса и общая проверка экспорта |
-| `service:internal_links:browser_all_locales` | Внутренние ссылки | MANUAL_REQUIRED | Все режимы и состояния в целевых браузерах, EN/RU/UA |
 | `service:internal_links:accessibility_and_pdfua` | Внутренние ссылки | MANUAL_REQUIRED | Доступность интерфейса и общая проверка экспорта |
-| `service:keyword_recommendations:browser_all_locales` | Рекомендации по ключевым словам | MANUAL_REQUIRED | Все режимы и состояния в целевых браузерах, EN/RU/UA |
 | `service:keyword_recommendations:accessibility_and_pdfua` | Рекомендации по ключевым словам | MANUAL_REQUIRED | Доступность интерфейса и общая проверка экспорта |
-| `service:metadata:browser_all_locales` | Мета-теги и сниппеты | MANUAL_REQUIRED | Все режимы и состояния в целевых браузерах, EN/RU/UA |
 | `service:metadata:accessibility_and_pdfua` | Мета-теги и сниппеты | MANUAL_REQUIRED | Доступность интерфейса и общая проверка экспорта |
-| `service:mobile:browser_all_locales` | Мобильная оптимизация | MANUAL_REQUIRED | Все режимы и состояния в целевых браузерах, EN/RU/UA |
 | `service:mobile:accessibility_and_pdfua` | Мобильная оптимизация | MANUAL_REQUIRED | Доступность интерфейса и общая проверка экспорта |
-| `service:monitoring:browser_all_locales` | Мониторинг и уведомления | MANUAL_REQUIRED | Все режимы и состояния в целевых браузерах, EN/RU/UA |
 | `service:monitoring:accessibility_and_pdfua` | Мониторинг и уведомления | MANUAL_REQUIRED | Доступность интерфейса и общая проверка экспорта |
-| `service:page_seo:browser_all_locales` | SEO-анализ страницы | MANUAL_REQUIRED | Все режимы и состояния в целевых браузерах, EN/RU/UA |
 | `service:page_seo:accessibility_and_pdfua` | SEO-анализ страницы | MANUAL_REQUIRED | Доступность интерфейса и общая проверка экспорта |
-| `service:pagespeed:browser_all_locales` | PageSpeed / CWV | MANUAL_REQUIRED | Все режимы и состояния в целевых браузерах, EN/RU/UA |
 | `service:pagespeed:accessibility_and_pdfua` | PageSpeed / CWV | MANUAL_REQUIRED | Доступность интерфейса и общая проверка экспорта |
-| `service:post_fix_impact:browser_all_locales` | Результаты оптимизации | MANUAL_REQUIRED | Все режимы и состояния в целевых браузерах, EN/RU/UA |
 | `service:post_fix_impact:accessibility_and_pdfua` | Результаты оптимизации | MANUAL_REQUIRED | Доступность интерфейса и общая проверка экспорта |
-| `service:rank_tracking:browser_all_locales` | Проверка позиций | MANUAL_REQUIRED | Все режимы и состояния в целевых браузерах, EN/RU/UA |
 | `service:rank_tracking:accessibility_and_pdfua` | Проверка позиций | MANUAL_REQUIRED | Доступность интерфейса и общая проверка экспорта |
-| `service:ranking_opportunities:browser_all_locales` | Возможности позиций | MANUAL_REQUIRED | Все режимы и состояния в целевых браузерах, EN/RU/UA |
 | `service:ranking_opportunities:accessibility_and_pdfua` | Возможности позиций | MANUAL_REQUIRED | Доступность интерфейса и общая проверка экспорта |
-| `service:reports:browser_all_locales` | Отчёты и PDF | MANUAL_REQUIRED | Все режимы и состояния в целевых браузерах, EN/RU/UA |
 | `service:reports:accessibility_and_pdfua` | Отчёты и PDF | MANUAL_REQUIRED | Доступность интерфейса и общая проверка экспорта |
-| `service:robots_sitemap:browser_all_locales` | Robots и Sitemap | MANUAL_REQUIRED | Все режимы и состояния в целевых браузерах, EN/RU/UA |
 | `service:robots_sitemap:accessibility_and_pdfua` | Robots и Sitemap | MANUAL_REQUIRED | Доступность интерфейса и общая проверка экспорта |
-| `service:schema:browser_all_locales` | Schema.org | MANUAL_REQUIRED | Все режимы и состояния в целевых браузерах, EN/RU/UA |
 | `service:schema:accessibility_and_pdfua` | Schema.org | MANUAL_REQUIRED | Доступность интерфейса и общая проверка экспорта |
-| `service:search_intent:browser_all_locales` | Поисковое намерение | MANUAL_REQUIRED | Все режимы и состояния в целевых браузерах, EN/RU/UA |
 | `service:search_intent:accessibility_and_pdfua` | Поисковое намерение | MANUAL_REQUIRED | Доступность интерфейса и общая проверка экспорта |
-| `service:technical_seo:browser_all_locales` | Технический SEO | MANUAL_REQUIRED | Все режимы и состояния в целевых браузерах, EN/RU/UA |
 | `service:technical_seo:accessibility_and_pdfua` | Технический SEO | MANUAL_REQUIRED | Доступность интерфейса и общая проверка экспорта |
 
 ## P0 · 2 · Данные магазина

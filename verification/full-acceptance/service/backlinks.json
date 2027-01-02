@@ -195,7 +195,8 @@
         "verification/rechecks/b15e177746ebb36005f00971848798d927147942.json": "f8a1e5142d6cd10702426353a745f2c8f5bc4f623d195ee1f98c72c99fa889a3",
         "verification/rechecks/1492aef8b4038ddf943dce08117d75512e724dde.json": "7198b28bb2a8d8447cd52cc8ffbf6070795cca4bf1d2ebd815334c429530f235",
         "verification/rechecks/689d27557e8708be03f2cf8ce5c5aa8264a7bf1b.json": "50a1428fbbc8358e7b040674d0da25e8dc7d9aeaf1817f361377dd2d6df77829",
-        "verification/rechecks/efb0c45523579575b39840cf695fb775fb971e16.json": "9a553ad9d8185a92c49dbb47ef3ea8a3a6dd68ffb42f9b2ebbf1fa71f421c77d"
+        "verification/rechecks/efb0c45523579575b39840cf695fb775fb971e16.json": "9a553ad9d8185a92c49dbb47ef3ea8a3a6dd68ffb42f9b2ebbf1fa71f421c77d",
+        "verification/service-browser-20270102/review.json": "4dbf1d5cafdb886242e85f8bb3145f4c27d494cf29c72730db43433cf8259682"
     },
     "gates": {
         "invalid_empty_boundary": {
@@ -237,6 +238,10 @@
             "status": "PASS",
             "evidence": "verification/rechecks/efb0c45523579575b39840cf695fb775fb971e16.json",
             "recheck_group": "verification/p0-20261218/review.json"
+        },
+        "browser_all_locales": {
+            "status": "PASS",
+            "evidence": "verification/service-browser-20270102/review.json"
         }
     }
 }

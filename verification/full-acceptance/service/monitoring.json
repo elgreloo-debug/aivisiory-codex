@@ -129,7 +129,8 @@
         "verification/rechecks/14f31de39a756bc2d47308da1fee03bc44168be6.json": "774f73f183ef23fb2f430746c47c7c155e74be82bb3e60ec87941ecc15276b79",
         "verification/rechecks/158494c26ab0ed709eac7e9e3ed25f317a54f496.json": "92fc6209f1a1c9031f0190f6bef7c50753861d9810e93f75e7abeefc1779f1b0",
         "verification/rechecks/1492aef8b4038ddf943dce08117d75512e724dde.json": "7198b28bb2a8d8447cd52cc8ffbf6070795cca4bf1d2ebd815334c429530f235",
-        "verification/rechecks/efb0c45523579575b39840cf695fb775fb971e16.json": "9a553ad9d8185a92c49dbb47ef3ea8a3a6dd68ffb42f9b2ebbf1fa71f421c77d"
+        "verification/rechecks/efb0c45523579575b39840cf695fb775fb971e16.json": "9a553ad9d8185a92c49dbb47ef3ea8a3a6dd68ffb42f9b2ebbf1fa71f421c77d",
+        "verification/service-browser-20270102/review.json": "4dbf1d5cafdb886242e85f8bb3145f4c27d494cf29c72730db43433cf8259682"
     },
     "gates": {
         "persistence_and_access": {
@@ -171,6 +172,10 @@
             "status": "PASS",
             "evidence": "verification/rechecks/efb0c45523579575b39840cf695fb775fb971e16.json",
             "recheck_group": "verification/tri-20261218/acceptance.md"
+        },
+        "browser_all_locales": {
+            "status": "PASS",
+            "evidence": "verification/service-browser-20270102/review.json"
         }
     }
 }

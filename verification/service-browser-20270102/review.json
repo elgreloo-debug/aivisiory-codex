@@ -1,0 +1,68 @@
+{
+    "id": "service-browser-locales-20270102",
+    "status": "PASS",
+    "reviewer": "Codex · браузерная приёмка 35 сервисов",
+    "product_source_sha": "efb0c45523579575b39840cf695fb775fb971e16",
+    "current_test_sha": "bcc17b809f071d3ff4311cf54429a62ec7385f78",
+    "source_equivalence": {
+        "verified": true,
+        "scope": "all source dependencies listed by the 35 service acceptance records",
+        "changed_dependencies": 0,
+        "details": "Between product SHA efb0c455 and test SHA bcc17b80, no service acceptance source dependency changed. Changes in the interval are acceptance records, documentation, test harness and workflow files."
+    },
+    "coverage": {
+        "services": 35,
+        "locales": ["en", "ru", "uk"],
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "saved_reports": {
+            "run_id": 53328503151,
+            "run_url": "https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/53328503151",
+            "head_sha": "8f98e334edccd48d53c944b39e37491eb8816979",
+            "states": ["demo", "empty"],
+            "viewports": ["360x800 mobile", "1366x768 desktop"],
+            "checks": ["35 saved reports", "project binding", "title", "page/permalink/PDF/CSV links", "axe on #service-content", "horizontal overflow"]
+        },
+        "repeat_analysis": {
+            "run_id": 53328503151,
+            "run_url": "https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/53328503151",
+            "head_sha": "8f98e334edccd48d53c944b39e37491eb8816979",
+            "checks": ["repeat analysis", "previous report preservation", "per-service report routing"]
+        },
+        "locale_navigation": {
+            "run_id": 53331847295,
+            "run_url": "https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/53331847295",
+            "head_sha": "bcc17b809f071d3ff4311cf54429a62ec7385f78",
+            "result": "success",
+            "checks_per_engine": "all 35 reports switched EN → RU → UK → EN with project, report and export URLs preserved"
+        }
+    },
+    "workflow_jobs": {
+        "saved_reports_and_repeat": {
+            "run_id": 53328503151,
+            "conclusion": "success for repeat-analysis and saved-report steps in Chromium, Firefox and WebKit",
+            "note": "The earlier WebKit locale step failed before its navigation-cancellation fix; it is not used as locale evidence."
+        },
+        "locale_navigation_current": {
+            "run_id": 53331847295,
+            "conclusion": "success",
+            "jobs": {
+                "webkit": {
+                    "id": 165163993235,
+                    "url": "https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/53331847295/job/165163993235"
+                },
+                "firefox": {
+                    "id": 165163993474,
+                    "url": "https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/53331847295/job/165163993474"
+                },
+                "chromium": {
+                    "id": 165163993593,
+                    "url": "https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/53331847295/job/165163993593"
+                }
+            }
+        }
+    },
+    "limitations": [
+        "This evidence closes only browser_all_locales for the 35 service records.",
+        "It does not certify screen-reader behavior or PDF/UA conformance. Those remain in accessibility_and_pdfua."
+    ]
+}
