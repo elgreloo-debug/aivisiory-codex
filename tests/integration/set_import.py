@@ -66,6 +66,56 @@ def exercise(page,lang,project):
     assert fields.first.input_value()=='old','File changed retry payload'
     assert page.locator('#set-message').get_attribute('role')=='alert'
     print('PASS',engine,lang,'interrupted submit',flush=True)
+    page.unroute('**/api/local-reports')
+    ids=page.locator('button.select-url[data-url-id]').evaluate_all('els=>[...new Set(els.map(el=>Number(el.dataset.urlId)))]')
+    assert len(ids)==2
+    pages=[dict(url_id=i,html=f'<main>Детали {i} · Запчастини · {lang}</main>') for i in ids]
+    upload(page,'source.json',json.dumps({'pages':pages}))
+    expect(fields.first).to_have_value(pages[0]['html'])
+    api=base+'/aivisiory/api/local-reports'
+    def count():
+        response=page.request.get(api+f'?project_id={project}&report_kind=page_set')
+        assert response.ok
+        return response.json()['total']
+    initial=count()
+    results=[]
+    def intercept(route):
+        if route.request.method!='POST':
+            route.fallback()
+            return
+        reply=route.fetch(max_redirects=0)
+        assert reply.status in (200,201),reply.status
+        data=reply.json()
+        assert data['billing_status']=='NOT_BILLABLE' and data['charged_cents']==0
+        results.append((reply.status,data['report_id'],data['replayed']))
+        if len(results)==1:
+            route.abort()
+        else:
+            route.fulfill(response=reply)
+        reply.dispose()
+    page.route('**/api/local-reports',intercept)
+    run=page.locator('#set-run')
+    with page.expect_event('requestfailed',predicate=lambda r:r.method=='POST' and r.url==api):
+        run.click()
+    expect(run).to_be_enabled()
+    assert len(results)==1 and count()==initial+1
+    rid=results[0][1]
+    assert results[0]==(201,rid,False)
+    assert fields.evaluate_all('els=>els.map(el=>el.value)')==[p['html'] for p in pages]
+    print('PASS',engine,lang,'lost response after commit',flush=True)
+    for step in (2,3):
+        with page.expect_response(lambda r:r.request.method=='POST' and r.url==api):
+            run.click()
+        expect(run).to_be_enabled()
+        assert len(results)==step
+        if step==2:
+            assert results[-1]==(200,rid,True) and count()==initial+1
+            print('PASS',engine,lang,'retried without duplicate',flush=True)
+        else:
+            assert results[-1][0]==201 and results[-1][1]!=rid and not results[-1][2]
+            assert count()==initial+2
+            print('PASS',engine,lang,'new analysis',flush=True)
+        assert page.locator('#set-permalink').get_attribute('href').endswith('set_report_id='+str(results[-1][1]))
 
 
 with sync_playwright() as pw, subprocess.Popen([os.environ['PHP_BIN'],'-d','display_errors=stderr','tests/integration/catalog_saved.php','switch'],stdin=subprocess.PIPE,stdout=subprocess.PIPE,text=True) as proc:

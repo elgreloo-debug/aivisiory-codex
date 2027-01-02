@@ -229,6 +229,16 @@
   const main=root.closest('main');
   if(main && selector?.form && selector.closest('main')===main){
     const form=selector.form;
+    // A CSV/JSON import fills textareas without dispatching input events.
+    // Inspect the live rows even when their comparison panel is collapsed.
+    document.addEventListener('aiv:before-project-switch',event=>{
+      const comparison=$('page-set-form');
+      if(!comparison)return;
+      if($('set-run')?.getAttribute('aria-busy')==='true' ||
+         [...comparison.querySelectorAll('#page-set-inputs textarea')].some(field=>field.value.trim())){
+        event.preventDefault();
+      }
+    });
     const notice=document.createElement('p');
     notice.id='project-switch-status';
     notice.setAttribute('role','status');
