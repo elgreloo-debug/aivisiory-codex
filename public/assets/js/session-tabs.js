@@ -45,13 +45,20 @@
  }
 })();
 
-// Recovery is opt-in. Only a manual JSON draft can be carried across sign-in.
+// Manual JSON requires opt-in. Ordinary sign-in may carry the current report ID and list filters.
 // The key remains in the authorized PHP session, never in Web Storage or the URL.
 (()=>{
  const script=document.currentScript,slot='aivisiory:manual-draft:v1';
  const signIn=script.dataset.signin==='1',key=script.dataset.draftKey,restore=script.dataset.restoreKey;
  script.removeAttribute('data-draft-key');script.removeAttribute('data-restore-key');
- let saved;
+ const viewSlot='aivisiory:workspace-view:v1';
+ const filterSlot=viewSlot+':filters';
+ let saved,viewPacket;
+ try{
+  viewPacket=sessionStorage.getItem(signIn?viewSlot:filterSlot);
+  sessionStorage.removeItem(filterSlot);
+  if(signIn)sessionStorage.removeItem(viewSlot);
+ }catch(_){}
  if(signIn){
   try{saved=sessionStorage.getItem(slot);sessionStorage.removeItem(slot);}catch(_){}
  }
@@ -75,29 +82,121 @@
  function update(){button.hidden=!eligible();if(!button.hidden)link.after(button);}
  new MutationObserver(update).observe(link,{attributes:true,attributeFilter:['hidden']});
  by('service-form').addEventListener('input',update);
- link.addEventListener('click',()=>{try{sessionStorage.removeItem(slot);}catch(_){}});
+ function gcm(iv,purpose){
+  // Leave pre-existing manual drafts readable across a release. A view and
+  // its follow-up filters are valid only at their respective recovery steps.
+  return purpose?{name:'AES-GCM',iv,additionalData:new TextEncoder().encode(purpose)}:{name:'AES-GCM',iv};
+ }
+ async function seal(draft,purpose){
+   const iv=crypto.getRandomValues(new Uint8Array(12));
+   const cipher=new Uint8Array(await crypto.subtle.encrypt(gcm(iv,purpose),await importKey(key,'encrypt'),
+    new TextEncoder().encode(JSON.stringify(draft))));
+   let binary='';
+   for(let i=0;i<cipher.length;i+=8192)binary+=String.fromCharCode(...cipher.subarray(i,i+8192));
+   return JSON.stringify({iv:Array.from(iv),cipher:btoa(binary)});
+ }
+ async function unseal(saved,secret,purpose){
+   const packet=JSON.parse(saved);
+   const plain=await crypto.subtle.decrypt(gcm(new Uint8Array(packet.iv),purpose),
+    await importKey(secret,'decrypt'),decode(packet.cipher));
+   return JSON.parse(new TextDecoder().decode(plain));
+ }
+ // Only the current tab can resume a report. Keep the query and filters out of
+ // the sign-in URL, and never carry report data or a caller-provided redirect.
+ const reportKeys=['service_report_id','report_id','network_report_id','set_report_id','url_id'];
+ const formIds=['url-filter','report-filter','network-filter','set-filter','service-filter'];
+ const fields=['q','sort','state','service'];
+ const project=()=>new URL(location.href).searchParams.get('project_id');
+ function view(){
+  const params=new URL(location.href).searchParams;
+  const id=reportKeys.find(k=>/^[1-9]\d{0,17}$/.test(params.get(k)));
+  const filters={};
+  for(const formId of formIds){
+   const form=by(formId);
+   if(!form)continue;
+   for(const name of fields){
+    const el=form.elements.namedItem(name);
+    if(!el||el.disabled)continue;
+    if(el.value===(el.tagName==='SELECT'?el.options[0]?.value:''))continue;
+    (filters[formId]??={})[name]=el.value;
+   }
+  }
+  return {project:project(),id,value:id?params.get(id):null,filters,expires:Date.now()+600000};
+ }
+ function applyFilters(filters){
+  for(const formId of formIds){
+   const form=by(formId);
+   if(!form||!filters[formId])continue;
+   let changed=false;
+   for(const name of fields){
+    const el=form.elements.namedItem(name),value=filters[formId][name];
+    if(!el||el.disabled||typeof value!=='string'||el.value===value)continue;
+    if(el.tagName==='SELECT'&&!Array.from(el.options).some(o=>o.value===value))continue;
+    el.value=value;changed=true;
+   }
+   // Trigger only the list's own read handler. Never perform a native submit.
+   if(changed)form.dispatchEvent(new Event('submit',{bubbles:true,cancelable:true}));
+  }
+ }
+ let leaving=false;
+ window.addEventListener('pageshow',()=>{leaving=false;});
+ link.addEventListener('click',async event=>{
+  if(event.defaultPrevented||event.button||event.ctrlKey||event.shiftKey||event.altKey||event.metaKey)return;
+  if(leaving){event.preventDefault();return;}
+  try{sessionStorage.removeItem(slot);sessionStorage.removeItem(viewSlot);}catch(_){return;}
+  const state=view();
+  if(!state.project||(!state.id&&!Object.keys(state.filters).length))return;
+  event.preventDefault();
+  leaving=true;
+  try{sessionStorage.setItem(viewSlot,await seal(state,viewSlot));}catch(_){/* Plain scoped sign-in still works. */}
+  location.assign(link.href);
+ });
+ // Hold background requests while the return destination is being checked.
+ const resuming=Boolean(signIn&&viewPacket&&restore&&!saved);
+ if(resuming)document.documentElement.dataset.resumingReport='1';
+ window.addEventListener('load',async()=>{
+  let navigating=false;
+  try{
+   const packet=viewPacket;
+   if(!packet||!project()||(signIn&&!restore)||saved)return;
+   const state=await unseal(packet,signIn?restore:key,signIn?viewSlot:filterSlot);
+   if(state.project!==project()||!(Date.now()<state.expires))return;
+   if(signIn&&state.id){
+    if(!reportKeys.includes(state.id)||!/^[1-9]\d{0,17}$/.test(state.value))return;
+    const target=new URL('/aivisiory/analysis-workspace',location.origin);
+    target.searchParams.set('project_id',state.project);
+    target.searchParams.set('lang',lang);
+    target.searchParams.set(state.id,state.value);
+    if(Object.keys(state.filters).length)sessionStorage.setItem(filterSlot,await seal(state,filterSlot));
+    location.replace(target.href);
+    navigating=true;
+    return;
+   }
+   if(state.id&&new URL(location.href).searchParams.get(state.id)!==state.value)return;
+   applyFilters(state.filters);
+  }catch(_){/* A stale key or a disabled storage area cannot authorize a return. */}
+  finally{
+   if(resuming&&!navigating){
+    delete document.documentElement.dataset.resumingReport;
+    document.dispatchEvent(new Event('aiv:report-resume-ready'));
+   }
+  }
+ },{once:true});
  button.addEventListener('click',async()=>{
   if(!eligible()||button.disabled)return;
   button.disabled=true;
   try{
    const draft={service:by('service-select').value,branch:by('service-input-branch')?.value,
     text:field.value,expires:Date.now()+600000};
-   const iv=crypto.getRandomValues(new Uint8Array(12));
-   const cipher=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},await importKey(key,'encrypt'),
-    new TextEncoder().encode(JSON.stringify(draft))));
-   let binary='';
-   for(let i=0;i<cipher.length;i+=8192)binary+=String.fromCharCode(...cipher.subarray(i,i+8192));
+   const encrypted=await seal(draft);
    if(!eligible()||draft.text!==field.value||draft.service!==by('service-select').value)throw Error();
-   sessionStorage.setItem(slot,JSON.stringify({iv:Array.from(iv),cipher:btoa(binary)}));
+   sessionStorage.setItem(slot,encrypted);
    location.assign(link.href);
   }catch(_){button.disabled=false;announce(again,true);}
  });
  if(saved&&restore)window.addEventListener('load',async()=>{
   try{
-   const packet=JSON.parse(saved);
-   const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:new Uint8Array(packet.iv)},
-    await importKey(restore,'decrypt'),decode(packet.cipher));
-   const draft=JSON.parse(new TextDecoder().decode(plain));
+   const draft=await unseal(saved,restore);
    const select=by('service-select');
    if(Date.now()>draft.expires||field.value.trim()||!Array.from(select.options).some(o=>o.value===draft.service))throw Error();
    select.value=draft.service;select.dispatchEvent(new Event('change',{bubbles:true}));

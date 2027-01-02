@@ -326,11 +326,13 @@ function mountCheckWait(selected,by,t,request){
     timer=setTimeout(tick,Math.min(1000,deadline-Date.now()));
   }
   function refresh(){
+    if(document.documentElement.dataset.resumingReport)return;
     const id=selected.value,current=++version;
     pending?.abort();
     clear();
     if(!Number(id))return;
     timer=setTimeout(async()=>{
+      if(document.documentElement.dataset.resumingReport)return;
       const controller=pending=new AbortController();
       const timeout=setTimeout(()=>controller.abort(),5000);
       try{
@@ -364,6 +366,7 @@ function mountCheckWait(selected,by,t,request){
       if(button.getAttribute('aria-busy')==='false')refresh();
     }).observe(button,{attributes:true,attributeFilter:['aria-busy']});
   }
+  document.addEventListener('aiv:report-resume-ready',refresh,{once:true});
   selected.addEventListener('change',refresh);
   window.addEventListener('pageshow',event=>{if(event.persisted)refresh();});
   document.addEventListener('visibilitychange',()=>{if(!document.hidden && deadline)tick();});

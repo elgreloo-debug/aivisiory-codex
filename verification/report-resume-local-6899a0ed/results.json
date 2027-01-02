@@ -1,0 +1,59 @@
+{
+  "base": "6899a0ed4c9cdcf0dd0a5199eba1ec66ed588221",
+  "sha256": {
+    "public/assets/js/session-tabs.js": "a3964b9a1dc3c65a4985c3dfaad7edd9e0187bdfb6056e0063455249343b662c",
+    "public/assets/js/service-pages.js": "7747bda1f0f99406be38cf630e57e45649458e411bf90c1b6d9ac297e8fd5e8d",
+    "tests/integration/report_resume.py": "87d1ad014c64fca2c1bf19cffc30ab45494f037f22d5f9ab1a9fba477e5754e8",
+    "tests/integration/catalog_saved.php": "bc4b7c9022a1b462a38c841545cd4ee0577123c22a172671dece22a1018c99ed",
+    "scripts/local_ci.php": "aabbe20eaf1d599bae777e3d3261e426db46c301868fc5d5903f91b1bb364a94"
+  },
+  "environment": "Локальный MySQL, PHP 8.4.29, Playwright 375×667. Firefox без песочницы контента, WebKit с локальными библиотеками и пропуском проверки зависимостей.",
+  "before": [
+    "Chromium после входа потерял отчёт #2.",
+    "После первой правки WebKit прерывал запрос check_availability при переходе к отчёту. Запрос отложен до решения о переходе."
+  ],
+  "scope": "Вход в той же вкладке. Сохранённый отчёт page_seo, поиск и сортировка сервисов и адресов. Другой пользователь и потеря прав ведут в кабинет. Повреждённое состояние игнорируется. Без физического iPhone, внешних API и production.",
+  "commands": [
+    "php scripts/local_ci.php report-resume-chromium",
+    "php scripts/local_ci.php report-resume-firefox",
+    "php scripts/local_ci.php report-resume-webkit"
+  ],
+  "cases": [
+    "PASS chromium ru owner report resume",
+    "PASS chromium ru peer report resume",
+    "PASS chromium ru revoked report resume",
+    "PASS chromium ru corrupted report resume",
+    "PASS chromium uk owner report resume",
+    "PASS chromium uk peer report resume",
+    "PASS chromium uk revoked report resume",
+    "PASS chromium uk corrupted report resume",
+    "PASS chromium en owner report resume",
+    "PASS chromium en peer report resume",
+    "PASS chromium en revoked report resume",
+    "PASS chromium en corrupted report resume",
+    "PASS firefox ru owner report resume",
+    "PASS firefox ru peer report resume",
+    "PASS firefox ru revoked report resume",
+    "PASS firefox ru corrupted report resume",
+    "PASS firefox uk owner report resume",
+    "PASS firefox uk peer report resume",
+    "PASS firefox uk revoked report resume",
+    "PASS firefox uk corrupted report resume",
+    "PASS firefox en owner report resume",
+    "PASS firefox en peer report resume",
+    "PASS firefox en revoked report resume",
+    "PASS firefox en corrupted report resume",
+    "PASS webkit ru owner report resume",
+    "PASS webkit ru peer report resume",
+    "PASS webkit ru revoked report resume",
+    "PASS webkit ru corrupted report resume",
+    "PASS webkit uk owner report resume",
+    "PASS webkit uk peer report resume",
+    "PASS webkit uk revoked report resume",
+    "PASS webkit uk corrupted report resume",
+    "PASS webkit en owner report resume",
+    "PASS webkit en peer report resume",
+    "PASS webkit en revoked report resume",
+    "PASS webkit en corrupted report resume"
+  ]
+}

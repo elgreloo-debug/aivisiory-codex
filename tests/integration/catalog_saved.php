@@ -51,7 +51,22 @@ try {
         }
     }
     echo json_encode([$sessions,$p,$reports],JSON_THROW_ON_ERROR),"\n";
-    if(trim((string)fgets(STDIN))==='control'){
+    $command=trim((string)fgets(STDIN));
+    if($command==='expire' && ($argv[1]??'')==='resume'){
+        require_once __DIR__.'/../../src/Auth.php';
+        $credentials=[];
+        foreach ([$f->user,$f->other] as $uid){
+            $password=bin2hex(random_bytes(16));
+            $db->prepare('UPDATE users SET credentials_version=credentials_version+1,password_hash=?,email_verified_at=UTC_TIMESTAMP() WHERE id=?')
+                ->execute([AIVisiory\Auth\Auth::passwordHash($password),$uid]);
+            $email=$db->prepare('SELECT email FROM users WHERE id=?');
+            $email->execute([$uid]);
+            $credentials[]=[$email->fetchColumn(),$password,$f->tenant];
+        }
+        echo json_encode($credentials,JSON_THROW_ON_ERROR),"\n";
+        $command=trim((string)fgets(STDIN));
+    }
+    if($command==='control'){
         $other=$f->projects[1];
         $control=Store::save($db,$f->tenant,$f->user,$other,'history',[],bin2hex(random_bytes(16)),'en');
         echo json_encode([$other,$control['report_id']],JSON_THROW_ON_ERROR),"\n";
