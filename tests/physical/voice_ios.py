@@ -10,7 +10,11 @@ def check(driver,lang,base,shot,record,save):
     def mobile(name,**args):
         try:
             result=driver.execute_script('mobile: '+name,args)
+            if name=='isVoiceOverEnabled' and isinstance(result,dict):
+                result=result.get('enabled')
             if name in ('voiceOverCurrentSpeech','voiceOverMove'):
+                if isinstance(result,dict):
+                    result=result.get('utterance')
                 text=str(result)[:180]
                 if '@' in text or 'http' in text:
                     text='Скрыто'
@@ -39,13 +43,18 @@ def check(driver,lang,base,shot,record,save):
                     mobile('enableVoiceOver')
                     time.sleep(1)
                 if mobile('isVoiceOverEnabled') is True:
-                    for i in range(12):
+                    for i in range(18):
                         mobile('voiceOverMove',direction='forward')
                         shot(driver,'диктор-'+str(i))
             finally:
                 if not before:
-                    mobile('disableVoiceOver')
-                    mobile('isVoiceOverEnabled')
+                    for _ in range(3):
+                        mobile('disableVoiceOver')
+                        time.sleep(.6)
+                        if mobile('isVoiceOverEnabled') is False:
+                            break
+                    else:
+                        raise RuntimeError('Не подтверждено выключение VoiceOver')
         else:
             note('Нет исходного статуса, изменение настроек пропущено')
     finally:
