@@ -4,11 +4,14 @@ Each verification/full-acceptance/{service,factor}/ID.json is a reviewed
 record for a single tested revision. Required fields:
   object (e.g. factor/A01), sha (40 hex), reviewer (name), ci (sha, status PASS, evidence path),
   sources (relative path -> SHA256), evidence (relative path -> SHA256),
-  gates (gate suffix -> {status: PASS, evidence: relative path}).
+  gates (gate suffix -> {status: PASS, evidence: relative path}). A gate may
+  carry a source_scope receipt when a reviewed source transition affects only
+  some acceptance gates. Unaffected gates remain bound to their unchanged
+  inputs; affected gates must bind the new hashes and passing CI receipt.
 Use only gates independently reviewed against the matrix. Omit open gates.
 Test reports must document positive, negative and integration cases.
 Human review establishes proof quality and CI authenticity. This offline
-checker verifies completeness, references and hashes, not remote CI.
+    checker verifies completeness, references and hashes, not remote CI.
 """
 import hashlib
 import argparse

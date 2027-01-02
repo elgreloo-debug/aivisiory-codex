@@ -1,11 +1,11 @@
 {
     "object": "factor/D21",
     "reviewer": "Codex · проверка зависимостей и результатов GitHub Actions с контрольным повтором сохранения на MySQL",
-    "sha": "158494c26ab0ed709eac7e9e3ed25f317a54f496",
+    "sha": "d4142ad0eae7772298be34d8fdc39a7aeafe117e",
     "ci": {
-        "sha": "158494c26ab0ed709eac7e9e3ed25f317a54f496",
+        "sha": "d4142ad0eae7772298be34d8fdc39a7aeafe117e",
         "status": "PASS",
-        "evidence": "verification/rechecks/158494c26ab0ed709eac7e9e3ed25f317a54f496.json"
+        "evidence": "verification/rechecks/d4142ad0eae7772298be34d8fdc39a7aeafe117e.json"
     },
     "sources": {
         "public/assets/js/service-workbench.js": "ecf1db8ac2ddf2a8865ef0dc5cd613a1b8c2200ab3f3adcae94e1bdace565e01",
@@ -20,7 +20,7 @@
         "src/ServiceWorkbench/Executor.php": "00986f71314089fa2a9fc2f9ccf37f942e14b39cf0ebb01abf764319e8fe71be",
         "src/ServiceWorkbench/HtmlServiceInput.php": "1a21ef6658b247947a403b35f842c2ffc411c116a1b42066684e4790bcd6b31a",
         "src/ServiceWorkbench/ServiceInputProtocol.php": "4e7303018aab97346019e7e5b853da4c841a15e5d65cd5fcefd485a263ddfba6",
-        "src/ServiceWorkbench/Pdf.php": "d68ece5ae8400feaefbf6ca38e43bbe176e4e518474a12d2baa90f0f82ab794c",
+        "src/ServiceWorkbench/Pdf.php": "4c09a0b05bbe44b75e7d8bed5813f591a2f80860e8fffd9d44a7e0275a57483b",
         "src/Seo/PageCapture.php": "653a7218ce9b2384e8aeae3d85b0297f1883c351aea1deceeaa821113d2e32a5",
         "src/Seo/HtmlTextEvidence.php": "a814d7734abccb6d5ad32b1b2e3920020d8f62e9a28f86bfb1f41950493bdd22",
         "src/Seo/RobotsMetaPolicy.php": "fa66306755a805ea169097a9866f06e2d0d92876041a46faec55001476607f77",
@@ -52,7 +52,8 @@
         "tests/support/ObservationCases.php": "f1b51f443d820f4802fcf9534dafb76d5ebfdc60e75e8baf00625f43a33806a6",
         "tests/service_outcomes.php": "93efc358aafdc840862fc58d030a22b0ff0ff9e305fb3622429898d63fa3c921",
         "src/Ui/CabinetAssets.php": "7c271c985503ef888a4234e10fbea4d7a74fde498a9fb1065200b51b9fca69d0",
-        "tests/cabinet_preload.php": "b2d534bb0695de54fde76bbcb6043138a2c3b50a85e7d9ef1945d0d9976ffb2e"
+        "tests/cabinet_preload.php": "b2d534bb0695de54fde76bbcb6043138a2c3b50a85e7d9ef1945d0d9976ffb2e",
+        "tests/support/PdfOrder.php": "00d30742eb77fff2a695146bf91e148c6b572dca42bf0ca5fbd7feadd4cad6d4"
     },
     "evidence": {
         "verification/review-3cc4faf1/run.json": "c2344612dac6c2a300b517b4dece62f6f472d23dfc178e806744916adb7ca42c",
@@ -70,28 +71,61 @@
         "verification/rechecks/2f0a99239225620b3fd2e38d6e4fef11448bc3cf.json": "71345afa38ea0e3a7289aa5e851d9f9068691a8a53262cda187ed6f60dca3ee1",
         "verification/rechecks/14f31de39a756bc2d47308da1fee03bc44168be6.json": "774f73f183ef23fb2f430746c47c7c155e74be82bb3e60ec87941ecc15276b79",
         "verification/rechecks/ca24a5b881861501b556c7cad5d266b632bdbc62.json": "1a3a48bae7128e47a90f20157c5f785e1ad14aa266eded473f2bb193df6a6a76",
-        "verification/rechecks/158494c26ab0ed709eac7e9e3ed25f317a54f496.json": "92fc6209f1a1c9031f0190f6bef7c50753861d9810e93f75e7abeefc1779f1b0"
+        "verification/rechecks/158494c26ab0ed709eac7e9e3ed25f317a54f496.json": "92fc6209f1a1c9031f0190f6bef7c50753861d9810e93f75e7abeefc1779f1b0",
+        "verification/rechecks/d4142ad0eae7772298be34d8fdc39a7aeafe117e.json": "6efea045bbbc517edd36087aa2a196bbc873fdb707957239b595b415977899f7"
     },
     "gates": {
         "specification": {
             "status": "PASS",
             "evidence": "verification/rechecks/158494c26ab0ed709eac7e9e3ed25f317a54f496.json",
-            "recheck_group": "docs/review/FACTOR_DEFINITIONS_RU.md"
+            "recheck_group": "docs/review/FACTOR_DEFINITIONS_RU.md",
+            "source_scope": {
+                "review_evidence": "verification/rechecks/d4142ad0eae7772298be34d8fdc39a7aeafe117e.json",
+                "exclude": [
+                    "src/ServiceWorkbench/Pdf.php",
+                    "tests/support/PdfOrder.php"
+                ],
+                "overrides": {}
+            }
         },
         "algorithm_and_counterexamples": {
             "status": "PASS",
             "evidence": "verification/rechecks/158494c26ab0ed709eac7e9e3ed25f317a54f496.json",
-            "recheck_group": "verification/market-review-2555dcf1/README.md"
+            "recheck_group": "verification/market-review-2555dcf1/README.md",
+            "source_scope": {
+                "review_evidence": "verification/rechecks/d4142ad0eae7772298be34d8fdc39a7aeafe117e.json",
+                "exclude": [
+                    "src/ServiceWorkbench/Pdf.php",
+                    "tests/support/PdfOrder.php"
+                ],
+                "overrides": {}
+            }
         },
         "recommendation_ui_pdf_reanalysis": {
             "status": "PASS",
-            "evidence": "verification/rechecks/158494c26ab0ed709eac7e9e3ed25f317a54f496.json",
-            "recheck_group": "verification/market-review-2555dcf1/README.md"
+            "evidence": "verification/rechecks/d4142ad0eae7772298be34d8fdc39a7aeafe117e.json",
+            "recheck_group": "verification/market-review-2555dcf1/README.md",
+            "source_scope": {
+                "review_evidence": "verification/rechecks/d4142ad0eae7772298be34d8fdc39a7aeafe117e.json",
+                "exclude": [],
+                "overrides": {
+                    "src/ServiceWorkbench/Pdf.php": "4c09a0b05bbe44b75e7d8bed5813f591a2f80860e8fffd9d44a7e0275a57483b",
+                    "tests/support/PdfOrder.php": "00d30742eb77fff2a695146bf91e148c6b572dca42bf0ca5fbd7feadd4cad6d4"
+                }
+            }
         },
         "source_contract": {
             "status": "PASS",
             "evidence": "verification/rechecks/158494c26ab0ed709eac7e9e3ed25f317a54f496.json",
-            "recheck_group": "docs/MARKET_REVIEW_RU.md"
+            "recheck_group": "docs/MARKET_REVIEW_RU.md",
+            "source_scope": {
+                "review_evidence": "verification/rechecks/d4142ad0eae7772298be34d8fdc39a7aeafe117e.json",
+                "exclude": [
+                    "src/ServiceWorkbench/Pdf.php",
+                    "tests/support/PdfOrder.php"
+                ],
+                "overrides": {}
+            }
         }
     }
 }

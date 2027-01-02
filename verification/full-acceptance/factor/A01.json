@@ -1,11 +1,11 @@
 {
     "object": "factor/A01",
     "reviewer": "Codex · локализация важности и приоритета в отчётах PDF",
-    "sha": "efb0c45523579575b39840cf695fb775fb971e16",
+    "sha": "d4142ad0eae7772298be34d8fdc39a7aeafe117e",
     "ci": {
-        "sha": "efb0c45523579575b39840cf695fb775fb971e16",
+        "sha": "d4142ad0eae7772298be34d8fdc39a7aeafe117e",
         "status": "PASS",
-        "evidence": "verification/rechecks/efb0c45523579575b39840cf695fb775fb971e16.json"
+        "evidence": "verification/rechecks/d4142ad0eae7772298be34d8fdc39a7aeafe117e.json"
     },
     "sources": {
         "src/ServiceWorkbench/PdfText.php": "1012fc94becb6ef579d9209ba95111a6a5c11ea45fa4fcfbfffb32e224600209",
@@ -54,7 +54,7 @@
         "src/Seo/RobotsMetaPolicy.php": "fa66306755a805ea169097a9866f06e2d0d92876041a46faec55001476607f77",
         "src/Seo/SafePageFetcher.php": "4e374d3ea17a69f8c1e4fedf862062723a801de6b93324742e9ee504c2db51f5",
         "src/ServiceWorkbench/HtmlServiceInput.php": "1a21ef6658b247947a403b35f842c2ffc411c116a1b42066684e4790bcd6b31a",
-        "src/ServiceWorkbench/Pdf.php": "d68ece5ae8400feaefbf6ca38e43bbe176e4e518474a12d2baa90f0f82ab794c",
+        "src/ServiceWorkbench/Pdf.php": "4c09a0b05bbe44b75e7d8bed5813f591a2f80860e8fffd9d44a7e0275a57483b",
         "tests/integration/client_audit.php": "6000486a745033bc6161a6348c4f75039cd550be69e69c0e3e207b3249694697",
         "tests/integration/factor_persistence_v513.php": "207d272096c402c279a3c247c4a088c0ec9a48984bcc6c6f28409aa0487f8e7f",
         "public/assets/js/seo-preview.js": "d5f95a9c34926208fc63288ced2e54e9152d13299195e810d43f7f2357a9434d",
@@ -132,7 +132,8 @@
         "src/Seo/StoredActionPlan.php": "949255ac502acff84f7de9b6959ef155a029684fba46045ec4b649e76d5ab1d4",
         "sql/068_seo_action_due.sql": "ec66469deb7607635a3c349436c1f74491f393542bd9d8a9ff9923f75854bb44",
         "src/Google/SavedSearchTable.php": "d6b893e5c7be95f05782f1a6b990feec7f290ee9fb3bf4a89d01bfb2932986b5",
-        "tests/integration/cabinet_mutation.py": "c41bfa3b867c747dc8f44118487467b7d061e12a086decf7a6db3afc9c660ce2"
+        "tests/integration/cabinet_mutation.py": "c41bfa3b867c747dc8f44118487467b7d061e12a086decf7a6db3afc9c660ce2",
+        "tests/support/PdfOrder.php": "00d30742eb77fff2a695146bf91e148c6b572dca42bf0ca5fbd7feadd4cad6d4"
     },
     "evidence": {
         "verification/a01-20261217/acceptance.md": "211aef84ebedfe75b7c8832a4735541d659d5bd0146a0b6704ba1b21cef766ce",
@@ -205,28 +206,61 @@
         "verification/rechecks/a86297a2c4f7b8a2c7fbc51c467e181fd21218c7.json": "83207798ed83187740813a5e6eb5f08281161491e8b58f3da487b3df976f8962",
         "verification/rechecks/95d9cdde168955a6c9659e66db563bc897e500eb.json": "b117caa2aa85784bb0b0726d6c83aeb0cab5276c57a02e8bdef3f7e45c959f8c",
         "verification/rechecks/689d27557e8708be03f2cf8ce5c5aa8264a7bf1b.json": "50a1428fbbc8358e7b040674d0da25e8dc7d9aeaf1817f361377dd2d6df77829",
-        "verification/rechecks/efb0c45523579575b39840cf695fb775fb971e16.json": "9a553ad9d8185a92c49dbb47ef3ea8a3a6dd68ffb42f9b2ebbf1fa71f421c77d"
+        "verification/rechecks/efb0c45523579575b39840cf695fb775fb971e16.json": "9a553ad9d8185a92c49dbb47ef3ea8a3a6dd68ffb42f9b2ebbf1fa71f421c77d",
+        "verification/rechecks/d4142ad0eae7772298be34d8fdc39a7aeafe117e.json": "6efea045bbbc517edd36087aa2a196bbc873fdb707957239b595b415977899f7"
     },
     "gates": {
         "specification": {
             "status": "PASS",
             "evidence": "verification/rechecks/efb0c45523579575b39840cf695fb775fb971e16.json",
-            "recheck_group": "verification/html9-20261217/acceptance.md"
+            "recheck_group": "verification/html9-20261217/acceptance.md",
+            "source_scope": {
+                "review_evidence": "verification/rechecks/d4142ad0eae7772298be34d8fdc39a7aeafe117e.json",
+                "exclude": [
+                    "src/ServiceWorkbench/Pdf.php",
+                    "tests/support/PdfOrder.php"
+                ],
+                "overrides": {}
+            }
         },
         "source_contract": {
             "status": "PASS",
             "evidence": "verification/rechecks/efb0c45523579575b39840cf695fb775fb971e16.json",
-            "recheck_group": "verification/html9-20261217/acceptance.md"
+            "recheck_group": "verification/html9-20261217/acceptance.md",
+            "source_scope": {
+                "review_evidence": "verification/rechecks/d4142ad0eae7772298be34d8fdc39a7aeafe117e.json",
+                "exclude": [
+                    "src/ServiceWorkbench/Pdf.php",
+                    "tests/support/PdfOrder.php"
+                ],
+                "overrides": {}
+            }
         },
         "algorithm_and_counterexamples": {
             "status": "PASS",
             "evidence": "verification/rechecks/efb0c45523579575b39840cf695fb775fb971e16.json",
-            "recheck_group": "verification/growth-20261217/acceptance.json"
+            "recheck_group": "verification/growth-20261217/acceptance.json",
+            "source_scope": {
+                "review_evidence": "verification/rechecks/d4142ad0eae7772298be34d8fdc39a7aeafe117e.json",
+                "exclude": [
+                    "src/ServiceWorkbench/Pdf.php",
+                    "tests/support/PdfOrder.php"
+                ],
+                "overrides": {}
+            }
         },
         "recommendation_ui_pdf_reanalysis": {
             "status": "PASS",
-            "evidence": "verification/rechecks/efb0c45523579575b39840cf695fb775fb971e16.json",
-            "recheck_group": "verification/growth-20261217/acceptance.json"
+            "evidence": "verification/rechecks/d4142ad0eae7772298be34d8fdc39a7aeafe117e.json",
+            "recheck_group": "verification/growth-20261217/acceptance.json",
+            "source_scope": {
+                "review_evidence": "verification/rechecks/d4142ad0eae7772298be34d8fdc39a7aeafe117e.json",
+                "exclude": [],
+                "overrides": {
+                    "src/ServiceWorkbench/Pdf.php": "4c09a0b05bbe44b75e7d8bed5813f591a2f80860e8fffd9d44a7e0275a57483b",
+                    "tests/support/PdfOrder.php": "00d30742eb77fff2a695146bf91e148c6b572dca42bf0ca5fbd7feadd4cad6d4"
+                }
+            }
         }
     }
 }

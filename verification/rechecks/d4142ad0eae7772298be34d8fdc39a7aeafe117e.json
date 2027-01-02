@@ -1,0 +1,98 @@
+{
+  "gates": {
+    "algorithm_and_counterexamples": {
+      "evidence_mode": "preserve",
+      "exclude": [
+        "src/ServiceWorkbench/Pdf.php",
+        "tests/support/PdfOrder.php"
+      ],
+      "override": []
+    },
+    "recommendation_ui_pdf_reanalysis": {
+      "evidence_mode": "receipt",
+      "exclude": [],
+      "override": [
+        "src/ServiceWorkbench/Pdf.php",
+        "tests/support/PdfOrder.php"
+      ]
+    },
+    "source_contract": {
+      "evidence_mode": "preserve",
+      "exclude": [
+        "src/ServiceWorkbench/Pdf.php",
+        "tests/support/PdfOrder.php"
+      ],
+      "override": []
+    },
+    "specification": {
+      "evidence_mode": "preserve",
+      "exclude": [
+        "src/ServiceWorkbench/Pdf.php",
+        "tests/support/PdfOrder.php"
+      ],
+      "override": []
+    }
+  },
+  "historical_source_counts": {
+    "src/ServiceWorkbench/Pdf.php": 349,
+    "tests/support/PdfOrder.php": 110
+  },
+  "reviewer": "Codex source-diff and CI review",
+  "schema": "gate-source-scope/v1",
+  "source_changes": {
+    "src/ServiceWorkbench/Pdf.php": {
+      "affected_gates": [
+        "recommendation_ui_pdf_reanalysis"
+      ],
+      "current_sha256": "4c09a0b05bbe44b75e7d8bed5813f591a2f80860e8fffd9d44a7e0275a57483b",
+      "diff_summary": "Adds the PDF/UA-1 XMP part declaration to exported PDFs.",
+      "previous_sha256": [
+        "d68ece5ae8400feaefbf6ca38e43bbe176e4e518474a12d2baa90f0f82ab794c"
+      ],
+      "unaffected_gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples"
+      ]
+    },
+    "tests/support/PdfOrder.php": {
+      "affected_gates": [
+        "recommendation_ui_pdf_reanalysis"
+      ],
+      "current_sha256": "00d30742eb77fff2a695146bf91e148c6b572dca42bf0ca5fbd7feadd4cad6d4",
+      "diff_summary": "Updates the PDF order test helper to assert the declaration; test-only.",
+      "previous_sha256": [
+        "3bea993729729169c9fc40e15f59ea556a083c3c7af834d91134ba5cba76b6bc"
+      ],
+      "unaffected_gates": [
+        "specification",
+        "source_contract",
+        "algorithm_and_counterexamples"
+      ]
+    }
+  },
+  "status": "PASS",
+  "summary": "The only stale factor dependencies are the common PDF exporter and its PDF order assertion helper. The exporter change adds the PDF/UA-1 XMP declaration; it does not change factor inputs, score calculations, or recommendation logic. The helper only updates the corresponding PDF metadata assertion. The current PDF/UA workflow reran at this exact SHA.",
+  "target_sha": "d4142ad0eae7772298be34d8fdc39a7aeafe117e",
+  "workflow_run": {
+    "artifact": {
+      "id": 18484184642,
+      "name": "pdf-review",
+      "sha256": "86d7ec9f475d2b0a522022e8bfa6997489239657513463b1bcea1bf84adf08d6",
+      "size_bytes": 122716904
+    },
+    "conclusion": "success",
+    "head_sha": "d4142ad0eae7772298be34d8fdc39a7aeafe117e",
+    "id": 53347134436,
+    "pdfua1": {
+      "catalog": 125,
+      "extra": 36,
+      "result": "PASS",
+      "specimens": 161,
+      "total": 322
+    },
+    "status": "completed",
+    "url": "https://github.com/elgreloo-debug/aivisiory-codex/actions/runs/53347134436",
+    "workflow": ".github/workflows/pdf-visual.yml"
+  }
+}
