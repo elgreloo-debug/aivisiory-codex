@@ -175,6 +175,23 @@ with subprocess.Popen([os.environ['PHP_BIN'],'-d','display_errors=stderr','tests
                         expect(page.locator('a.page-warning')).to_have_count(2)
                     assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
                 print('PASS',engine,locale,'English, Ukrainian and Russian content, mixed pages and brand names',flush=True)
+            proc.stdin.write('instructions\n')
+            proc.stdin.flush()
+            assert proc.stdout.readline().strip()=='ok'
+            for locale,uk,ru in [('ru','украинский','русский'),('uk','українську','російську'),('en','Ukrainian','Russian')]:
+                route=f'{base}/aivisiory/dashboard?project_id={project}&lang={locale}&queue_search='
+                assert page.goto(route+'instructions-').ok
+                rows=page.locator('.av-url')
+                expect(rows).to_have_count(4)
+                for row in rows.all():
+                    path=urlsplit(row.locator('a').first.evaluate('a=>a.firstChild.textContent')).path
+                    flag=row.locator('span.page-warning')
+                    assert flag.count()==1 and flag.inner_text().endswith(uk if path.startswith('/ru/') else ru),path
+                assert page.goto(route+'neutral-').ok
+                expect(rows).to_have_count(4)
+                expect(rows.locator('.page-warning')).to_have_count(0)
+                print('PASS',engine,locale,'order instructions, repeated words, mixed and translated text',flush=True)
+            assert not errors,errors
             browser.close()
     finally:
         proc.stdin.close()

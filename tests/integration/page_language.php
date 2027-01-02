@@ -85,6 +85,18 @@ try {
                 $analyze('/ru/brands/','ru','Toyota Lexus Mazda Subaru Opel Citroen Mercedes Ford Renault Hyundai Volvo Audi Volkswagen BMW Suzuki Honda Nissan Seat Peugeot Skoda');
                 $analyze('/uk/bilingual/','uk',$uk.' '.$en);
                 break;
+            case 'instructions':
+                $orderUk='Якщо товару немає на складі, ви можете замовити його через сайт або звернутися до нас за телефоном.';
+                $orderRu='Если товара нет на складе, вы можете заказать его через сайт или обратиться к нам по телефону.';
+                $analyze('/ru/instructions-order/','ru',$orderUk);
+                $analyze('/uk/instructions-order/','uk',$orderRu);
+                $analyze('/ru/instructions-pickup/','ru','Щоб отримати товар, вкажіть номер замовлення та оберіть спосіб доставки.');
+                $analyze('/uk/instructions-pickup/','uk','Чтобы получить товар, укажите номер заказа и выберите способ доставки.');
+                $analyze('/uk/neutral-repeat/','uk',str_repeat('если или ',10));
+                $analyze('/ru/neutral-mixed/','ru',$orderRu.' '.$orderUk);
+                $analyze('/ru/neutral-order/','ru',$orderRu);
+                $analyze('/uk/neutral-order/','uk',$orderUk);
+                break;
             case 'regional':
                 $analyze('/uk-UA/offers/','uk-UA',$uk);
                 $analyze('/ru-UA/offers/','uk-UA',$uk);
