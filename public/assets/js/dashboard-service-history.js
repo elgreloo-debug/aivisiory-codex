@@ -38,6 +38,67 @@
    if(url.origin===location.origin&&url.pathname===location.pathname)a.href=update(url).href;
   }
  };
+ // The SEO panel replaces its results independently. Keep return links in
+ // previously loaded rows current, including for a link opened in a new tab.
+ function syncReportLinks(){
+  const filters=[];
+  for(const [key,value] of new FormData(form)){
+   if(key.startsWith('keep_report_')&&value)filters.push([key.slice(5),value]);
+  }
+  for(const link of results.querySelectorAll('.service-reports div a,nav a,.service-reset')){
+   const url=new URL(link.href);
+   for(const key of [...url.searchParams.keys()])if(key.startsWith('report_'))url.searchParams.delete(key);
+   for(const [key,value] of filters)url.searchParams.set(key,value);
+   if(link.href!==url.href)link.href=url.href;
+  }
+ }
+ const recent=document.getElementById('recent-reports');
+ if(recent)new MutationObserver(changes=>{
+  if(changes.some(c=>[...c.addedNodes].some(el=>el.matches?.('[data-recent-results]'))))syncReportLinks();
+ }).observe(recent,{childList:true,subtree:true});
+
+ function validatePage(next,query,params){
+  const {first,last,total,pages}=next.dataset;
+  if(![first,last,total,pages].every(x=>/^\d+$/.test(x)&&Number.isSafeInteger(Number(x)))||
+     Number(pages)!==Math.max(1,Math.ceil(Number(total)/5))||
+     Number(first)!==Math.min(Number(pages),Number(params.get('service_page')||1))||last!==first||
+     (query.service_page||'1')!==first||(query.service_blocks||'1')!=='1')throw Error();
+  for(const key of keys){
+   if(key==='service_page'||key==='service_blocks')continue;
+   const fallback=key==='service_order'?'newest':'';
+   if((query[key]||fallback)!==((params.get(key)||'').trim()||fallback))throw Error();
+  }
+  if((Number(pages)>1)!==!!next.querySelector('nav [aria-current=page]')||
+     (Number(last)<Number(pages))!==!!next.querySelector('[data-service-more]'))throw Error();
+  const list=next.querySelector('.service-reports');
+  const expected=Math.min(5,Number(total)-(Number(first)-1)*5);
+  if((list?.children.length||0)!==expected)throw Error();
+  const ids=new Set();
+  function target(anchor,path){
+   const url=new URL(anchor.getAttribute('href'),location.href);
+   if(new Set(url.searchParams.keys()).size!==url.searchParams.size||
+      url.origin!==location.origin||url.pathname!==path||
+      url.searchParams.get('project_id')!==project||url.searchParams.get('lang')!==lang)throw Error();
+   return url.searchParams;
+  }
+  for(const link of next.querySelectorAll('nav a,.service-reset')){
+   target(link,'/aivisiory/dashboard');
+  }
+  for(const row of list?.children||[]){
+   const id=row.dataset.serviceRow;
+   if(!/^[1-9]\d*$/.test(id)||ids.has(id))throw Error();
+   ids.add(id);
+   const report=target(row.querySelector('div a[href]'),'/aivisiory/analysis-workspace');
+   if(report.get('service_report_id')!==id)throw Error();
+   const exports=row.querySelectorAll(':scope > a[href]');
+   if(exports.length!==2)throw Error();
+   for(const [index,link] of exports.entries()){
+    const file=target(link,'/aivisiory/api/local-reports');
+    if(file.get('report_kind')!=='service'||file.get('report_id')!==id||
+       file.get('format')!==['pdf','csv'][index])throw Error();
+   }
+  }
+ }
  function clearBusy(){
   const more=results.querySelector('[data-service-more]');
   more?.removeAttribute('aria-disabled');
@@ -128,6 +189,7 @@
    const doc=new DOMParser().parseFromString(data.html,'text/html');
    const next=doc.body.firstElementChild;
    if(doc.body.childElementCount!==1||next?.id!==results.id||doc.querySelector('script,iframe,object,embed,base'))throw Error();
+   validatePage(next,data.query,params);
    if(more&&!appendPage(next,data.query)){
     // A concurrent run shifted the offsets. Start again with the active filters.
     return refresh(++generation,null,more);
@@ -136,6 +198,7 @@
    updateLocation(data.query);
    results.replaceWith(next);
    results=next;
+   syncReportLinks();
    if(focus){
     (results.querySelectorAll('.service-reports div a')[before]||results.querySelector('a'))?.focus();
    }
