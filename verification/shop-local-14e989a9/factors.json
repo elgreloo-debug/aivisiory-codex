@@ -1,0 +1,1063 @@
+{
+    "scope": "LOCAL_SYNTHETIC",
+    "commercial_acceptance": false,
+    "covered": 349,
+    "total": 349,
+    "uncovered": [],
+    "sources": {
+        "A01": [
+            "page"
+        ],
+        "A02": [
+            "capture"
+        ],
+        "A03": [
+            "page"
+        ],
+        "A04": [
+            "page"
+        ],
+        "A05": [
+            "import"
+        ],
+        "A06": [
+            "import"
+        ],
+        "A07": [
+            "page"
+        ],
+        "A08": [
+            "page"
+        ],
+        "A09": [
+            "page"
+        ],
+        "A10": [
+            "page"
+        ],
+        "A11": [
+            "page"
+        ],
+        "A12": [
+            "page"
+        ],
+        "A13": [
+            "page"
+        ],
+        "A14": [
+            "import"
+        ],
+        "A15": [
+            "capture"
+        ],
+        "A16": [
+            "capture"
+        ],
+        "A17": [
+            "capture"
+        ],
+        "A18": [
+            "import"
+        ],
+        "A19": [
+            "import"
+        ],
+        "A20": [
+            "capture"
+        ],
+        "A21": [
+            "import"
+        ],
+        "A22": [
+            "page"
+        ],
+        "A23": [
+            "page"
+        ],
+        "A24": [
+            "page"
+        ],
+        "A25": [
+            "capture"
+        ],
+        "A26": [
+            "page"
+        ],
+        "A27": [
+            "page"
+        ],
+        "A28": [
+            "page"
+        ],
+        "A29": [
+            "page"
+        ],
+        "A30": [
+            "import"
+        ],
+        "A31": [
+            "page"
+        ],
+        "A32": [
+            "import"
+        ],
+        "A33": [
+            "reference"
+        ],
+        "A34": [
+            "capture"
+        ],
+        "A35": [
+            "page"
+        ],
+        "B01": [
+            "page"
+        ],
+        "B02": [
+            "page"
+        ],
+        "B03": [
+            "page"
+        ],
+        "B04": [
+            "page"
+        ],
+        "B05": [
+            "capture"
+        ],
+        "B06": [
+            "capture"
+        ],
+        "B07": [
+            "reference"
+        ],
+        "B08": [
+            "reference"
+        ],
+        "B09": [
+            "reference"
+        ],
+        "B10": [
+            "page"
+        ],
+        "B11": [
+            "capture"
+        ],
+        "B12": [
+            "capture"
+        ],
+        "B13": [
+            "capture"
+        ],
+        "B14": [
+            "page"
+        ],
+        "B15": [
+            "page"
+        ],
+        "B16": [
+            "page"
+        ],
+        "B17": [
+            "page"
+        ],
+        "B18": [
+            "page"
+        ],
+        "B19": [
+            "page"
+        ],
+        "B20": [
+            "import"
+        ],
+        "B21": [
+            "reference"
+        ],
+        "B22": [
+            "page"
+        ],
+        "B23": [
+            "reference"
+        ],
+        "B24": [
+            "reference"
+        ],
+        "B25": [
+            "capture"
+        ],
+        "B26": [
+            "import"
+        ],
+        "B27": [
+            "reference"
+        ],
+        "B28": [
+            "reference"
+        ],
+        "B29": [
+            "reference"
+        ],
+        "B30": [
+            "reference"
+        ],
+        "B31": [
+            "reference"
+        ],
+        "B32": [
+            "reference"
+        ],
+        "C01": [
+            "import"
+        ],
+        "C02": [
+            "import"
+        ],
+        "C03": [
+            "import"
+        ],
+        "C04": [
+            "page"
+        ],
+        "C05": [
+            "import"
+        ],
+        "C06": [
+            "import"
+        ],
+        "C07": [
+            "page"
+        ],
+        "C08": [
+            "page"
+        ],
+        "C09": [
+            "page"
+        ],
+        "C10": [
+            "reference"
+        ],
+        "C11": [
+            "page"
+        ],
+        "C12": [
+            "page"
+        ],
+        "C13": [
+            "capture"
+        ],
+        "C14": [
+            "reference"
+        ],
+        "C15": [
+            "page",
+            "capture"
+        ],
+        "C16": [
+            "page"
+        ],
+        "C17": [
+            "reference"
+        ],
+        "C18": [
+            "reference"
+        ],
+        "C19": [
+            "page"
+        ],
+        "C20": [
+            "page"
+        ],
+        "C21": [
+            "reference"
+        ],
+        "C22": [
+            "reference"
+        ],
+        "D01": [
+            "reference"
+        ],
+        "D02": [
+            "reference"
+        ],
+        "D03": [
+            "reference"
+        ],
+        "D04": [
+            "reference"
+        ],
+        "D05": [
+            "page"
+        ],
+        "D06": [
+            "page"
+        ],
+        "D07": [
+            "page"
+        ],
+        "D08": [
+            "page"
+        ],
+        "D09": [
+            "page"
+        ],
+        "D10": [
+            "reference"
+        ],
+        "D11": [
+            "reference"
+        ],
+        "D12": [
+            "page",
+            "capture"
+        ],
+        "D13": [
+            "reference"
+        ],
+        "D14": [
+            "reference"
+        ],
+        "D15": [
+            "reference"
+        ],
+        "D16": [
+            "reference"
+        ],
+        "D17": [
+            "reference"
+        ],
+        "D18": [
+            "page"
+        ],
+        "D19": [
+            "reference"
+        ],
+        "D20": [
+            "reference"
+        ],
+        "D21": [
+            "reference"
+        ],
+        "E01": [
+            "page"
+        ],
+        "E02": [
+            "capture"
+        ],
+        "E03": [
+            "page"
+        ],
+        "E04": [
+            "page"
+        ],
+        "E05": [
+            "capture"
+        ],
+        "E06": [
+            "import"
+        ],
+        "E07": [
+            "import"
+        ],
+        "E08": [
+            "import"
+        ],
+        "E09": [
+            "capture"
+        ],
+        "E10": [
+            "import"
+        ],
+        "E11": [
+            "capture"
+        ],
+        "E12": [
+            "import"
+        ],
+        "E13": [
+            "capture"
+        ],
+        "E14": [
+            "page",
+            "capture"
+        ],
+        "E15": [
+            "capture"
+        ],
+        "E16": [
+            "capture"
+        ],
+        "E17": [
+            "page"
+        ],
+        "F01": [
+            "import"
+        ],
+        "F02": [
+            "import"
+        ],
+        "F03": [
+            "import"
+        ],
+        "F04": [
+            "import"
+        ],
+        "F05": [
+            "import"
+        ],
+        "F06": [
+            "import"
+        ],
+        "F07": [
+            "import"
+        ],
+        "F08": [
+            "import"
+        ],
+        "F09": [
+            "import"
+        ],
+        "F10": [
+            "import"
+        ],
+        "F11": [
+            "import"
+        ],
+        "F12": [
+            "import"
+        ],
+        "F13": [
+            "import"
+        ],
+        "F14": [
+            "import"
+        ],
+        "F15": [
+            "import"
+        ],
+        "G01": [
+            "capture"
+        ],
+        "G02": [
+            "reference",
+            "capture"
+        ],
+        "G03": [
+            "reference"
+        ],
+        "G04": [
+            "reference"
+        ],
+        "G05": [
+            "reference"
+        ],
+        "G06": [
+            "reference"
+        ],
+        "G07": [
+            "reference"
+        ],
+        "G08": [
+            "reference"
+        ],
+        "G09": [
+            "page"
+        ],
+        "G10": [
+            "reference"
+        ],
+        "G11": [
+            "reference"
+        ],
+        "G12": [
+            "reference"
+        ],
+        "G13": [
+            "reference"
+        ],
+        "G14": [
+            "page"
+        ],
+        "G15": [
+            "page"
+        ],
+        "G16": [
+            "page"
+        ],
+        "G17": [
+            "reference"
+        ],
+        "G18": [
+            "page"
+        ],
+        "G19": [
+            "reference"
+        ],
+        "G20": [
+            "import"
+        ],
+        "G21": [
+            "import"
+        ],
+        "G22": [
+            "reference"
+        ],
+        "G23": [
+            "reference"
+        ],
+        "G24": [
+            "reference"
+        ],
+        "G25": [
+            "reference"
+        ],
+        "G26": [
+            "reference"
+        ],
+        "G27": [
+            "page"
+        ],
+        "G28": [
+            "reference"
+        ],
+        "G29": [
+            "reference"
+        ],
+        "G30": [
+            "reference",
+            "page"
+        ],
+        "H01": [
+            "reference"
+        ],
+        "H02": [
+            "page"
+        ],
+        "H03": [
+            "reference"
+        ],
+        "H04": [
+            "reference"
+        ],
+        "H05": [
+            "page"
+        ],
+        "H06": [
+            "reference"
+        ],
+        "H07": [
+            "reference"
+        ],
+        "H08": [
+            "reference"
+        ],
+        "H09": [
+            "reference"
+        ],
+        "H10": [
+            "page"
+        ],
+        "H11": [
+            "page",
+            "capture"
+        ],
+        "H12": [
+            "reference"
+        ],
+        "H13": [
+            "reference"
+        ],
+        "H14": [
+            "reference"
+        ],
+        "H15": [
+            "reference"
+        ],
+        "H16": [
+            "page"
+        ],
+        "H17": [
+            "reference"
+        ],
+        "H18": [
+            "page"
+        ],
+        "H19": [
+            "reference"
+        ],
+        "H20": [
+            "reference"
+        ],
+        "H21": [
+            "reference"
+        ],
+        "H22": [
+            "reference"
+        ],
+        "H23": [
+            "reference"
+        ],
+        "H24": [
+            "reference"
+        ],
+        "H25": [
+            "import"
+        ],
+        "H26": [
+            "reference"
+        ],
+        "H27": [
+            "import"
+        ],
+        "H28": [
+            "reference"
+        ],
+        "H29": [
+            "reference"
+        ],
+        "H30": [
+            "reference"
+        ],
+        "H31": [
+            "import"
+        ],
+        "H32": [
+            "reference"
+        ],
+        "I01": [
+            "page"
+        ],
+        "I02": [
+            "page"
+        ],
+        "I03": [
+            "page"
+        ],
+        "I04": [
+            "page"
+        ],
+        "I05": [
+            "page"
+        ],
+        "I06": [
+            "page"
+        ],
+        "I07": [
+            "page"
+        ],
+        "I08": [
+            "reference"
+        ],
+        "I09": [
+            "reference"
+        ],
+        "I10": [
+            "reference"
+        ],
+        "I11": [
+            "reference"
+        ],
+        "I12": [
+            "reference"
+        ],
+        "I13": [
+            "reference"
+        ],
+        "I14": [
+            "reference"
+        ],
+        "I15": [
+            "reference"
+        ],
+        "I16": [
+            "reference"
+        ],
+        "I17": [
+            "reference"
+        ],
+        "I18": [
+            "reference"
+        ],
+        "J01": [
+            "reference"
+        ],
+        "J02": [
+            "reference"
+        ],
+        "J03": [
+            "reference"
+        ],
+        "J04": [
+            "reference"
+        ],
+        "J05": [
+            "reference"
+        ],
+        "J06": [
+            "reference"
+        ],
+        "J07": [
+            "reference"
+        ],
+        "J08": [
+            "reference"
+        ],
+        "J09": [
+            "reference"
+        ],
+        "J10": [
+            "reference"
+        ],
+        "J11": [
+            "reference"
+        ],
+        "J12": [
+            "reference"
+        ],
+        "J13": [
+            "reference"
+        ],
+        "J14": [
+            "reference"
+        ],
+        "J15": [
+            "import"
+        ],
+        "J16": [
+            "reference"
+        ],
+        "J17": [
+            "reference"
+        ],
+        "J18": [
+            "import"
+        ],
+        "J19": [
+            "reference"
+        ],
+        "K01": [
+            "import"
+        ],
+        "K02": [
+            "import"
+        ],
+        "K03": [
+            "import"
+        ],
+        "K04": [
+            "import"
+        ],
+        "K05": [
+            "import"
+        ],
+        "K06": [
+            "import"
+        ],
+        "K07": [
+            "import"
+        ],
+        "K08": [
+            "import"
+        ],
+        "K09": [
+            "reference"
+        ],
+        "K10": [
+            "reference"
+        ],
+        "K11": [
+            "reference"
+        ],
+        "K12": [
+            "reference"
+        ],
+        "K13": [
+            "reference"
+        ],
+        "K14": [
+            "reference"
+        ],
+        "K15": [
+            "reference"
+        ],
+        "K16": [
+            "reference"
+        ],
+        "K17": [
+            "reference"
+        ],
+        "K18": [
+            "reference"
+        ],
+        "L01": [
+            "page"
+        ],
+        "L02": [
+            "page"
+        ],
+        "L03": [
+            "page"
+        ],
+        "L04": [
+            "page"
+        ],
+        "L05": [
+            "page"
+        ],
+        "L06": [
+            "page"
+        ],
+        "L07": [
+            "page"
+        ],
+        "L08": [
+            "page"
+        ],
+        "L09": [
+            "page"
+        ],
+        "L10": [
+            "page"
+        ],
+        "L11": [
+            "page"
+        ],
+        "L12": [
+            "page"
+        ],
+        "L13": [
+            "page"
+        ],
+        "L14": [
+            "page"
+        ],
+        "L15": [
+            "page"
+        ],
+        "M01": [
+            "page"
+        ],
+        "M02": [
+            "page"
+        ],
+        "M03": [
+            "page"
+        ],
+        "M04": [
+            "page"
+        ],
+        "M05": [
+            "page"
+        ],
+        "M06": [
+            "page"
+        ],
+        "M07": [
+            "page"
+        ],
+        "M08": [
+            "capture"
+        ],
+        "M09": [
+            "capture"
+        ],
+        "M10": [
+            "page"
+        ],
+        "M11": [
+            "reference"
+        ],
+        "M12": [
+            "capture"
+        ],
+        "M13": [
+            "capture"
+        ],
+        "M14": [
+            "capture"
+        ],
+        "M15": [
+            "capture"
+        ],
+        "M16": [
+            "page"
+        ],
+        "M17": [
+            "capture"
+        ],
+        "M18": [
+            "reference",
+            "page"
+        ],
+        "M19": [
+            "page"
+        ],
+        "M20": [
+            "page"
+        ],
+        "M21": [
+            "page"
+        ],
+        "M22": [
+            "reference"
+        ],
+        "N01": [
+            "reference"
+        ],
+        "N02": [
+            "reference"
+        ],
+        "N03": [
+            "reference"
+        ],
+        "N04": [
+            "reference"
+        ],
+        "N05": [
+            "reference"
+        ],
+        "N06": [
+            "reference"
+        ],
+        "N07": [
+            "reference"
+        ],
+        "N08": [
+            "reference"
+        ],
+        "N09": [
+            "reference"
+        ],
+        "N10": [
+            "page"
+        ],
+        "N11": [
+            "page"
+        ],
+        "N12": [
+            "reference"
+        ],
+        "N13": [
+            "reference"
+        ],
+        "N14": [
+            "reference"
+        ],
+        "N15": [
+            "page"
+        ],
+        "O01": [
+            "reference"
+        ],
+        "O02": [
+            "reference"
+        ],
+        "O03": [
+            "reference"
+        ],
+        "O04": [
+            "reference"
+        ],
+        "O05": [
+            "reference"
+        ],
+        "O06": [
+            "reference"
+        ],
+        "O07": [
+            "reference"
+        ],
+        "O08": [
+            "reference"
+        ],
+        "O09": [
+            "reference"
+        ],
+        "O10": [
+            "reference"
+        ],
+        "O11": [
+            "import"
+        ],
+        "O12": [
+            "reference"
+        ],
+        "O13": [
+            "import"
+        ],
+        "O14": [
+            "reference"
+        ],
+        "O15": [
+            "reference"
+        ],
+        "O16": [
+            "reference"
+        ],
+        "O17": [
+            "reference"
+        ],
+        "O18": [
+            "reference"
+        ],
+        "P01": [
+            "import"
+        ],
+        "P02": [
+            "import"
+        ],
+        "P03": [
+            "reference"
+        ],
+        "P04": [
+            "reference"
+        ],
+        "P05": [
+            "capture"
+        ],
+        "P06": [
+            "reference"
+        ],
+        "P07": [
+            "import"
+        ],
+        "P08": [
+            "reference"
+        ],
+        "P09": [
+            "reference"
+        ],
+        "P10": [
+            "reference"
+        ],
+        "P11": [
+            "reference"
+        ],
+        "P12": [
+            "reference"
+        ],
+        "P13": [
+            "reference"
+        ],
+        "P14": [
+            "reference"
+        ],
+        "P15": [
+            "reference"
+        ],
+        "P16": [
+            "reference"
+        ],
+        "P17": [
+            "reference"
+        ],
+        "P18": [
+            "reference"
+        ],
+        "P19": [
+            "reference"
+        ],
+        "P20": [
+            "reference"
+        ]
+    }
+}

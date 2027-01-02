@@ -291,6 +291,58 @@ def single_import(page, native, lang):
     print('PASS',engine,lang,'single Merchant import, 7 invalid replacements, legacy, two interrupted reads, recovery',flush=True)
 
 
+def partial_sources(page, landing, lang, files, native, html, seen):
+    factors = ('M11', 'M18', 'M22')
+    subsets = [('M11',), ('M18',), ('M22',), ('M11', 'M18'), ('M11', 'M22'), ('M18', 'M22')]
+    for ids in subsets:
+        assert page.goto(landing).ok
+        details = page.locator('#service-workbench > details').first
+        if not details.evaluate('e=>e.open'):
+            details.locator('summary').first.press('Enter')
+        page.select_option('#service-select', 'schema')
+        panel = page.locator('#shop-sources')
+        panel.locator('summary').click()
+        mode = panel.locator('#shop-coverage')
+        assert mode.input_value() == 'all'
+        assert mode.locator('option').last.text_content() == {
+            'ru': 'Только выбранные источники', 'ua': 'Лише вибрані джерела', 'en': 'Selected sources only'
+        }[lang]
+        page.fill('#service-html', html)
+        mode.select_option('selected')
+        source = native if len(ids)==1 else files
+        batch = {name: value for name, value in source.items() if name.removeprefix('large.example-')[:3] in ids}
+        if ids == ('M18',):
+            for bad in ({**batch, 'M22.manifest.json': files['M22.manifest.json']},
+                        {**batch, 'M22.json': files['M22.json']}):
+                upload(page, bad)
+                assert panel.locator('input').evaluate('e=>e.validity.customError')
+                assert 'M22.' in panel.locator('[role=status]').inner_text()
+                assert not page.input_value('#service-data')
+        upload(page, batch)
+        review = json.loads(page.input_value('#service-data'))['schema_review']
+        assert set(review['exports']) == set(ids)
+        assert page.locator('#shop-file-status').inner_text().startswith(' / '.join(ids))
+        assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
+        with page.expect_response(lambda r:r.request.method=='POST' and 'local-reports' in r.url) as saved:
+            page.locator('#service-run').click()
+        assert saved.value.status == 201, (ids, saved.value.status)
+        row = saved.value.json()
+        assert row['charged_cents']==0 and row['billing_status']=='NOT_BILLABLE'
+        report_id = str(row['report_id'])
+        assert report_id not in seen
+        seen.add(report_id)
+        page.locator('#service-permalink').wait_for(state='visible')
+        for code in factors:
+            block = page.locator('#service-content .evidence-item').filter(has=page.locator('h5',has_text=re.compile('^'+code+r'( · |$)')))
+            evidence = json.loads(block.locator('pre').text_content())
+            status = block.locator('h5 + p').get_attribute('data-factor-state')
+            if code in ids:
+                assert status == 'OBSERVED' and evidence['reference_rows']>0 and evidence['provider_verified'] is False
+            else:
+                assert status == 'NOT_MEASURED' and evidence['review_errors'] is None and 'reference_rows' not in evidence
+        print('PASS', engine, lang, 'selected', *ids, flush=True)
+
+
 def run(page, landing, lang, data, seen):
     files, native, expected, controls, failures = data
     for fixed in (False, True):
@@ -423,6 +475,8 @@ def run(page, landing, lang, data, seen):
         assert check_report(page,controls,fixed,pdf)==before
         print('PASS',engine,lang,'corrected' if fixed else 'conflicts','M11 M18 M22 saved, PDF, reopened',flush=True)
 
+    partial_sources(page, landing, lang, files, native, html, seen)
+
 
 with subprocess.Popen([php,'-d','display_errors=stderr','tests/integration/customer_routes.php'], stdin=subprocess.PIPE,
                       stdout=subprocess.PIPE,text=True) as proc:
@@ -442,7 +496,7 @@ with subprocess.Popen([php,'-d','display_errors=stderr','tests/integration/custo
             reports=set()
             for lang in ('ru','ua','en'):
                 run(page,f'{base}/aivisiory/analysis-workspace?lang={lang}&project_id={project}&url_id={url_id}',lang,data,reports)
-            assert len(reports)==9 and not errors,errors
+            assert len(reports)==27 and not errors,errors
             browser.close()
     finally:
         proc.stdin.close()

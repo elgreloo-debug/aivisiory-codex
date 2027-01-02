@@ -1,4 +1,4 @@
-// Assemble one product's three evidence files locally. PHP rechecks all rows on submission.
+// Assemble the selected product evidence locally. PHP rechecks all rows on submission.
 const limit=1048576;
 const encoder=new TextEncoder();
 const object=value=>value!==null&&typeof value==='object'&&!Array.isArray(value);
@@ -242,7 +242,7 @@ function guardSingle(original,service,project,url,run,errors,t){
   return forward;
 }
 
-async function assemble(selected,project,url){
+async function assemble(selected,project,url,partial){
   check(selected.length>0&&selected.length<=6,'files');
   const files=new Map();
   let total=0;
@@ -260,17 +260,24 @@ async function assemble(selected,project,url){
       throw Object.assign(new Error('format'),{source:name});
     }
   }
-  for(const name of ['M11.json','M18.json','M18.manifest.json','M22.json','M22.manifest.json']){
-    if(!files.has(name))throw Object.assign(new Error('missing'),{source:name});
+  // A manifest alone also selects the factor. Never silently skip a broken pair.
+  const ids=['M11','M18','M22'].filter(id=>!partial||files.has(id+'.json')||files.has(id+'.manifest.json'));
+  for(const id of ids){
+    for(const name of id==='M11'?[id+'.json']:[id+'.json',id+'.manifest.json']){
+      if(!files.has(name))throw Object.assign(new Error('missing'),{source:name});
+    }
   }
-  const [M11,M18,M22]=await Promise.all(['M11','M18','M22'].map(async id=>{
-    try{return await pair(files,id,project,url);}
+  const exports={};
+  for(const id of ids){
+    try{exports[id]=await pair(files,id,project,url);}
     catch(error){error.source??=id;throw error;}
-  }));
-  const feed=M11.manifest,stock=M18.manifest;
-  check(feed.sku&&feed.sku===stock.sku,'sku');
-  const review={store:true,feed_sku:feed.sku,feed_price:feed.price,feed_currency:feed.currency,
-    stock_sku:stock.sku,stock_status:stock.status,funnel:M22.manifest.funnel,exports:{M11,M18,M22}};
+  }
+  const feed=exports.M11?.manifest,stock=exports.M18?.manifest;
+  if(feed&&stock)check(feed.sku===stock.sku,'sku');
+  const review={store:true,exports};
+  if(feed)Object.assign(review,{feed_sku:feed.sku,feed_price:feed.price,feed_currency:feed.currency});
+  if(stock)Object.assign(review,{stock_sku:stock.sku,stock_status:stock.status});
+  if(exports.M22)review.funnel=exports.M22.manifest.funnel;
   const raw=JSON.stringify({schema_review:review});
   check(encoder.encode(raw).length<=limit,'size');
   return raw;
@@ -323,11 +330,11 @@ export function mountShopSources(service,t){
   };
   add('summary',t('Объединить данные магазина','Об’єднати дані магазину','Combine store data'));
   const tip=add('p',t(
-    'Выберите выгрузки цены, наличия и покупок для одной страницы. Используйте обезличенные данные. Подготовка заменит данные импорта в форме. Анализ запускается отдельно.',
-    'Виберіть дані ціни, наявності та покупок для однієї сторінки. Використовуйте знеособлені дані. Підготовка замінить дані імпорту у формі. Аналіз запускається окремо.',
-    'Select price, stock and purchase exports for one page. Use de-identified data. Preparing the files replaces the import in the form. Run the analysis separately.'));
+    'Выберите выгрузки для одной страницы. Используйте обезличенные данные. Подготовка заменит данные импорта в форме. Анализ запускается отдельно.',
+    'Виберіть вивантаження для однієї сторінки. Використовуйте знеособлені дані. Підготовка замінить дані імпорту у формі. Аналіз запускається окремо.',
+    'Select exports for one page. Use de-identified data. Preparing the files replaces the import in the form. Run the analysis separately.'));
   tip.id='shop-instructions';
-  add('p','M11.json · M18.json · M18.manifest.json · M22.json · M22.manifest.json');
+  const allFiles=add('p','M11.json · M18.json · M18.manifest.json · M22.json · M22.manifest.json');
   add('p',t('Файл «домен-M11.json» из кабинета уже содержит M11.manifest.json.',
     'Файл «домен-M11.json» з кабінету вже містить M11.manifest.json.',
     'The domain-M11.json download already includes M11.manifest.json.'));
@@ -341,6 +348,20 @@ export function mountShopSources(service,t){
     item.textContent=line;
     sources.append(item);
   }
+  const modeLabel=add('label',t('Какие данные проверить','Які дані перевірити','Data to check'));
+  const mode=document.createElement('select');
+  mode.id='shop-coverage';
+  mode.add(new Option(t('Все три источника','Усі три джерела','All three sources'),'all'));
+  mode.add(new Option(t('Только выбранные источники','Лише вибрані джерела','Selected sources only'),'selected'));
+  modeLabel.append(mode);
+  const modeHelp=add('p',t(
+    'Можно загрузить один или два источника. Для каждого нужен полный комплект файлов. Остальные показатели останутся без измерений.',
+    'Можна завантажити одне або два джерела. Для кожного потрібен повний комплект файлів. Решта показників залишаться без вимірювань.',
+    'You can upload one or two sources. Include every required file for each source. Other metrics will remain unmeasured.'));
+  modeHelp.id='shop-coverage-help';
+  mode.setAttribute('aria-describedby',modeHelp.id);
+  panel.insertBefore(modeLabel,allFiles);
+  modeLabel.after(modeHelp);
   const label=add('label',t('Файлы магазина','Файли магазину','Store files'));
   const input=document.createElement('input');
   input.type='file';input.multiple=true;input.accept='.json,application/json';
@@ -390,6 +411,14 @@ export function mountShopSources(service,t){
   // Staging a replacement is not a manual edit to the accepted import.
   input.addEventListener('input',event=>event.stopPropagation());
   input.addEventListener('change',reset);
+  mode.addEventListener('input',event=>event.stopPropagation());
+  const syncMode=()=>{
+    allFiles.hidden=mode.value==='selected';
+    modeHelp.hidden=!allFiles.hidden;
+  };
+  syncMode();
+  mode.addEventListener('change',()=>{syncMode();reset();});
+  for(const target of [service,by('selected-url-id')])target?.addEventListener('change',()=>{mode.value='all';syncMode();});
   input.addEventListener('invalid',event=>{
     event.preventDefault();
     panel.open=true;
@@ -415,7 +444,7 @@ export function mountShopSources(service,t){
     status.textContent=t('Проверяем файлы…','Перевіряємо файли…','Checking files…');
     button.disabled=true;panel.setAttribute('aria-busy','true');
     try{
-      const raw=await assemble([...input.files],project,selected);
+      const raw=await assemble([...input.files],project,selected,mode.value==='selected');
       if(ticket!==generation)return;
       if(service.value!=='schema'||selected!==url()||draft.value!==previous||run.disabled){
         clear();
@@ -425,7 +454,8 @@ export function mountShopSources(service,t){
       transfer.items.add(new File([raw],'shop.json',{type:'application/json'}));
       original.files=transfer.files;
       forward();
-      status.textContent=t('Файл собран. При запуске проверим содержимое.','Файл зібрано. Під час запуску перевіримо вміст.','File assembled. Its contents will be checked on analysis.');
+      const ids=Object.keys(JSON.parse(raw).schema_review.exports);
+      status.textContent=(ids.length<3?ids.join(' / ')+' · ':'')+t('Файл собран. При запуске проверим содержимое.','Файл зібрано. Під час запуску перевіримо вміст.','File assembled. Its contents will be checked on analysis.');
     }catch(error){
       if(ticket!==generation)return;
       input.setAttribute('aria-invalid','true');
