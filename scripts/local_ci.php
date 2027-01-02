@@ -21,6 +21,7 @@ $workspaceUi=preg_match('/^workspace-ui-(chromium|firefox|webkit)$/D',$profile,$
 $keywordUi=preg_match('/^keyword-ui-(chromium|firefox|webkit)$/D',$profile,$keywordEngine);
 $projectContext=preg_match('/^project-context-(chromium|firefox|webkit)$/D',$profile,$contextEngine);
 $cabinetAccess=preg_match('/^cabinet-access-(chromium|firefox|webkit)$/D',$profile,$cabinetEngine);
+$researchEvidence=preg_match('/^research-evidence-(chromium|firefox|webkit)$/D',$profile,$evidenceEngine);
 $researchNavigation=preg_match('/^research-navigation-(chromium|firefox|webkit)$/D',$profile,$navigationEngine);
 $researchForms=preg_match('/^research-forms-(chromium|firefox|webkit)$/D',$profile,$researchEngine);
 $cabinetChecks=preg_match('/^cabinet-checks-(chromium|firefox|webkit)$/D',$profile,$checksEngine);
@@ -28,8 +29,8 @@ $uploadRecovery=preg_match('/^upload-recovery-(chromium|firefox|webkit)$/D',$pro
 $shopSources=preg_match('/^shop-sources-(chromium|firefox|webkit)$/D',$profile,$shopEngine);
 $reportPages=preg_match('/^report-pages-(chromium|firefox|webkit|iphone)$/D',$profile,$reportParts);
 if ($extended && $parts[1]==='iphone' && $parts[2]!=='webkit') exit(64);
-if (!$resumeUi && !$workspaceUi && !$keywordUi && !$projectContext && !$catalogUi && !$comparisonHistory && !$batch && !$extended && !$reportPages && !$cabinetAccess && !$researchNavigation && !$researchForms && !$shopSources && !$uploadRecovery && !$cabinetChecks && !in_array($profile, ['catalog-replay','catalog-access','client-package','client-launch','page-switch','source-journey','google-import','google-reports','answer-sample','client-dashboard','client-restore','client-journey','cabinet-gallery','page-url','p0-offline','browser-history','pilot-store','client-wallet','wallet','rules','pdf','services','drafts','canonical','native','native-http','history','recovery','ui','chromium','firefox','webkit','report','service-pages','research-db','report-grid','opportunity-grid','monitor-grid','schedule-grid','search-tabs','ga-grid','source-grid','inventory-grid','action-grid','link-grid','mention-grid','imported-grid','inbox-grid','picker-grid','overlap-grid','page-decline','progress-grid','operator-grid','live-grid','site-browser','research-browser'], true)) {
-    fwrite(STDERR, "Usage: php scripts/local_ci.php set-import-ENGINE|report-resume-ENGINE|report-clipboard-ENGINE|workspace-ui-ENGINE|keyword-ui-ENGINE|project-context-ENGINE|catalog-replay|catalog-access|catalog-desktop-ENGINE|catalog-language-ENGINE|catalog-saved-ENGINE|comparison-history-{chromium,firefox,webkit}|cabinet-checks-{chromium,firefox,webkit}|upload-recovery-{chromium,firefox,webkit}|client-package|client-launch|page-switch|source-journey|google-import|google-reports|answer-sample|client-dashboard|client-restore|client-journey|cabinet-access-ENGINE|research-navigation-ENGINE|research-forms-ENGINE|shop-sources-ENGINE|cabinet-gallery|page-url|p0-offline|browser-history|pilot-store|client-wallet|wallet|rules|pdf|services|drafts|canonical|native|native-http|history|recovery|ui|chromium|firefox|webkit|report|coverage-ENGINE|journey-ENGINE|iphone-webkit|service-pages|research-db|report-grid|opportunity-grid|monitor-grid|schedule-grid|search-tabs|ga-grid|source-grid|inventory-grid|action-grid|link-grid|mention-grid|imported-grid|inbox-grid|picker-grid|overlap-grid|page-decline|progress-grid|operator-grid|live-grid|site-browser|research-browser|report-pages-ENGINE|batch10-ENGINE WORKTREE\n");
+if (!$resumeUi && !$workspaceUi && !$keywordUi && !$projectContext && !$catalogUi && !$comparisonHistory && !$batch && !$extended && !$reportPages && !$cabinetAccess && !$researchEvidence && !$researchNavigation && !$researchForms && !$shopSources && !$uploadRecovery && !$cabinetChecks && !in_array($profile, ['catalog-replay','catalog-access','client-package','client-launch','page-switch','source-journey','google-import','google-reports','answer-sample','client-dashboard','client-restore','client-journey','cabinet-gallery','page-url','p0-offline','browser-history','pilot-store','client-wallet','wallet','rules','pdf','services','drafts','canonical','native','native-http','history','recovery','ui','chromium','firefox','webkit','report','service-pages','research-db','report-grid','opportunity-grid','monitor-grid','schedule-grid','search-tabs','ga-grid','source-grid','inventory-grid','action-grid','link-grid','mention-grid','imported-grid','inbox-grid','picker-grid','overlap-grid','page-decline','progress-grid','operator-grid','live-grid','site-browser','research-browser'], true)) {
+    fwrite(STDERR, "Usage: php scripts/local_ci.php set-import-ENGINE|report-resume-ENGINE|report-clipboard-ENGINE|workspace-ui-ENGINE|keyword-ui-ENGINE|project-context-ENGINE|catalog-replay|catalog-access|catalog-desktop-ENGINE|catalog-language-ENGINE|catalog-saved-ENGINE|comparison-history-{chromium,firefox,webkit}|cabinet-checks-{chromium,firefox,webkit}|upload-recovery-{chromium,firefox,webkit}|client-package|client-launch|page-switch|source-journey|google-import|google-reports|answer-sample|client-dashboard|client-restore|client-journey|cabinet-access-ENGINE|research-evidence-ENGINE|research-navigation-ENGINE|research-forms-ENGINE|shop-sources-ENGINE|cabinet-gallery|page-url|p0-offline|browser-history|pilot-store|client-wallet|wallet|rules|pdf|services|drafts|canonical|native|native-http|history|recovery|ui|chromium|firefox|webkit|report|coverage-ENGINE|journey-ENGINE|iphone-webkit|service-pages|research-db|report-grid|opportunity-grid|monitor-grid|schedule-grid|search-tabs|ga-grid|source-grid|inventory-grid|action-grid|link-grid|mention-grid|imported-grid|inbox-grid|picker-grid|overlap-grid|page-decline|progress-grid|operator-grid|live-grid|site-browser|research-browser|report-pages-ENGINE|batch10-ENGINE WORKTREE\n");
     exit(64);
 }
 
@@ -254,9 +255,30 @@ try {
         }
     } else {
         // These integration tests require a private, temporary loopback DSN.
-        if ($resumeUi || $workspaceUi || $keywordUi || $projectContext || $cabinetAccess || $researchNavigation || $researchForms || $shopSources || $uploadRecovery || $cabinetChecks || in_array($profile,['page-url','picker-grid'],true)) putenv('LOCAL_MYSQL_TRANSPORT=loopback');
+        if ($researchEvidence || $resumeUi || $workspaceUi || $keywordUi || $projectContext || $cabinetAccess || $researchNavigation || $researchForms || $shopSources || $uploadRecovery || $cabinetChecks || in_array($profile,['page-url','picker-grid'],true)) putenv('LOCAL_MYSQL_TRANSPORT=loopback');
         disposableMysql($dir,$server,null,$profile==='picker-grid'?'077':null);
-        if ($researchNavigation) {
+        if ($researchEvidence) {
+            $engine=$evidenceEngine[1];
+            localResearchBrowser($dir,$engine);
+            putenv('AIVISIORY_GOOGLE_REPORTS_CLIENT_ID=123-ci.apps.googleusercontent.com');
+            $port=['chromium'=>8196,'firefox'=>8197,'webkit'=>8198][$engine];
+            foreach (['NO','YES'] as $mode) {
+                putenv("AIVISIORY_LARGE_DATASET_ENABLED=$mode");
+                localResearchWeb($dir,$port,$web,true);
+                launchLocal(['timeout','900s','python3','-B','tests/integration/customer_routes.py'],$log);
+                stopLocal($web);
+                $web=null;
+            }
+            localResearchWeb($dir,$port,$web,true);
+            launchLocal(['timeout','420s','python3','-B','tests/integration/project_switch.py'],$log);
+            launchLocal(['timeout','300s','node','tests/browser_project_audit.cjs'],$log);
+            if ($engine==='chromium') {
+                launchLocal(['timeout','600s','python3','-B','tests/integration/catalog_revocation.py'],$log);
+                launchLocal(['timeout','600s','python3','-B','tests/integration/research_csv.py'],$log);
+            }
+            if (preg_match('/(?:Warning|Notice|Fatal error|Deprecated|Parse error):/i',file_get_contents("$dir/http.log").file_get_contents($log)))
+                throw new RuntimeException('PHP diagnostics during research evidence checks');
+        } elseif ($researchNavigation) {
             localResearchBrowser($dir,$navigationEngine[1]);
             localResearchWeb($dir,8195,$web,true);
             launchLocal(['timeout','600s','python3','-B','tests/integration/research_navigation.py'],$log);

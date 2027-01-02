@@ -4,7 +4,10 @@ import hashlib
 import json
 import subprocess
 
+import catalog_saved_evidence as catalog
+
 ROOT = Path(__file__).resolve().parents[1]
+PROOF = ROOT / "verification/research-offline-local/review-be727a7d.json"
 TESTS = """client_research research_scope research_sandbox dataforseo_connection
 serp_fixture_scope advice_evidence groq_contract_v134 groq_contract_hardening_v146 research_insights research_discovery""".split()
 FLAGS = ("-d display_errors=stderr -d allow_url_fopen=0 "
@@ -17,10 +20,7 @@ def check(condition, message):
         raise SystemExit(message)
 
 
-def verify(review):
-    check(review["external_calls"] == 0 and review["production_verified"] is False, "Incorrect scope")
-    check(review["tests"] == TESTS and review["php_flags"] == FLAGS, "PHP coverage changed")
-    sources = review["sources"]
+def required_sources():
     required = {str(p.relative_to(ROOT)) for p in (ROOT / "src/Research").glob("*.php")}
     required.update(f"tests/{name}.php" for name in TESTS)
     required.update(["tests/browser_discovery.cjs", "tests/browser_local_research.cjs", "tests/integration/research_csv.py",
@@ -44,15 +44,46 @@ def verify(review):
                      "src/ServiceWorkbench/Csv.php", "src/ServiceWorkbench/Pdf.php",
                      "public/api/local_reports.php", "tests/support/LargeDatasetFixture.php"])
     required.add("tests/integration/catalog_revocation.py")
+    required.update(["src/Security.php", "src/Db.php", "tests/integration/local_browser_fixture.py",
+                     "scripts/assert_disposable_mysql_v228.php"])
+    required.update(catalog.SOURCES)
+    required.update(["tests/catalog_saved_evidence.py", str(catalog.PROOF.relative_to(ROOT)),
+                     "scripts/local_ci.php", "scripts/disposable_mysql.php", "scripts/dev_router.php",
+                     "tests/integration/cabinet_keyboard.py", "public/assets/css/vision.css", "public/assets/css/grid.css"])
+    required.update("""
+        public/account_security.php public/ai_demo.php public/assets/css/cabinet.css
+        public/assets/css/study.css public/assets/js/cabinet.js public/assets/js/study.js
+        public/batch_imports.php public/local_page_workspace.php public/notifications.php
+        public/seo_action_workspace.php public/seo_reports.php public/settings.php public/support.php
+        scripts/research_geo.php sql/066_research_history.sql src/Account/AccountPage.php
+        src/Dashboard/DashboardView.php src/Dashboard/ProjectArchiveView.php
+        src/Dashboard/ProjectComparisonView.php src/Dashboard/ProjectHistoryView.php
+        src/Finance/WalletPage.php src/Google/ReportScreen.php src/Navigation/ClientRail.php
+        src/Platform/DataForSeoConnection.php tests/integration/customer_path.cjs
+        tests/integration/research_history.php tests/integration/research_history_ui.py tests/study.php
+    """.split())
+    return required
+
+
+def verify(review):
+    check(type(review["external_calls"]) is int and review["external_calls"] == 0 and review["production_verified"] is False, "Incorrect scope")
+    check(review["tests"] == TESTS and review["php_flags"] == FLAGS, "PHP coverage changed")
+    sources = review["sources"]
+    required = required_sources()
     check(review["catalog_revocation"] == [
-        "PASS 35 services, 140 private links, 280 peer or project refusals, 140 revoked links, second project preserved",
+        "PASS 35 services RU UK EN, 420 private links, 840 peer or project refusals, 420 revoked links, second project preserved",
+        "PASS 12 project URL reads before and after revocation, search and remaining member preserved",
         "PASS audit and 49 demo routes before and after revocation, second project and remaining member preserved",
+        "PASS 420 unauthenticated requests without data, localized sign-in and authorized reopening",
     ], "Incomplete project revocation checks")
-    check(required <= sources.keys(), f"Missing inputs: {sorted(required - sources.keys())}")
+    check(required == sources.keys(), f"Changed inputs: {sorted(required ^ sources.keys())}")
     for file, digest in sources.items():
         path = (ROOT / file).resolve()
         check(ROOT in path.parents and path.is_file(), f"Unexpected path: {file}")
         check(hashlib.sha256(path.read_bytes()).hexdigest() == digest, f"Stale evidence: {file}")
+    saved = json.loads(catalog.PROOF.read_text(encoding="utf-8"))
+    catalog.validate(saved)
+    check(review["saved_catalog"] == saved["saved_catalog"], "Different saved catalog")
     offline = review["offline_forms"]
     check(offline["engines"] == ["chromium", "webkit", "firefox"]
           and offline["locales"] == ["ru", "uk", "en"]
@@ -65,12 +96,16 @@ def verify(review):
         check(rows == [
             f"PASS 49 services, 140 views, 320/1280 px, overflow, focus and axe WCAG 2.1 A/AA {lang}"
             for lang in ("ru", "uk", "en")], engine)
-        check(review["saved_catalog"][engine] == [
-            f"PASS {engine} {scenario} {lang} 35 stored reports, project, title, links, axe and width"
-            for scenario in ("demo", "empty") for lang in ("en", "ru", "ua")], f"Incomplete saved catalog: {engine}")
+        check(review["discovery"][engine] == [
+            f"PASS {engine} {lang} {service}" for lang in ("ru", "uk", "en") for service in ("50", "73")
+        ], f"Incomplete discovery: {engine}")
         switch = review["project_switch"][engine]
-        expected = [f"PASS project switch, axe, cancel, draft, audit, 98 links, old report and peer refusal {engine} {lang}"
-                    for lang in ("ru", "ua", "en")]
+        expected = []
+        for lang in ("ru", "ua", "en"):
+            expected.extend([
+                f"PASS dashboard cancel, selected domain, offline, filters, focus {engine} {lang}",
+                f"PASS project switch, axe, cancel, draft, audit, 98 links, old report and peer refusal {engine} {lang}",
+            ])
         check(switch == expected + [f"PASS revoked project blocked, second project available {engine}"],
               f"Project selection or membership check missing: {engine}")
         for mode in ("NO", "YES"):
@@ -83,8 +118,10 @@ def verify(review):
             ("browser", "PASS project audit GA4 attribution, guidance, coverage, zero, missing, "
                         "invalid, reset, delayed reads, timeout and CSV"),
             ("audit_template", "PASS audit template, demo, import, error, reset, 320/1280, axe WCAG 2.1 A/AA"),
+            ("audit_guest", "PASS audit template, demo, import, error, reset, 320/1280, axe WCAG 2.1 A/AA"),
         ):
-            check(review[key][label] == [f"{prefix} {label.lower()} {lang}" for lang in ("ru", "uk", "en")],
+            suffix = {"audit_template": " MySQL", "audit_guest": " offline"}.get(key, "")
+            check(review[key][label] == [f"{prefix} {label.lower()} {lang}{suffix}" for lang in ("ru", "uk", "en")],
                   f"{key} {label}")
     expected = []
     for lang in ("ru", "ua", "en"):
@@ -100,7 +137,7 @@ def verify(review):
 
 
 if __name__ == "__main__":
-    record = json.loads((ROOT / "verification/research-offline-local/review.json").read_text())
+    record = json.loads(PROOF.read_text(encoding="utf-8"))
     verify(record)
     actual = []
     for name in TESTS:

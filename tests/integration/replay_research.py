@@ -1,80 +1,57 @@
-"""Reproduce reviewed UI evidence on Linux. No existing DB or API credentials needed."""
+"""Повторная проверка кабинета в Linux на изолированной MySQL без ключей поставщиков."""
 import argparse
 import json
 import os
 from pathlib import Path
-import secrets
-import shlex
-import socket
 import subprocess as sp
 import sys
 import tempfile
-import time
-
-from disposable_pitr import DB, environment, php, server, sql
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / 'tests'))
+from research_offline_gate import PROOF, catalog
+
 ENGINES = ('chromium', 'webkit', 'firefox')
 
 
-def run(command, env, expected):
-    output = sp.check_output(command, env=env, text=True, timeout=420)
+def compare(name, rows, expected):
+    if rows != expected:
+        raise RuntimeError(f'Результат {name} отличается от протокола, строк {len(rows)} вместо {len(expected)}')
+
+
+def profile(name, expected):
+    output = sp.check_output(['php', 'scripts/local_ci.php', name], text=True)
     print(output, end='', flush=True)
-    if output.splitlines() != expected:
-        raise RuntimeError(f'Output differs from reviewed evidence for {command[-1]}')
-
-
-def integration(sock, name, expected, large=False):
-    with tempfile.TemporaryDirectory() as tmp, socket.socket() as probe:
-        probe.bind(('127.0.0.1', 0))
-        port = probe.getsockname()[1]
-        probe.close()
-        wrapper = Path(tmp) / 'php-test'
-        sessions = 'session.save_path=' + tmp
-        wrapper.write_text('#!/bin/sh\nexec php -d ' + shlex.quote(sessions) + ' "$@"\n')
-        wrapper.chmod(0o700)
-        env = environment(sock)
-        env.update(PUBLIC_TEST_PORT=str(port), PHP_BIN=str(wrapper),
-                   AIVISIORY_RATE_SECRET=secrets.token_hex(32),
-                   AIVISIORY_LARGE_DATASET_ENABLED='YES' if large else 'NO')
-        cmd = [str(wrapper), '-S', f'127.0.0.1:{port}', '-t', 'public', 'scripts/dev_router.php']
-        with sp.Popen(cmd, env=env, stderr=sp.DEVNULL) as web:
-            try:
-                for _ in range(100):
-                    if web.poll() is not None:
-                        raise RuntimeError('Local PHP server exited')
-                    try:
-                        with socket.create_connection(('127.0.0.1', port), timeout=1):
-                            break
-                    except OSError:
-                        time.sleep(.05)
-                else:
-                    raise RuntimeError('Local PHP startup timed out')
-                run([sys.executable, '-B', 'tests/integration/' + name + '.py'], env, expected)
-            finally:
-                web.terminate()
+    first = output.splitlines()[0]
+    if not first.startswith(f'LOCAL {name} PHP ') or ' logs ' not in first:
+        raise RuntimeError('Не найден журнал ' + name)
+    folder = Path(first.split(' logs ', 1)[1])
+    if folder.parent != Path(os.environ['TMPDIR']) or not folder.name.startswith('aiv-ci-'):
+        raise RuntimeError('Неожиданный путь журнала ' + name)
+    rows = (folder / 'tests.log').read_text(encoding='utf-8').splitlines()
+    compare(name, [line for line in rows if line.startswith('PASS ')], expected)
 
 
 def replay(engine, review):
     os.environ['UI_ENGINE'] = engine
+    label = engine.title().replace('Webkit', 'WebKit')
     for test, expected in [
         ('local_research', review['local_search']['browser_' + engine]),
-        ('project_audit', review['audit_template'][engine.title().replace('Webkit','WebKit')]),
-        ('audit_quality', review['browser'][engine.title().replace('Webkit','WebKit')]),
+        ('project_audit', review['audit_guest'][label]),
+        ('audit_quality', review['browser'][label]),
+        ('discovery', review['discovery'][engine]),
     ]:
-        run(['node', f'tests/browser_{test}.cjs'], os.environ, expected)
-    with tempfile.TemporaryDirectory() as tmp, server(Path(tmp) / 'db', 121) as sock:
-        sql(sock, 'CREATE DATABASE ' + DB + ' CHARACTER SET utf8mb4')
-        php(sock, 'scripts/migrate.php', '--apply')
-        switch = review['project_switch']
-        integration(sock, 'project_switch', switch[engine])
-        integration(sock, 'catalog_saved', review['saved_catalog'][engine])
-        routes = review['customer_routes'][engine]
-        integration(sock, 'customer_routes', routes['NO'])
-        integration(sock, 'customer_routes', routes['YES'], large=True)
-        if engine == 'chromium':
-            integration(sock, 'catalog_revocation', review['catalog_revocation'])
-            integration(sock, 'research_csv', review['csv'])
+        output = sp.check_output(['node', f'tests/browser_{test}.cjs'], text=True, timeout=1200)
+        print(output, end='', flush=True)
+        compare(test, output.splitlines(), expected)
+    routes = review['customer_routes'][engine]
+    expected = routes['NO'] + routes['YES'] + review['project_switch'][engine] + review['audit_template'][label]
+    if engine == 'chromium':
+        expected += review['catalog_revocation'] + review['csv']
+    profile('research-evidence-' + engine, expected)
+    saved = json.loads(catalog.PROOF.read_text(encoding='utf-8'))
+    profile('catalog-saved-' + engine, saved['saved_catalog'][engine] + saved['keyboard_language'][engine])
+    profile('catalog-desktop-' + engine, saved['desktop_catalog'][engine])
 
 
 if __name__ == '__main__':
@@ -85,15 +62,15 @@ if __name__ == '__main__':
     with tempfile.TemporaryDirectory() as home:
         allowed = {'PATH', 'LANG', 'NODE_PATH', 'PYTHONPATH', 'PLAYWRIGHT_BROWSERS_PATH',
                    'PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS', 'LD_LIBRARY_PATH',
-                   'CHROME_BIN', 'PHPRC', 'LOCAL_MYSQL_BASE', 'PHP_INI_SCAN_DIR'}
+                   'MOZ_HEADLESS', 'CHROME_BIN', 'PHPRC', 'LOCAL_MYSQL_BASE', 'LOCAL_MYSQLD', 'PHP_INI_SCAN_DIR'}
         for key in set(os.environ) - allowed:
             del os.environ[key]
-        os.environ.update(HOME=home, TMPDIR=home, XDG_CACHE_HOME=home)
+        os.environ.update(LOCAL_MYSQL_TRANSPORT='loopback', HOME=home, TMPDIR=home, XDG_CACHE_HOME=home)
         for directory in ['Desktop', 'Documents', 'Downloads', '.config']:
             (Path(home) / directory).mkdir()
         os.environ['AXE_SCRIPT'] = sp.check_output(
             ['node', '-p', "require.resolve('axe-core/axe.min.js')"], text=True).strip()
         sp.run([sys.executable, '-B', 'tests/research_offline_gate.py'], check=True)
-        review = json.loads(Path('verification/research-offline-local/review.json').read_text())
+        review = json.loads(PROOF.read_text(encoding='utf-8'))
         for engine in ([args.engine] if args.engine else ENGINES):
             replay(engine, review)
