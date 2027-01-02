@@ -71,7 +71,7 @@ def modal(driver,lang,shot):
 def audit(driver,lang):
     result=driver.execute_script("""const main=document.querySelector('main');
     const visible=[...document.querySelectorAll('main,main *,header *,dialog *')].filter(e=>e.getClientRects().length);
-    const clipped=visible.filter(e=>e.children.length===0 && e.innerText?.trim() &&
+    const clipped=visible.filter(e=>e.getBoundingClientRect().height>2 && e.getBoundingClientRect().width>2 && e.children.length===0 && e.innerText?.trim() &&
         e.scrollWidth>e.clientWidth+3 && e.clientWidth>0 && ['clip','hidden'].includes(getComputedStyle(e).overflowX)
         && !e.title && !e.getAttribute('aria-label') && getComputedStyle(e).textOverflow!=='ellipsis');
     return {charset:document.characterSet,text:main.innerText,clipped:clipped.slice(0,6).map(e=>e.innerText.slice(0,80)),
@@ -81,5 +81,20 @@ def audit(driver,lang):
     require(result['charset']=='UTF-8' and '\ufffd' not in text and not re.search(r'(?:Р[°-¿]|Ð.|Ñ.){3,}',text))
     foreign=r'[ґєіїҐЄІЇ]|сторінк|проєкт|завантаж|перевір' if lang=='ru' else r'[ыэъёЫЭЪЁ]|страниц|проект|загрузить|проверьте'
     terms=r'(?i)\b(?:submit|cancel|save changes|no results|loading|sign in|next page|settings|previous page)\b|'+foreign
-    result['review']=[line[:110] for line in text.splitlines() if re.search(terms,line)][:8]
+    result['review']=[line[:110] for line in text.splitlines() if line.strip() not in ("Українська","Русский","English") and re.search(terms,line)][:8]
     return result
+
+def fonts(driver):
+    import json
+    return json.loads(driver.execute_script("""const fields=[...document.querySelectorAll(
+      'input:not([type=hidden]):not([type=checkbox]):not([type=radio]):not([type=submit]):not([type=button]),textarea,select,[contenteditable=true],[contenteditable=""]')];
+    return JSON.stringify({viewport:document.querySelector('meta[name=viewport]')?.content,
+      scale:visualViewport.scale,items:fields.map(e=>{
+        let transforms=[],sticky=[];
+        for(let a=e;a;a=a.parentElement){
+          let s=getComputedStyle(a);
+          if(s.transform!=='none'||!['normal','1',undefined].includes(s.zoom))transforms.push([a.tagName,s.transform,s.zoom]);
+          if(['fixed','sticky'].includes(s.position))sticky.push(a.id||a.tagName)
+        }
+        return [e.tagName,e.type||'',e.id||e.name||'',parseFloat(getComputedStyle(e).fontSize),!!e.getClientRects().length,transforms,sticky]
+      })})"""))

@@ -200,6 +200,7 @@ def exercise(driver,login,paths):
                           /iPhone/.test(navigator.userAgent) && /Safari/.test(navigator.userAgent)]""")
                     locale,width,scroll,left,right,h,viewport,menu,safari=result
                     details=languages.audit(driver,LANG)
+                    details['fields']=languages.fonts(driver)
                     screenshot(driver,name)
                     require(locale==('uk' if lang=='ua' else lang) and 0<width<=500 and scroll<=width+1
                             and 0<=left<right<=width+1 and h>0 and viewport and menu and safari,'layout or locale')
