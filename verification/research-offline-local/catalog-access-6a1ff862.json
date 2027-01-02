@@ -1,0 +1,17 @@
+{
+  "base": "6a1ff862c8f01e4c39ce77270d50062886c04082",
+  "synthetic": true,
+  "production": false,
+  "mysql": "8.4.13",
+  "php": "8.4.29",
+  "command": "php scripts/local_ci.php catalog-access",
+  "results": [
+    "PASS 35 services, 140 private links, 280 peer or project refusals, 140 revoked links, second project preserved",
+    "PASS audit and 49 demo routes before and after revocation, second project and remaining member preserved"
+  ],
+  "sources": {
+    "tests/integration/catalog_revocation.py": "0d7e8026f0ee91be22a787485fa4ee098db7271a16ad4467cc7e15de72807c4c",
+    "tests/integration/catalog_saved.php": "b5f386052b2b44f9fe329c37c3d6036f50f6ef2032da8b60276c7468c4c7dd61",
+    "src/Ui/ProjectBar.php": "3149339de5d1a67b30e9918061f4eeea11cfd97b8cd7a8772d9d8824573da04e"
+  }
+}

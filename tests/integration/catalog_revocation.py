@@ -34,7 +34,7 @@ def request(session, path):
         connection.close()
 
 
-def workspace(session, project, host, status):
+def workspace(session, project, host, status, other_project=None):
     for service in [None, *range(44, 93)]:
         query = dict(project_id=project, lang='ru')
         if service:
@@ -50,7 +50,21 @@ def workspace(session, project, host, status):
                 assert b'id="project-audit"' in body and f'data-host="{host}"'.encode() in body
             unrelated = 'second.example' if host == 'example.org' else 'example.org'
             if service:
-                assert unrelated.encode() not in body
+                # Both fixture users initially have two memberships. A second domain
+                # belongs only in its own unselected option, never in report content.
+                prefix,marker,rest=body.partition(b'<header class="project-bar">')
+                assert marker and marker not in rest
+                header,marker,rest=rest.partition(b'</header>')
+                assert marker
+                before,marker,options=header.partition(b'<select name="project_id">')
+                assert marker
+                options,marker,after=options.partition(b'</select>')
+                assert marker
+                selected=f'<option value="{project}" selected>{host}</option>'.encode()
+                alternative=(f'<option value="{other_project}">{unrelated}</option>'.encode()
+                             if other_project is not None else b'')
+                assert options in (selected+alternative,alternative+selected),(service,project)
+                assert unrelated.encode() not in prefix+before+after+rest,(service,project)
         else:
             assert all(marker not in body for marker in (
                 b'example.org', b'second.example', b'id="project-audit"', b'id="report-context"', b'id="report-results"'))
@@ -93,7 +107,7 @@ with subprocess.Popen([os.environ['PHP_BIN'], '-d', 'display_errors=stderr', 'te
         assert first != second
         other = list(paths(second, control, 'en'))
         check(owner, other, control, 'history', 200)
-        workspace(owner, first, 'example.org', 200)
+        workspace(owner, first, 'example.org', 200, second)
         saved = []
         for service, record in reports.items():
             rid = record['id']
@@ -105,7 +119,7 @@ with subprocess.Popen([os.environ['PHP_BIN'], '-d', 'display_errors=stderr', 'te
         assert command(proc, 'revoke') == 'revoked'
         workspace(owner, first, 'example.org', 403)
         workspace(owner, second, 'second.example', 200)
-        workspace(peer, first, 'example.org', 200)
+        workspace(peer, first, 'example.org', 200, second)
         for urls, rid, service in saved:
             check(owner, urls, rid, service, 403)
         check(owner, other, control, 'history', 200)
