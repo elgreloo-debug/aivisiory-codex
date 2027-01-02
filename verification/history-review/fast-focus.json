@@ -1,0 +1,98 @@
+[
+  {
+    "service": "indexability",
+    "lang": "ua",
+    "mode": "fast",
+    "busy_at_focus": false,
+    "heading": "Порівняння збережених показників · 17 → 18 Порівнювані",
+    "spoken": "Перевірки [checks]: 2 → 2 шт."
+  },
+  {
+    "service": "indexability",
+    "lang": "ua",
+    "mode": "repeat",
+    "busy_at_focus": false,
+    "heading": "Порівняння збережених показників · 17 → 18 Порівнювані",
+    "spoken": "Перевірки [checks]: 2 → 2 шт."
+  },
+  {
+    "service": "indexability",
+    "lang": "ru",
+    "mode": "fast",
+    "busy_at_focus": false,
+    "heading": "Сравнение сохранённых показателей · 17 → 18 Сопоставимы",
+    "spoken": "Проверки [checks]: 2 → 2 шт."
+  },
+  {
+    "service": "indexability",
+    "lang": "ru",
+    "mode": "repeat",
+    "busy_at_focus": false,
+    "heading": "Сравнение сохранённых показателей · 17 → 18 Сопоставимы",
+    "spoken": "Проверки [checks]: 2 → 2 шт."
+  },
+  {
+    "service": "indexability",
+    "lang": "en",
+    "mode": "fast",
+    "busy_at_focus": false,
+    "heading": "Compare saved metrics · 17 → 18 Comparable",
+    "spoken": "Checks [checks]: 2 → 2 count"
+  },
+  {
+    "service": "indexability",
+    "lang": "en",
+    "mode": "repeat",
+    "busy_at_focus": false,
+    "heading": "Compare saved metrics · 17 → 18 Comparable",
+    "spoken": "Checks [checks]: 2 → 2 count"
+  },
+  {
+    "service": "ai_mentions",
+    "lang": "ua",
+    "mode": "fast",
+    "busy_at_focus": false,
+    "heading": "Порівняння збережених показників · 41 → 42 Порівнювані",
+    "spoken": "Частка буквальних збігів назви [entity_match_rate_percent]: 100 → 0 %"
+  },
+  {
+    "service": "ai_mentions",
+    "lang": "ua",
+    "mode": "repeat",
+    "busy_at_focus": false,
+    "heading": "Порівняння збережених показників · 41 → 42 Порівнювані",
+    "spoken": "Частка буквальних збігів назви [entity_match_rate_percent]: 100 → 0 %"
+  },
+  {
+    "service": "ai_mentions",
+    "lang": "ru",
+    "mode": "fast",
+    "busy_at_focus": false,
+    "heading": "Сравнение сохранённых показателей · 41 → 42 Сопоставимы",
+    "spoken": "Доля буквальных совпадений названия [entity_match_rate_percent]: 100 → 0 %"
+  },
+  {
+    "service": "ai_mentions",
+    "lang": "ru",
+    "mode": "repeat",
+    "busy_at_focus": false,
+    "heading": "Сравнение сохранённых показателей · 41 → 42 Сопоставимы",
+    "spoken": "Доля буквальных совпадений названия [entity_match_rate_percent]: 100 → 0 %"
+  },
+  {
+    "service": "ai_mentions",
+    "lang": "en",
+    "mode": "fast",
+    "busy_at_focus": false,
+    "heading": "Compare saved metrics · 41 → 42 Comparable",
+    "spoken": "Literal entity match rate [entity_match_rate_percent]: 100 → 0 %"
+  },
+  {
+    "service": "ai_mentions",
+    "lang": "en",
+    "mode": "repeat",
+    "busy_at_focus": false,
+    "heading": "Compare saved metrics · 41 → 42 Comparable",
+    "spoken": "Literal entity match rate [entity_match_rate_percent]: 100 → 0 %"
+  }
+]

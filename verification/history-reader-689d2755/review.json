@@ -30,7 +30,7 @@
   ],
   "sources": {
     "tests/integration/page_history.php": "2c9b4c5b7ea4f63e53e1658312eea6a545f1ebefec01ee3b5a7c3be6e4256c4d",
-    "tests/integration/page_history_ui.py": "4ea12d5a434ad2199d4402d3b406284fc44d167d87f5443852a49b1abb651f8b",
+    "tests/integration/page_history_ui.py": "7b579b5adbfa1a39dd65c954b4b04a8df304497a170c56761990edeaa44d5844",
     "tests/integration/history_links.py": "c12262cb5c91fde35e94c3512c4f993a9adfedc5199938cd0c69e596ee5963d7",
     "tests/history_group_options.php": "a0e7fe11199e04a9875cd5483c6d44dd2fa28d685741e6f7d84e55233c4e9d82",
     "tests/history_context_display.php": "996686799e653f919ca515496d7dc7a4bc4674315dcaad280f80a08f2cf57dd7",
@@ -40,10 +40,11 @@
     "src/ServiceWorkbench/Pdf.php": "d68ece5ae8400feaefbf6ca38e43bbe176e4e518474a12d2baa90f0f82ab794c",
     "src/ServiceWorkbench/View.php": "195d687ba35b2c67cc9d334afd79501ca9fda99acf7594fdc32e1c694e7f4c31",
     "src/ServiceWorkbench/SavedMetricComparison.php": "5d998b4b9c96f91b11f85e34f08d6e72ec8473d7a1adb83358b779878e51fcfd",
-    "public/assets/js/dataset-comparison.js": "ee34edefeb7cc1c9415c9d059718953a28bffb972c6ca1a889aa2e1e8c786032",
+    "public/assets/js/dataset-comparison.js": "aebba08cb9e850456a7b358fca68d3ea8b143540339356b8a1e61b71535a196c",
     "verification/orca-history-c900a89c/utterances.json": "87ee92b35d2e88f1a612e1c62961a0c2be12c176b73139c3c293ce0070b45490",
     "verification/history-reader-689d2755/metric-reader.json": "0efd1a44e98d77d87cdd785766dd220bad9b1dec5cb52e80442490a49e941fe2",
-    "verification/history-reader-689d2755/pdf-reader.json": "b581f513f59751f05b4f207f0d8330b7bb6813b07ebc35f596e0d32f607d37ec"
+    "verification/history-reader-689d2755/pdf-reader.json": "b581f513f59751f05b4f207f0d8330b7bb6813b07ebc35f596e0d32f607d37ec",
+    "verification/history-review/fast-focus.json": "ef372edea8f758e0313a3cdedb8f75584dd5c13294220f8ea67e458d252f38e9"
   },
   "local": {
     "language_codes": [
@@ -89,5 +90,16 @@
     "voice pronunciation quality",
     "physical device",
     "production data"
-  ]
+  ],
+  "direct_enter_local": {
+    "revision": "dca867bd086655c890f1326433f8cd94768b7f38",
+    "previous_digests": {
+      "public/assets/js/dataset-comparison.js": "ee34edefeb7cc1c9415c9d059718953a28bffb972c6ca1a889aa2e1e8c786032",
+      "tests/integration/page_history_ui.py": "4ea12d5a434ad2199d4402d3b406284fc44d167d87f5443852a49b1abb651f8b"
+    },
+    "scope": "Local delta only. Existing CI, 72 earlier Orca readings and Firefox PDF evidence remain scoped to their original revisions.",
+    "chromium_375": "72 comparisons, 72 PDFs, 72 empty filters, focus-time and reset assertions",
+    "orca": "12 direct Enter announcements for indexability and ai_mentions, UA/RU/EN, initial and repeat",
+    "evidence": "verification/history-review/fast-focus.json"
+  }
 }

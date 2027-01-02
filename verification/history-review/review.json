@@ -88,14 +88,15 @@
         "tests/history_readable_context.php": "615ca14509dc1ee5f641dcf4b3c57de838091e940fc9dc189b0de790a3c5fff7",
         ".github/workflows/history-presentation.yml": "2c89062959b9e56ecfc2876ae3876c9756c9e0df3fd41c6dcdc3498dab84dcc6",
         "src/ServiceWorkbench/SavedMetricComparison.php": "5d998b4b9c96f91b11f85e34f08d6e72ec8473d7a1adb83358b779878e51fcfd",
-        "public/assets/js/dataset-comparison.js": "ee34edefeb7cc1c9415c9d059718953a28bffb972c6ca1a889aa2e1e8c786032",
+        "public/assets/js/dataset-comparison.js": "aebba08cb9e850456a7b358fca68d3ea8b143540339356b8a1e61b71535a196c",
         "tests/integration/page_history.php": "2c9b4c5b7ea4f63e53e1658312eea6a545f1ebefec01ee3b5a7c3be6e4256c4d",
-        "tests/integration/page_history_ui.py": "4ea12d5a434ad2199d4402d3b406284fc44d167d87f5443852a49b1abb651f8b",
+        "tests/integration/page_history_ui.py": "7b579b5adbfa1a39dd65c954b4b04a8df304497a170c56761990edeaa44d5844",
         "tests/browser_comparison_binding_20261122.cjs": "6e3758d99c7bf26e74d8a71b8e8a29acfcd1dfa27d3966ead9606caf3f31577b",
         "tests/support/comparison_binding_rows_20261122.php": "93d17e45b2ed57386e9b2addc767600e1838cc15686a521a6fb3c924aed72cdb",
         "src/ServiceWorkbench/SavedDatasetScope.php": "9533d546e962d9f877292e187132f60451c38aad96abba3ef514d63b5c9a6ec4",
         "tests/support/SavedScopeCases.php": "8697245ba3919d57a401a31090bf32828ec08ba22c0f86efaa26ce8d4ce78a92",
-        "tests/history_mismatch_copy.php": "2e166c1ebc8917657f20456800ab1e50d07bf462b0c5f0b30c01827c19506493"
+        "tests/history_mismatch_copy.php": "2e166c1ebc8917657f20456800ab1e50d07bf462b0c5f0b30c01827c19506493",
+        "verification/history-review/fast-focus.json": "ef372edea8f758e0313a3cdedb8f75584dd5c13294220f8ea67e458d252f38e9"
     },
     "presentation_recheck": {
         "ci": {
@@ -401,5 +402,16 @@
         },
         "speech": "verification/orca-history-c900a89c/utterances.json",
         "scope": "History presentation only. Does not certify general accessibility, PDF/UA or iOS."
+    },
+    "direct_enter_local": {
+        "revision": "dca867bd086655c890f1326433f8cd94768b7f38",
+        "previous_digests": {
+            "public/assets/js/dataset-comparison.js": "ee34edefeb7cc1c9415c9d059718953a28bffb972c6ca1a889aa2e1e8c786032",
+            "tests/integration/page_history_ui.py": "4ea12d5a434ad2199d4402d3b406284fc44d167d87f5443852a49b1abb651f8b"
+        },
+        "scope": "Local delta only. Existing CI, 72 earlier Orca readings and Firefox PDF evidence remain scoped to their original revisions.",
+        "chromium_375": "72 comparisons, 72 PDFs, 72 empty filters, focus-time and reset assertions",
+        "orca": "12 direct Enter announcements for indexability and ai_mentions, UA/RU/EN, initial and repeat",
+        "evidence": "verification/history-review/fast-focus.json"
     }
 }
