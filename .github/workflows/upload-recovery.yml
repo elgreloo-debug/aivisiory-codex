@@ -48,8 +48,11 @@ jobs:
           sessions=$(mktemp -d)
           printf '#!/bin/bash\nexec php -d session.save_path="%s" "$@"\n' "$sessions" > "$PHP_BIN"
           chmod 700 "$PHP_BIN"
-          "$PHP_BIN" -d post_max_size=17M -S "127.0.0.1:$PUBLIC_TEST_PORT" -t public scripts/dev_router.php > "$RUNNER_TEMP/upload.log" 2>&1 &
+          "$PHP_BIN" -d opcache.enable_cli=0 -d post_max_size=17M -S "127.0.0.1:$PUBLIC_TEST_PORT" -t public scripts/dev_router.php > "$RUNNER_TEMP/upload.log" 2>&1 &
           server=$!
           trap 'kill "$server" || true' EXIT
           timeout 240s "$RUNNER_TEMP/browser/bin/python" -B tests/integration/upload_recovery.py
-          if grep -Ei '(Warning|Notice|Fatal error|Deprecated|Parse error):' "$RUNNER_TEMP/upload.log" >/dev/null; then exit 1; fi
+          if grep -Ei '(Warning|Notice|Fatal error|Deprecated|Parse error):' "$RUNNER_TEMP/upload.log"  > "$RUNNER_TEMP/diagnostics"; then
+            sed -E 's/[A-Za-z0-9_-]{28,}/[redacted]/g' "$RUNNER_TEMP/diagnostics" | sort -u | head -5
+            exit 1
+          fi

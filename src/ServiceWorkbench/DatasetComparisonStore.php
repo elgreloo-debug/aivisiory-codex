@@ -19,17 +19,17 @@ final class DatasetComparisonStore {
   $context=new ComparisonContextText($lang);
   $aggregate=$comparison['aggregate_comparison'];
   if($aggregate['reason']==='IDENTITY_MISMATCH'&&$aggregate['mismatched_fields']===['version']){
-   $flat['reason']=DatasetComparisonText::mismatch(['version'],$lang);
+   $flat['limitations'][]=DatasetComparisonText::mismatch(['version'],$lang);
   }else{
-  if($aggregate['reason']!==null)$flat['limitations'][]=ReportComparison::reasonText($aggregate['reason'],$lang);
-  if(!empty($aggregate['mismatched_fields']))$flat['limitations'][]=DatasetComparisonText::mismatch($aggregate['mismatched_fields'],$lang);
+   if($aggregate['reason']!==null)$flat['limitations'][]=ReportComparison::reasonText($aggregate['reason'],$lang);
+   if(!empty($aggregate['mismatched_fields']))$flat['limitations'][]=DatasetComparisonText::mismatch($aggregate['mismatched_fields'],$lang);
   }
   $leftCurrency=$comparison['baseline']['currency']??null;
   $rightCurrency=$comparison['current']['currency']??null;
   if(in_array('CURRENCY_MISMATCH_OR_UNKNOWN',array_column($aggregate['not_measured'],'reason'),true)
    &&is_string($leftCurrency)&&is_string($rightCurrency)&&$leftCurrency!==$rightCurrency
    &&preg_match('/^[A-Z]{3}$/D',$leftCurrency)&&preg_match('/^[A-Z]{3}$/D',$rightCurrency)){
-   $flat['reason']=match($lang){
+   $flat['limitations'][]=match($lang){
     'ru'=>'Валюты отчётов различаются. Выберите два отчёта в одной валюте.',
     'uk','ua'=>'Валюти звітів різняться. Виберіть два звіти в одній валюті.',
     default=>'Report currencies differ. Choose two reports in the same currency.',
