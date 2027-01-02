@@ -52,6 +52,14 @@ final class NetworkReportStore {
    }
    if(!$visible)$result['diagnostics']['comparison']=['status'=>'NO_BASELINE'];
   }
+  // Older captures may contain comparison metadata alone. Keep its access
+  // checks above, but never construct a plan from an incomplete snapshot.
+  $diag=$result['diagnostics']??null;
+  if(!is_array($diag)||!is_array($diag['checks']??null)||!is_array($diag['dimensions']??null)){
+   $row['incomplete_capture']=true;
+   $result['diagnostics']=is_array($diag)?array_intersect_key($diag,['comparison'=>true]):[];
+   $result['recommendations']=[];
+  }
   unset($row['report_json']);$row['result']=$result;return $row;
  }
  public static function page(\PDO $db,int $tenant,int $user,int $project,int $page=1,string $search='',string $state='all',string $sort='newest'):array {

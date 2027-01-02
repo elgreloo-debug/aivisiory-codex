@@ -50,9 +50,33 @@ try {
             $reports[$key]['status'][$lang]=Text::state($state,Text::get($lang));
         }
     }
+    if(($argv[1]??'')==='resume-extended'){
+        require_once __DIR__.'/../../src/PageSet/PageSetStore.php';
+        $t=$f->tenant;
+        $u=$f->user;
+        $html='<html><body><main>Sample article about city cycling with more than forty characters.</main></body></html>';
+        $second='https://example.org/second';
+        $db->prepare('INSERT INTO project_urls(tenant_id,project_id,url,url_hash) VALUES(?,?,?,?)')
+            ->execute([$t,$p,$second,hash('sha256',$second,true)]);
+        $pages=[['url_id'=>$urlId,'html'=>$html],['url_id'=>(int)$db->lastInsertId(),'html'=>$html]];
+        $reports['set_report_id']=\AIVisiory\PageSet\PageSetStore::save($db,$t,$u,$p,$pages,bin2hex(random_bytes(16)))['report_id'];
+        $reports['report_id']=\AIVisiory\LocalAnalysis\LocalReportStore::save($db,$t,$u,$p,$urlId,$html,bin2hex(random_bytes(16)))['report_id'];
+        // Controlled historical capture, without remote transport.
+        require_once __DIR__.'/../../src/NetworkAnalysis/CapturedPageReport.php';
+        $capture=\AIVisiory\NetworkAnalysis\CapturedPageReport::build([
+            'source'=>'CONTROLLED_HTTP_TEST','target_url'=>$url,
+            'page'=>['state'=>'COMPLETE','hops'=>[['status'=>200,'url'=>$url]],
+                'response'=>['url'=>$url,'status'=>200,'headers'=>['content-type'=>['text/html']],
+                    'body'=>$html,'fetched_at'=>'2026-12-01T12:00:00Z']]],$p);
+        $db->prepare("INSERT INTO network_analysis_runs
+            (tenant_id,project_id,url_id,user_id,request_key,input_sha256,state,source,analyzer_version,issues,report_json)
+            VALUES(?,?,?,?,?,?,'COMPLETE','CONTROLLED_HTTP_TEST','fixture',0,?)")
+            ->execute([$t,$p,$urlId,$u,bin2hex(random_bytes(16)),random_bytes(32),json_encode($capture,JSON_THROW_ON_ERROR)]);
+        $reports['network_report_id']=(int)$db->lastInsertId();
+    }
     echo json_encode([$sessions,$p,$reports],JSON_THROW_ON_ERROR),"\n";
     $command=trim((string)fgets(STDIN));
-    if($command==='expire' && ($argv[1]??'')==='resume'){
+    if($command==='expire' && in_array($argv[1]??'',['resume','resume-extended'],true)){
         require_once __DIR__.'/../../src/Auth.php';
         $credentials=[];
         foreach ([$f->user,$f->other] as $uid){
@@ -79,7 +103,7 @@ try {
         fgets(STDIN);
     }
 } finally {
-    foreach(['service_alerts','service_monitor_rules','user_notifications','page_keywords','service_runs','project_urls'] as $table)
+    foreach(['service_alerts','service_monitor_rules','user_notifications','page_keywords','local_page_reports','network_analysis_runs','page_set_reports','service_runs','project_urls'] as $table)
         $f->db->prepare("DELETE FROM $table WHERE tenant_id=?")->execute([$f->tenant]);
     $f->cleanup();
 }

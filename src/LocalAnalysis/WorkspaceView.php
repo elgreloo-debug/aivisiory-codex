@@ -61,6 +61,14 @@ final class WorkspaceView {
  }
  public static function report(?array $saved,array $t,array $actions,array $metrics,string $lang='en',int $project=0):string {
   if(!$saved)return '<p>'.self::e($t['empty']).'</p>';
+  if(!empty($saved['incomplete_capture'])){
+   $notice=match(WorkspaceText::locale($lang)){
+    'ru'=>'В сохранённом отчёте не хватает данных для показа результатов. Запустите проверку страницы ещё раз.',
+    'uk'=>'У збереженому звіті бракує даних для показу результатів. Запустіть перевірку сторінки ще раз.',
+    default=>'This saved report is incomplete. Run the page check again to see the results.',
+   };
+   return '<h2>'.self::e($t['report_prefix']).' #'.(int)$saved['id'].'</h2><p>'.self::e($saved['url']).'</p><p role="status" class="notice">'.self::e($notice).'</p>';
+  }
   $r=$saved['result']??[];if(!is_array($r))$r=[];if(in_array($r['source']??null,['NETWORK_HTTP','CONTROLLED_HTTP_TEST'],true)){$nt=\AIVisiory\NetworkAnalysis\NetworkText::get($lang);$t=array_replace($t,$nt);if($r['source']==='CONTROLLED_HTTP_TEST')$t['limit']=$nt['controlled'].' '.$nt['limit'];}$out='<h2>'.self::e($t['report_prefix']).' #'.(int)$saved['id'].'</h2><p>'.self::e($saved['url']).'</p><p class="muted">'.self::e($t['date']).': '.self::e($saved['created_at']).' · '.self::e($t['version']).': '.self::e($saved['analyzer_version']).'</p><p class="notice">'.self::e($t['limit']).'</p><h3>'.self::e($t['summary']).'</h3><div class="counts">';
   if(isset($r['capture_summary'])){$out.='<p class="notice">HTTP: '.self::e($r['capture_summary']['html_state']).' · '.self::e($r['capture_summary']['page_state']).'</p><p>'.self::e($r['url']).'</p><pre>'.self::e(json_encode(['errors'=>$r['capture_summary']['errors'],'notes'=>$r['capture_summary']['notes']],JSON_UNESCAPED_UNICODE|JSON_PRETTY_PRINT)).'</pre>';}
   foreach((is_array($r['summary']??null)?$r['summary']:[]) as $key=>$value)$out.='<span>'.self::e($key==='findings'?$t['issues']:strtoupper($key)).': '.(int)$value.'</span>';

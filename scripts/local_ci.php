@@ -308,6 +308,7 @@ try {
             putenv('UI_ENGINE='.$engine);
             if ($engine==='chromium' && !getenv('CHROME_BIN')) putenv('CHROME_BIN=/usr/bin/chromium');
             localResearchWeb($dir,['chromium'=>8181,'firefox'=>8182,'webkit'=>8183][$engine],$web,true);
+            launchLocal(['timeout','60s','python3','-B','tests/integration/incomplete_network.py'],$log);
             launchLocal(['timeout','300s','python3','-B','tests/integration/report_resume.py'],$log);
             if (preg_match('/(?:Warning|Notice|Fatal error|Deprecated|Parse error):/i',file_get_contents("$dir/http.log")))
                 throw new RuntimeException('PHP diagnostics during report resume checks');
