@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-PROOF = ROOT / 'verification/research-offline-local/saved-37f7ae0c.json'
+PROOF = ROOT / 'verification/research-offline-local/saved-00133dfc.json'
 ENGINES = {'chromium', 'firefox', 'webkit'}
 SOURCES = set("""
 tests/integration/catalog_saved.php tests/integration/catalog_saved.py tests/integration/catalog_language.py
@@ -17,23 +17,24 @@ tests/catalog_pdf_matrix.py tests/support/catalog_pdf_matrix.php tests/catalog_l
 
 
 def validate(proof):
-    if proof['synthetic'] is not True or proof['production'] is not False or proof['viewport'] != [360, 800]:
+    if proof['synthetic'] is not True or proof['production'] is not False or proof['viewport'] != [360, 800] or proof['desktop_viewport'] != [1366, 768]:
         raise ValueError('Изменены условия проверки')
     if set(proof['sources']) != SOURCES:
         raise ValueError('Изменён список проверяемых файлов')
     for name in sorted(SOURCES):
         if hashlib.sha256((ROOT / name).read_bytes()).hexdigest() != proof['sources'][name]:
             raise ValueError('Нужна повторная проверка после изменения ' + name)
-    for group in ('saved_catalog', 'keyboard_language'):
+    for group in ('saved_catalog', 'desktop_catalog', 'keyboard_language'):
         if set(proof[group]) != ENGINES:
             raise ValueError('Неполный список движков для ' + group)
     for engine in ENGINES:
-        expected = [
-            f'PASS {engine} {state} {lang} 35 stored reports, project, title, links, axe and width'
-            for state in ('demo', 'empty') for lang in ('en', 'ru', 'ua')
-        ]
-        if proof['saved_catalog'][engine] != expected:
-            raise ValueError('Неполная проверка отчётов в ' + engine)
+        for group, size in [('saved_catalog', '360x800'), ('desktop_catalog', '1366x768')]:
+            expected = [
+                f'PASS {engine} {state} {lang} {size} 35 stored reports, project, title, links, axe and width'
+                for state in ('demo', 'empty') for lang in ('en', 'ru', 'ua')
+            ]
+            if proof[group][engine] != expected:
+                raise ValueError('Неполная проверка отчётов в ' + engine + ' ' + size)
         if proof['keyboard_language'][engine] != [
             f'PASS {engine} {i} reports EN → RU → UK → EN' for i in range(5, 36, 5)
         ]:

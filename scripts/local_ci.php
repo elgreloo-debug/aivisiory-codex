@@ -14,7 +14,7 @@ if ($batch) {
     }
 }
 $extended=preg_match("/^(coverage|journey|iphone)-(chromium|webkit|firefox)$/D",$profile,$parts);
-$catalogUi=preg_match('/^catalog-(language|saved)-(chromium|firefox|webkit)$/D',$profile,$catalogParts);
+$catalogUi=preg_match('/^catalog-(language|saved|desktop)-(chromium|firefox|webkit)$/D',$profile,$catalogParts);
 $comparisonHistory=preg_match('/^comparison-history-(chromium|firefox|webkit)$/D',$profile,$comparisonEngine);
 $resumeUi=preg_match('/^report-(?:resume|clipboard)-(chromium|firefox|webkit)$/D',$profile,$resumeEngine);
 $workspaceUi=preg_match('/^workspace-ui-(chromium|firefox|webkit)$/D',$profile,$workspaceEngine);
@@ -29,7 +29,7 @@ $shopSources=preg_match('/^shop-sources-(chromium|firefox|webkit)$/D',$profile,$
 $reportPages=preg_match('/^report-pages-(chromium|firefox|webkit|iphone)$/D',$profile,$reportParts);
 if ($extended && $parts[1]==='iphone' && $parts[2]!=='webkit') exit(64);
 if (!$resumeUi && !$workspaceUi && !$keywordUi && !$projectContext && !$catalogUi && !$comparisonHistory && !$batch && !$extended && !$reportPages && !$cabinetAccess && !$researchNavigation && !$researchForms && !$shopSources && !$uploadRecovery && !$cabinetChecks && !in_array($profile, ['catalog-access','client-package','client-launch','page-switch','source-journey','google-import','google-reports','answer-sample','client-dashboard','client-restore','client-journey','cabinet-gallery','page-url','p0-offline','browser-history','pilot-store','client-wallet','wallet','rules','pdf','services','drafts','canonical','native','native-http','history','recovery','ui','chromium','firefox','webkit','report','service-pages','research-db','report-grid','opportunity-grid','monitor-grid','schedule-grid','search-tabs','ga-grid','source-grid','inventory-grid','action-grid','link-grid','mention-grid','imported-grid','inbox-grid','picker-grid','overlap-grid','page-decline','progress-grid','operator-grid','live-grid','site-browser','research-browser'], true)) {
-    fwrite(STDERR, "Usage: php scripts/local_ci.php report-resume-ENGINE|report-clipboard-ENGINE|workspace-ui-ENGINE|keyword-ui-ENGINE|project-context-ENGINE|catalog-access|catalog-language-ENGINE|catalog-saved-ENGINE|comparison-history-{chromium,firefox,webkit}|cabinet-checks-{chromium,firefox,webkit}|upload-recovery-{chromium,firefox,webkit}|client-package|client-launch|page-switch|source-journey|google-import|google-reports|answer-sample|client-dashboard|client-restore|client-journey|cabinet-access-ENGINE|research-navigation-ENGINE|research-forms-ENGINE|shop-sources-ENGINE|cabinet-gallery|page-url|p0-offline|browser-history|pilot-store|client-wallet|wallet|rules|pdf|services|drafts|canonical|native|native-http|history|recovery|ui|chromium|firefox|webkit|report|coverage-ENGINE|journey-ENGINE|iphone-webkit|service-pages|research-db|report-grid|opportunity-grid|monitor-grid|schedule-grid|search-tabs|ga-grid|source-grid|inventory-grid|action-grid|link-grid|mention-grid|imported-grid|inbox-grid|picker-grid|overlap-grid|page-decline|progress-grid|operator-grid|live-grid|site-browser|research-browser|report-pages-ENGINE|batch10-ENGINE WORKTREE\n");
+    fwrite(STDERR, "Usage: php scripts/local_ci.php report-resume-ENGINE|report-clipboard-ENGINE|workspace-ui-ENGINE|keyword-ui-ENGINE|project-context-ENGINE|catalog-access|catalog-desktop-ENGINE|catalog-language-ENGINE|catalog-saved-ENGINE|comparison-history-{chromium,firefox,webkit}|cabinet-checks-{chromium,firefox,webkit}|upload-recovery-{chromium,firefox,webkit}|client-package|client-launch|page-switch|source-journey|google-import|google-reports|answer-sample|client-dashboard|client-restore|client-journey|cabinet-access-ENGINE|research-navigation-ENGINE|research-forms-ENGINE|shop-sources-ENGINE|cabinet-gallery|page-url|p0-offline|browser-history|pilot-store|client-wallet|wallet|rules|pdf|services|drafts|canonical|native|native-http|history|recovery|ui|chromium|firefox|webkit|report|coverage-ENGINE|journey-ENGINE|iphone-webkit|service-pages|research-db|report-grid|opportunity-grid|monitor-grid|schedule-grid|search-tabs|ga-grid|source-grid|inventory-grid|action-grid|link-grid|mention-grid|imported-grid|inbox-grid|picker-grid|overlap-grid|page-decline|progress-grid|operator-grid|live-grid|site-browser|research-browser|report-pages-ENGINE|batch10-ENGINE WORKTREE\n");
     exit(64);
 }
 
@@ -385,11 +385,12 @@ try {
             if ($catalogUi) {
                 putenv('UI_ENGINE='.$catalogParts[2]);
                 if ($catalogParts[2]==='chromium' && !getenv('CHROME_BIN')) putenv('CHROME_BIN=/usr/bin/chromium');
-                if ($catalogParts[1]==='saved') {
+                putenv('CATALOG_DESKTOP='.($catalogParts[1]==='desktop'?'1':'0'));
+                if ($catalogParts[1]!=='language') {
                     if (!is_file(getenv('AXE_SCRIPT') ?: '')) throw new RuntimeException('Set AXE_SCRIPT to local axe.min.js');
                     launchLocal(['timeout','1500s','python3','-B','tests/integration/catalog_saved.py'],$log);
                 }
-                launchLocal(['timeout','600s','python3','-B','tests/integration/catalog_language.py'],$log);
+                if ($catalogParts[1]!=='desktop') launchLocal(['timeout','600s','python3','-B','tests/integration/catalog_language.py'],$log);
             } elseif ($profile==='catalog-access') {
                 launchLocal(['timeout','360s','python3','-B','tests/integration/catalog_revocation.py'],$log);
             } elseif ($comparisonHistory) {

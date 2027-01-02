@@ -12,6 +12,8 @@ if not __debug__ or os.getenv('AIVISIORY_ENV')!='test' or os.getenv('AIVISIORY_D
     raise RuntimeError('Disposable environment required')
 base='http://127.0.0.1:'+str(int(os.environ['PUBLIC_TEST_PORT']))
 engine=os.environ['UI_ENGINE']
+desktop=os.environ.get('CATALOG_DESKTOP')=='1'
+viewport={'width':1366,'height':768} if desktop else {'width':360,'height':800}
 assert engine in ('chromium','webkit','firefox')
 
 
@@ -27,6 +29,12 @@ def inspect_report(page, peer, project, service, record, lang):
     assert block.locator(':scope > p').first.inner_text()==record['status'][lang],(service,lang,'status')
     assert page.locator('#project-selector').input_value()==str(project)
     assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'),(service,lang,'overflow')
+    if desktop:
+        assert page.evaluate('innerWidth')==1366
+        cuts=block.evaluate('''el=>Array.from(el.querySelectorAll('h2,h3,h4,a,button,summary'))
+            .filter(n=>n.clientWidth>0 && n.scrollWidth>n.clientWidth+1 && ['hidden','clip'].includes(getComputedStyle(n).overflowX))
+            .map(n=>[n.tagName,n.scrollWidth,n.clientWidth])''')
+        assert not cuts,(service,lang,'clipped controls',cuts)
     checks=page.evaluate("""async () => {
         const results=await axe.run('#service-content',{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa']}});
         return results.violations.map(v=>[v.id,v.nodes.map(n=>n.target)]);
@@ -41,7 +49,7 @@ def inspect_report(page, peer, project, service, record, lang):
             assert q['service_report_id']==[rid] and q['lang'][0] in (lang,'uk' if lang=='ua' else lang)
             continue
         assert q['report_id']==[rid] and q['format']==[kind]
-        if engine!='chromium':
+        if desktop or engine!='chromium':
             continue
         if lang=='en':
             assert peer.request.get(link,max_redirects=0).status==404,(service,kind,'peer')
@@ -65,7 +73,7 @@ for scenario in ('demo','empty'):
             assert len(reports)==35
             with sync_playwright() as pw:
                 browser=getattr(pw,engine).launch(**({'executable_path':os.environ['CHROME_BIN']} if engine=='chromium' else {}))
-                page=browser.new_page(viewport={'width':360,'height':800})
+                page=browser.new_page(viewport=viewport)
                 peer=browser.new_context()
                 page.context.add_cookies([dict(name='PHPSESSID',value=sid,url=base)])
                 peer.add_cookies([dict(name='PHPSESSID',value=other,url=base)])
@@ -78,7 +86,7 @@ for scenario in ('demo','empty'):
                     for service,record in reports.items():
                         inspect_report(page,peer,project,service,record,lang)
                     assert not errors,errors
-                    print('PASS',engine,scenario,lang,'35 stored reports, project, title, links, axe and width',flush=True)
+                    print('PASS',engine,scenario,lang,'1366x768' if desktop else '360x800','35 stored reports, project, title, links, axe and width',flush=True)
                 browser.close()
         finally:
             fixture.stdin.close()
