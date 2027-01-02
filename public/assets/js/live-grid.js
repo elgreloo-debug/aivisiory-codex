@@ -96,6 +96,7 @@
       const controller = request = new AbortController();
       const timeout = setTimeout(() => controller.abort(), 15000);
       const button = result.querySelector('[data-grid-more]');
+      const retryFocus = append && button && document.activeElement === button;
       if (button) button.disabled = true;
       root.setAttribute('aria-busy', 'true');
       feedback.textContent = root.dataset.busy;
@@ -139,16 +140,31 @@
               next.dataset.sort !== result.dataset.sort || next.dataset.dir !== result.dataset.dir) {
             return refresh(query());
           }
+          // Validate a complete chunk before moving any nodes out of the current table.
+          const start = next.querySelector('[data-grid-start]');
+          const incomingTable = next.querySelector('.table-scroll');
+          const currentTable = result.querySelector('.table-scroll');
+          if (!start || !incomingTable?.contains(moreRows) || !currentTable?.contains(currentRows) ||
+              !moreRows.rows.length || +next.dataset.offset + moreRows.rows.length > +next.dataset.total) throw Error();
+          const expected = Math.min(+next.dataset.gridLimit, +next.dataset.total - +next.dataset.offset);
+          if (moreRows.rows.length !== expected) throw Error();
           const seen = new Set([...currentRows.rows].map(r => r.dataset.rowId).filter(Boolean));
-          if ([...moreRows.rows].some(r => seen.has(r.dataset.rowId))) return refresh(query());
+          const incoming = new Set();
+          for (const row of moreRows.rows) {
+            const key = row.dataset.rowId;
+            if (!key) continue;
+            if (incoming.has(key)) throw Error();
+            if (seen.has(key)) return refresh(query());
+            incoming.add(key);
+          }
           firstAdded = moreRows.rows[0];
           currentRows.append(...moreRows.children);
-          next.querySelector('[data-grid-start]').textContent = result.querySelector('[data-grid-start]').textContent;
+          start.textContent = result.querySelector('[data-grid-start]').textContent;
           const prev = result.querySelector('[data-grid-prev]');
           if (prev) next.querySelector('[data-grid-prev]')?.replaceWith(prev);
           else next.querySelector('[data-grid-prev]')?.remove();
           // Reuse the original table so interactive controls and keyboard state survive.
-          next.querySelector('.table-scroll').replaceWith(result.querySelector('.table-scroll'));
+          incomingTable.replaceWith(currentTable);
           next.dataset.offset = result.dataset.offset;
         }
         result.replaceWith(next);
@@ -182,6 +198,10 @@
         if (revision === id) {
           feedback.classList.remove('aiv-grid-announcement');
           feedback.textContent = root.dataset.failed;
+          if (retryFocus && button.isConnected && document.activeElement === document.body) {
+            button.disabled = false;
+            button.focus({preventScroll:true});
+          }
         }
       } finally {
         clearTimeout(timeout);
@@ -204,6 +224,15 @@
       refresh(query());
     });
     root.addEventListener('click', event => {
+      const clear = event.target.closest('a[data-grid-clear]');
+      if (clear && result.contains(clear) && event.button === 0 && !event.ctrlKey &&
+          !event.metaKey && !event.altKey && !event.shiftKey) {
+        event.preventDefault();
+        input.value = '';
+        input.focus();
+        refresh(query());
+        return;
+      }
       const tab = event.target.closest('a[data-grid-set]');
       if (tab && result.contains(tab) && form.elements.namedItem(p + 'set') &&
           event.button === 0 && !event.ctrlKey && !event.metaKey && !event.altKey && !event.shiftKey) {

@@ -27,9 +27,15 @@ final class GridTable
         $url=static fn(array $changes)=>'?'.self::e(http_build_query($changes+$params,'','&')).'#'.$p.'rows';
         $title=self::e($caption);
         $result='<div data-grid-result="'.$p.'" data-offset="'.$grid->offset.'" data-total="'.$total.'" data-sort="'
-            .self::e($grid->sort).'" data-dir="'.strtolower($grid->direction).'">'.$notice;
+            .self::e($grid->sort).'" data-dir="'.strtolower($grid->direction).'" data-grid-limit="'.$grid->limit.'">'.$notice;
         if ($rows==='') {
             $result.='<p class="aiv-grid-empty">'.self::e($grid->search!==''?$noResults:$empty).'</p>';
+            if ($grid->search!=='') {
+                $clear=match ($grid->language()) {
+                    'ru'=>'Сбросить поиск','uk','ua'=>'Скинути пошук',default=>'Clear search'
+                };
+                $result.='<a data-grid-clear href="'.$url([$p.'q'=>null]).'">'.$clear.'</a>';
+            }
         } else {
             $result.='<div class="table-scroll" tabindex="0" role="region" aria-label="'.$title.'"><table><caption>'
                 .$title.'</caption><thead><tr>';

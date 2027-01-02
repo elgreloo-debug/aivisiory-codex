@@ -37,6 +37,9 @@ gridCheck(str_starts_with($sql,' AND (')&&substr_count($sql,'?')===2&&!str_conta
 $full=$grid->liveTable(['lang'=>'en','scope'=>17,'project_fragment'=>'1','project_blocks'=>5,'project_q'=>'invalid'],
     40,'Projects',$columns+['tasks'=>'Actions'],'<tr><td>1</td><td>2</td><td>3</td></tr>','Empty');
 gridCheck(!str_contains($full,'<img')&&str_contains($full,'name="project_q"')&&str_contains($full,'aria-sort="ascending"'),'escaped live controls');
+$cleared=gridLinks($grid->liveTable(['lang'=>'en','scope'=>17,'project_q'=>'stale'],0,'Projects',$columns,'','Empty'));
+gridCheck($cleared[0]===['project_sort'=>'host','project_dir'=>'asc','lang'=>'en','scope'=>'17'],
+    'reset keeps project and sort but drops search and pagination without JavaScript');
 $links=gridLinks($full);
 gridCheck(count($links)===4&&$links[1]['project_dir']==='desc'&&$links[3]['project_page']==='4','sort and next block');
 foreach ($links as $link) gridCheck($link['scope']==='17'&&$link['lang']==='en'&&$link['project_q']===$danger

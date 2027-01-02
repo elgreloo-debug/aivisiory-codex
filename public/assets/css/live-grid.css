@@ -11,6 +11,7 @@ body main .aiv-live-grid .aiv-grid-search button:hover,body main .aiv-live-grid 
 .aiv-live-grid th>a[data-grid-sort]{display:inline-flex;align-items:center;gap:.35rem;min-height:36px;color:#343758;text-decoration:none;font-weight:600}
 .aiv-live-grid th[aria-sort]>a[data-grid-sort],.aiv-live-grid th>a[data-grid-sort]:hover{color:#5134c7}
 .aiv-live-grid th>a[data-grid-sort] span{color:#6955d4}
+body main .aiv-live-grid a[data-grid-clear]{display:inline-flex;align-items:center;min-height:44px;color:#4c37c4;font-weight:600;text-decoration:underline;text-underline-offset:.16em}
 .aiv-live-grid .aiv-grid-pager{display:flex;align-items:center;justify-content:flex-end;gap:.8rem;flex-wrap:wrap;margin-top:.85rem}
 .aiv-live-grid [data-grid-count]{margin-right:auto;color:#565d7d;font-variant-numeric:tabular-nums}
 .aiv-live-grid .aiv-grid-feedback:not(:empty){color:#aa2d38;margin:.4rem 0}

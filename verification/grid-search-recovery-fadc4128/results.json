@@ -1,0 +1,78 @@
+{
+  "base": "fadc41283352903c68aa594c121dab05b5e8cc25",
+  "scope": "Стенд PHP и изолированная MySQL, 23 URL, первая порция 20. Для проверки обработки повреждённого ответа намеренно меняли один идентификатор на повторный или удаляли одну строку из второй порции на пути к браузеру. Ошибка короткого ответа проверялась после первого исправления. Повтор, поиск и сортировка выполнялись через сервер без подмены.",
+  "sources": {
+    "public/assets/js/live-grid.js": "a6ad63b381749b650ff21e3e932084033c2da68f87c4744e20d9610d08630e5f",
+    "public/assets/css/live-grid.css": "c0a062970b495aeb2cbe5e3ce45f73511d33995e78c7a04db51e9afaa6e1138b",
+    "src/Ui/GridTable.php": "0e83adcedb18f808979ba277dec59b3ee41bc7c56cd98de64a587c581b27d77c",
+    "tests/integration/grid_focus.py": "c0f1a6a78ee8c1bfbce250b2a6e376e42cc489b3e233f9921b6483323521427f",
+    "tests/live_grid.php": "7a29158607ccd54874176094c3b6fc0e38bf19f8724a3eeacea128f60bb16660"
+  },
+  "before": {
+    "chromium": [
+      "AssertionError: duplicate chunk changed list",
+      "AssertionError: short chunk changed list"
+    ],
+    "firefox": [
+      "AssertionError: duplicate chunk changed list",
+      "AssertionError: short chunk changed list"
+    ],
+    "webkit": [
+      "AssertionError: duplicate chunk changed list",
+      "AssertionError: short chunk changed list"
+    ]
+  },
+  "after": {
+    "chromium": [
+      "PASS duplicate recovery chromium ru",
+      "PASS clear search chromium ru",
+      "PASS chromium ru sort and append, focus retained and restored",
+      "PASS duplicate recovery chromium ua",
+      "PASS clear search chromium ua",
+      "PASS chromium ua sort and append, focus retained and restored",
+      "PASS duplicate recovery chromium en",
+      "PASS clear search chromium en",
+      "PASS chromium en sort and append, focus retained and restored"
+    ],
+    "firefox": [
+      "PASS duplicate recovery firefox ru",
+      "PASS clear search firefox ru",
+      "PASS firefox ru sort and append, focus retained and restored",
+      "PASS duplicate recovery firefox ua",
+      "PASS clear search firefox ua",
+      "PASS firefox ua sort and append, focus retained and restored",
+      "PASS duplicate recovery firefox en",
+      "PASS clear search firefox en",
+      "PASS firefox en sort and append, focus retained and restored"
+    ],
+    "webkit": [
+      "PASS duplicate recovery webkit ru",
+      "PASS clear search webkit ru",
+      "PASS webkit ru sort and append, focus retained and restored",
+      "PASS duplicate recovery webkit ua",
+      "PASS clear search webkit ua",
+      "PASS webkit ua sort and append, focus retained and restored",
+      "PASS duplicate recovery webkit en",
+      "PASS clear search webkit en",
+      "PASS webkit en sort and append, focus retained and restored"
+    ]
+  },
+  "grids": [
+    "PASS archive and history MySQL search, ordering, locale, cursor and role revocation",
+    "PASS ru seo-preview MySQL search, sort, append, limits",
+    "PASS ru seo-reports MySQL search, sort, append, limits",
+    "PASS ru 57 reports, restore, return, failed sort retry",
+    "PASS ru 6 page batches, 2 independent filters and all progress sorts",
+    "PASS ru dashboard MySQL search, sort, append, limits",
+    "PASS uk seo-preview MySQL search, sort, append, limits",
+    "PASS uk seo-reports MySQL search, sort, append, limits",
+    "PASS uk 57 reports, restore, return, failed sort retry",
+    "PASS uk 6 page batches, 2 independent filters and all progress sorts",
+    "PASS uk dashboard MySQL search, sort, append, limits",
+    "PASS en seo-preview MySQL search, sort, append, limits",
+    "PASS en seo-reports MySQL search, sort, append, limits",
+    "PASS en 57 reports, restore, return, failed sort retry",
+    "PASS en 6 page batches, 2 independent filters and all progress sorts",
+    "PASS en dashboard MySQL search, sort, append, limits"
+  ]
+}
