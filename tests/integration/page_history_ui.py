@@ -40,6 +40,16 @@ with subprocess.Popen([os.environ['PHP_BIN'],'-d','display_errors=stderr','tests
                     assert form.locator('[name=group_by]').input_value()=='__metrics'
                     field=form.locator('[name=filter_metric]')
                     assert field.is_enabled()
+                    result=page.locator('#dataset-comparison-result')
+                    # Observe the focus event itself. A later snapshot misses aria-busy races.
+                    result.evaluate('''e=>{
+                        window.comparisonFocus=[];
+                        e.addEventListener('focus',()=>{
+                            const first=document.getElementById(e.getAttribute('aria-describedby'));
+                            window.comparisonFocus.push([e.hasAttribute('aria-busy'),
+                                e.contains(first) ? first.textContent : null]);
+                        });
+                    }''')
                     form.locator('button').first.press('Enter')
                     link=page.locator('#dataset-comparison-pdf')
                     link.wait_for(state='visible')
@@ -49,10 +59,10 @@ with subprocess.Popen([os.environ['PHP_BIN'],'-d','display_errors=stderr','tests
                     assert response.ok and response.body().startswith(b'%PDF-')
                     text=subprocess.run(['pdftotext','-layout','-','-'],input=response.body(),capture_output=True,check=True).stdout.decode()
                     flat=''.join(text.split())
-                    result=page.locator('#dataset-comparison-result')
                     assert result.evaluate('e=>e.scrollWidth<=e.clientWidth'),(service,lang,'overflow')
                     assert ('https://large.example/page' if bound else service) in flat and f'[{metric}]' in flat
                     rows=result.locator('p').all_inner_texts()
+                    assert page.evaluate('comparisonFocus')==[[False,rows[1]]],(service,lang,rows[:2])
                     if service=='cannibalization':
                         assert any('[overlap_contexts]' in row and '1 → 0' in row for row in rows)
                     if service=='rank_tracking':
@@ -63,9 +73,12 @@ with subprocess.Popen([os.environ['PHP_BIN'],'-d','display_errors=stderr','tests
                         assert ''.join(row.split()) in flat,(service,lang,row)
                     field.fill('missing')
                     assert not link.is_visible()
+                    assert not result.get_attribute('aria-describedby')
+                    assert not result.get_attribute('aria-labelledby')
                     form.locator('button').first.press('Enter')
                     link.wait_for(state='visible')
                     assert parse_qs(urlsplit(link.evaluate('e=>e.href')).query)['comparison_filters[metric]']==['missing']
+                    assert page.evaluate('comparisonFocus[1]')==[False,None],(service,lang)
                     assert f'[{metric}]' not in result.inner_text() and 'missing' in result.inner_text()
                 proc.stdin.write('next\n')
                 proc.stdin.flush()
