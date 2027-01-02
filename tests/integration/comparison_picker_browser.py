@@ -93,6 +93,38 @@ def visit(lang, width):
     expect(target).to_have_value(str(ids[0]))
     expect(p.locator('#comparison-check-id')).to_have_value(str(checks[0]))
     rows.nth(1).locator('[data-pick-page]').check()
+    # Interrupt one GET. A failed search must not clear either selection.
+    remove = p.locator(f'[data-pick-remove="{ids[1]}"]')
+    expect(remove).to_be_visible()
+    def picker_request(url):
+        return url.startswith(path+'?') and 'pick_fragment=1' in url
+    p.route(picker_request, lambda r: r.fulfill(status=503, body=''), times=1)
+    with p.expect_response(lambda r: picker_request(r.url) and r.status==503):
+        search.fill('filters-203')
+    expect(grid).not_to_have_attribute('aria-busy','true')
+    expect(grid.locator('.aiv-grid-feedback')).to_have_text(grid.get_attribute('data-failed'))
+    expect(target).to_have_value(str(ids[0]))
+    expect(pages).to_have_value(f'[{ids[1]}]')
+    expect(remove).to_be_visible()
+    # Move from the retry to the existing removal button before the reply arrives.
+    def before_reply(route):
+        assert route.request.method == 'GET'
+        assert not {'csrf','comparison_ids','check_id'}.intersection(parse_qs(urlsplit(route.request.url).query))
+        remove.focus()
+        route.continue_()
+    p.route(picker_request, before_reply, times=1)
+    refresh(lambda: search.press('Enter'))
+    assert remove.evaluate("el=>document.activeElement===el"),(engine,lang,'lost selection focus')
+    expect(pages).to_have_value(f'[{ids[1]}]')
+    print('PASS retry',engine,lang,width,'503, selection, focus',flush=True)
+    expect(rows).to_have_count(1)
+    # Enter must remove only the focused URL, even when that row is filtered out.
+    p.keyboard.press('Enter')
+    expect(pages).to_have_value('[]')
+    expect(search).to_be_focused()
+    expect(p.locator('#project-comparison-form button[type=submit]')).to_be_disabled()
+    refresh(lambda: search.fill(''))
+    rows.nth(1).locator('[data-pick-page]').check()
     refresh(lambda: search.fill('filters-203'))
     expect(rows).to_have_count(1)
     rows.first.locator('[data-pick-page]').check()
@@ -128,6 +160,24 @@ def visit(lang, width):
     else:
         assert int(query['report_id'][0])>0
         expect(p.locator('#comparison-result')).to_be_visible()
+    # In contrast to transient 503s, a lost session or revoked access
+    # must clear the target, snapshot and additional selections.
+    assert p.goto(location).status == 200
+    expect(rows).to_have_count(20)
+    rows.nth(1).locator('[data-pick-page]').check()
+    expect(p.locator('#comparison-pages button')).to_have_count(1)
+    denied = 401 if lang == 'ru' else 403
+    p.route(picker_request, lambda r: r.fulfill(status=denied, body=''), times=1)
+    with p.expect_response(lambda r: picker_request(r.url) and r.status==denied):
+        search.fill('filters-10')
+    expect(rows).to_have_count(0)
+    expect(target).to_have_value('')
+    expect(p.locator('#comparison-check-id')).to_have_value('')
+    expect(pages).to_have_value('[]')
+    expect(p.locator('#comparison-pages button')).to_have_count(0)
+    expect(p.locator('#comparison-current')).to_have_text('—')
+    expect(p.locator('#project-comparison-form button[type=submit]')).to_be_disabled()
+    print('PASS removal and clearance',engine,lang,denied,flush=True)
     print('PASS comparison picker',lang,width,'204 URLs, target, stable selection, submit',flush=True)
 
 
@@ -136,7 +186,8 @@ with subprocess.Popen([os.environ['PHP_BIN'], '-r', setup], stdin=subprocess.PIP
     try:
         sid, ids, checks, project = json.loads(proc.stdout.readline())
         with sync_playwright() as pw:
-            browser = pw.chromium.launch(executable_path=os.environ['CHROME_BIN'])
+            engine = os.getenv('UI_ENGINE', 'chromium')
+            browser = getattr(pw,engine).launch(**({'executable_path':os.environ['CHROME_BIN']} if engine=='chromium' else {}))
             p = browser.new_page()
             p.set_default_timeout(7000)
             p.context.add_cookies([dict(name='PHPSESSID', value=sid, url=base)])

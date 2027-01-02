@@ -1,0 +1,51 @@
+{
+  "base": "72292f57c8ef6138915d0c36569b6f7b51315200",
+  "scope": "Отдельный сценарий comparison_picker_browser на временной MySQL с 204 URL. Сбои 503, 401 и 403 заданы локально в браузере. Повторный запрос, сортировка, поиск и отправка сравнения обращаются к локальному PHP и MySQL. Физический телефон и внешние сервисы не использованы.",
+  "sources": {
+    "public/assets/js/project-comparison.js": "cfc5ec678d4e4bc13ad3a2e44483a3303d443620a611f07b86ddceacd6c3c9cf",
+    "public/assets/js/live-grid.js": "6db41dfab68364e47bdc7241fe784bc76500bdf9e26152a9c7dfa2f40f42517f",
+    "src/Dashboard/ProjectComparisonView.php": "26e0a78f8ac65888b4dc6e1e1e14bdb5df9cd33b76cc63b3c1c52947a015d3db",
+    "tests/integration/comparison_picker_browser.py": "e0254c2d6a55686742e4f97e1ab9260147c34f9e95e652bc7cfdf7368d5559b6",
+    "tests/integration/local_browser_fixture.py": "8e57d6a20c155cbdc83027d33f1abce375e93786947d2565dde15e434a257534"
+  },
+  "before": [
+    "AssertionError: ('chromium', 'ru', 'lost selection focus')",
+    "AssertionError: ('firefox', 'ru', 'lost selection focus')",
+    "AssertionError: ('webkit', 'ru', 'lost selection focus')"
+  ],
+  "after": {
+    "chromium": [
+      "PASS retry chromium ru 1440 503, selection, focus",
+      "PASS removal and clearance chromium ru 401",
+      "PASS comparison picker ru 1440 204 URLs, target, stable selection, submit",
+      "PASS retry chromium uk 390 503, selection, focus",
+      "PASS removal and clearance chromium uk 403",
+      "PASS comparison picker uk 390 204 URLs, target, stable selection, submit",
+      "PASS retry chromium en 320 503, selection, focus",
+      "PASS removal and clearance chromium en 403",
+      "PASS comparison picker en 320 204 URLs, target, stable selection, submit"
+    ],
+    "firefox": [
+      "PASS retry firefox ru 1440 503, selection, focus",
+      "PASS removal and clearance firefox ru 401",
+      "PASS comparison picker ru 1440 204 URLs, target, stable selection, submit",
+      "PASS retry firefox uk 390 503, selection, focus",
+      "PASS removal and clearance firefox uk 403",
+      "PASS comparison picker uk 390 204 URLs, target, stable selection, submit",
+      "PASS retry firefox en 320 503, selection, focus",
+      "PASS removal and clearance firefox en 403",
+      "PASS comparison picker en 320 204 URLs, target, stable selection, submit"
+    ],
+    "webkit": [
+      "PASS retry webkit ru 1440 503, selection, focus",
+      "PASS removal and clearance webkit ru 401",
+      "PASS comparison picker ru 1440 204 URLs, target, stable selection, submit",
+      "PASS retry webkit uk 390 503, selection, focus",
+      "PASS removal and clearance webkit uk 403",
+      "PASS comparison picker uk 390 204 URLs, target, stable selection, submit",
+      "PASS retry webkit en 320 503, selection, focus",
+      "PASS removal and clearance webkit en 403",
+      "PASS comparison picker en 320 204 URLs, target, stable selection, submit"
+    ]
+  }
+}

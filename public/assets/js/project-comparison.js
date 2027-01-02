@@ -27,7 +27,7 @@
     issue.hidden = !message;
   }
 
-  function sync(message = '') {
+  function sync(message = '', selectionChanged = true) {
     for (const row of grid.querySelectorAll('tbody tr[data-row-id]')) {
       const page = read(row);
       if (!page) continue;
@@ -48,6 +48,14 @@
     const ordered = [...pages.keys()].sort((a,b) => b.length - a.length || (a === b ? 0 : a < b ? 1 : -1));
     ids.value = '[' + ordered.join(',') + ']';
     count.textContent = pages.size + ' / 25';
+    // A grid response only changes the available rows. Rebuilding an unchanged
+    // selection would detach the focused remove button during a slow request.
+    if (selectionChanged) renderSelection();
+    submit.disabled = changed || !goal || !pages.size;
+    warn(changed ? form.dataset.changed : message);
+  }
+
+  function renderSelection() {
     const list = document.createDocumentFragment();
     for (const page of pages.values()) {
       const li = document.createElement('li');
@@ -62,8 +70,6 @@
     }
     selected.replaceChildren(list);
     selected.hidden = pages.size === 0;
-    submit.disabled = changed || !goal || !pages.size;
-    warn(changed ? form.dataset.changed : message);
   }
 
   grid.addEventListener('change',event => {
@@ -93,7 +99,7 @@
     const next = selected.children[Math.min(index,pages.size-1)]?.querySelector('button');
     (next || grid.querySelector('input[type="search"]'))?.focus({preventScroll:true});
   });
-  grid.addEventListener('aiv-grid-updated',() => sync());
+  grid.addEventListener('aiv-grid-updated',() => sync('',false));
   // On 401/403 the shared grid clears its result without emitting an update.
   new MutationObserver(() => {
     if (grid.querySelector('[data-grid-count]')) return;
