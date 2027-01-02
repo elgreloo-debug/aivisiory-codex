@@ -29,6 +29,8 @@ def check(driver,login,paths,lang,base,shot,record,save):
           documentWidth:document.documentElement.scrollWidth,documentHeight:document.documentElement.scrollHeight,field:box(e),focus:e===document.activeElement,
           dialog:box(e.closest('dialog')),more:box(e.closest('dialog')?.querySelector('.av-project-next:not([hidden])')),
           results:box(e.closest('dialog')?.querySelector('.av-project-hits')),
+          listScroll:e.closest('dialog')?.querySelector('.av-project-hits')?.scrollTop,
+          dialogScroll:e.closest('dialog')?.scrollTop,
           active:box(document.activeElement),font:getComputedStyle(e).fontSize,safePadding:inset,
           button:box(e.closest('form')?.querySelector('button[type=submit]')),lang:document.documentElement.lang,
           locale:navigator.language,agent:navigator.userAgent,length:e.value?.length??null})""",selector))
@@ -153,11 +155,35 @@ def check(driver,login,paths,lang,base,shot,record,save):
             tap(term)
         measure('07b-касание-поиска',term)
         opened=events[-1]
+        if os.getenv('AV_PICKER_ROTATE')=='yes':
+            if opened.get('results') and opened['results']['h']>150:
+                rect=opened['results']
+                x=round(rect['x']+rect['w']/2)
+                y=round(rect['y']+rect['h']-32)
+                gesture=ActionBuilder(driver,mouse=PointerInput('touch','list'),duration=350)
+                gesture.pointer_action.move_to_location(x,y).pointer_down().pause(.15)
+                gesture.pointer_action.move_to_location(x,y-95).release()
+                gesture.perform()
+                measure('07c-прокрутка',term)
+            try:
+                driver.orientation='LANDSCAPE'
+                wait.until(lambda d:js('return innerWidth>innerHeight'))
+                measure('07d-поворот',term)
+                find(term).send_keys('site')
+                wait.until(lambda d:js("return !!document.querySelector('.av-project-hits button')"))
+                measure('07e-фильтр',term)
+            finally:
+                driver.orientation='PORTRAIT'
+                wait.until(lambda d:js('return innerWidth<innerHeight'))
+            measure('07f-возврат',term)
+            if find(term).get_property('value')!='site':
+                raise AssertionError('Потерян запрос при смене ориентации')
+            find(term).clear()
         watch(term)
         find(term).send_keys('Поиск' if lang=='ru' else 'Пошук')
         measure('08-поиск',term)
         y=lambda e:e['field']['y']+e['scrollY']
-        if abs(y(events[-1])-y(events[-3]))>1:
+        if abs(y(events[-1])-y(opened))>1:
             raise AssertionError('Скачок поля поиска при фильтрации')
         if opened['height']>=320 and opened['scale']==1 and opened['more']:
             if opened['more']['bottomGap'] < -1 or opened['results']['h'] < 43:
