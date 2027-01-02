@@ -1,5 +1,6 @@
 """Безопасная отправка GET-поиска тестового проекта через клавиатуру iOS."""
 import time
+import os
 import json
 from urllib.parse import urlsplit,parse_qs
 from selenium.webdriver.common.by import By
@@ -61,7 +62,7 @@ def check(driver,login,paths,lang,base,shot,record,save):
     driver.find_element(By.NAME,'password').send_keys(login[1])
     driver.find_element(By.CSS_SELECTOR,'form:has(input[name=password]) button[type=submit]').click()
     WebDriverWait(driver,15).until(lambda d:d.find_elements(By.ID,'vision-menu'))
-    for orientation in ['PORTRAIT','LANDSCAPE']:
+    for orientation in ([] if os.getenv('AV_CLIP_ONLY')=='yes' else ['PORTRAIT','LANDSCAPE']):
         if orientation=='LANDSCAPE':
             driver.orientation=orientation
             WebDriverWait(driver,10).until(lambda d:js('return innerWidth>innerHeight'))
@@ -86,24 +87,39 @@ def check(driver,login,paths,lang,base,shot,record,save):
     WebDriverWait(driver,10).until(lambda d:js('return innerWidth<innerHeight'))
     field=open_search()
     snap('буфер-начало')
-    key('s')
-    key('e')
+    key('S')
+    key('E')
+    if not field.get_property('value'):
+        key('s')
     snap('буфер-текст')
     if field.get_property('value') and js('return screen.width===390 && visualViewport.scale===1'):
         original=field.get_property('value')
         rect=js("const r=arguments[0].getBoundingClientRect();return [Math.round(r.left+20),Math.round(r.top+r.height/2+47)]",field)
         attempt('Двойное касание',lambda:js('mobile: doubleTap',dict(x=rect[0],y=rect[1])))
         snap('буфер-меню')
-        key('Copy')
-        copied=log[-1].get('count',0)
-        if copied:
-            key('Delete')
-            snap('буфер-удаление')
+        key('Cut')
+        time.sleep(.45)
+        snap('буфер-вырезать')
+        if not field.get_property('value'):
+            attempt('Удержание',lambda:js('mobile: touchAndHold',dict(x=rect[0],y=rect[1],duration=1.1)))
+            snap('буфер-контекст')
+            key('Paste')
+            time.sleep(.5)
             if not field.get_property('value'):
-                attempt('Удержание',lambda:js('mobile: touchAndHold',dict(x=rect[0],y=rect[1],duration=1.1)))
-                key('Paste')
-                snap('буфер-вставка')
-                note('Сверка текста',matches=field.get_property('value')==original)
+                key('Allow Paste')
+            snap('буфер-вставка')
+            note('Сверка текста',matches=field.get_property('value')==original)
+        snap('до-калькулятора')
+        draft=field.get_property('value')
+        attempt('Калькулятор',lambda:js('mobile: activateApp',{'bundleId':'com.apple.calculator'}))
+        try:
+            time.sleep(1)
+            # Keep the calculator display private. Record only the foreground app identity.
+            attempt('Калькулятор на экране',lambda:js('mobile: activeAppInfo',{}).get('bundleId')=='com.apple.calculator')
+        finally:
+            attempt('Возврат в Safari',lambda:js('mobile: activateApp',{'bundleId':'com.apple.mobilesafari'}))
+        snap('после-калькулятора')
+        note('Черновик поиска',preserved=bool(draft) and driver.find_element(By.ID,'domain-search').get_property('value')==draft)
     if js('return screen.width===390 && visualViewport.height<500'):
         attempt('Меню раскладок',lambda:js('mobile: touchAndHold',dict(x=42,y=807,duration=2)))
         snap('раскладки')
