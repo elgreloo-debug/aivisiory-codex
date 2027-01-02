@@ -185,6 +185,26 @@ foreach ($general as $id=>[, $score]) {
                 || !hash_equals($digest,hash_file('sha256',"$root/$file"))) throw new RuntimeException("Stale cleanup evidence $file");
         }
     }
+    if ($id==='imports:real-examples') {
+        $path=$entry['evidence']??'';
+        if (!preg_match('~^verification/private-import-([a-f0-9]{8})/review\.json$~D',$path,$parts))
+            throw new RuntimeException('Missing private export review');
+        $proof=json_decode(file_get_contents("$root/$path"),true,16,JSON_THROW_ON_ERROR);
+        if ($proof['criterion']!==$id || $proof['status']!=='COMPLETE_LOCAL'
+            || !preg_match('/^[a-f0-9]{40}$/D',$proof['revision']) || substr($proof['revision'],0,8)!==$parts[1]
+            || !$proof['source'] || !$proof['privacy'] || count($proof['negative'])<4)
+            throw new RuntimeException('Incomplete private export review');
+        $checks=array_count_values($proof['checks']);
+        foreach (['PASS GSC dimensions and daily totals'=>2,'PASS GA4 empty report'=>1,
+            'PASS GA4 ga4 2283'=>1,'PASS GA4 landing 1275'=>1,'PASS GA4 landing 1'=>1,
+            'links 4512 162 total 10375'=>1,'PASS desktop lab JSON, three locales, wrong page rejected'=>1] as $label=>$n)
+            if (($checks[$label]??0)!==$n) throw new RuntimeException('Missing private batch check');
+        foreach (['tests/private_export_review.php','tests/private_export_review.py','src/Google/StandardExport.php',
+            'src/Google/LinkingPages.php','src/ServiceWorkbench/LighthouseImport.php','src/ServiceWorkbench/Executor.php',
+            'src/Google/LandingFactors.php','src/Google/SearchExportScope.php','src/ServiceWorkbench/Input.php'] as $file)
+            if (!hash_equals($proof['sources'][$file]??'',hash_file('sha256',"$root/$file")))
+                throw new RuntimeException("Stale private import evidence $file");
+    }
     if ($id==='imports:schemas') {
         $path=$entry['evidence']??'';
         if (!preg_match('~^verification/import-schemas-([a-f0-9]{8})/review\.json$~D',$path,$parts))

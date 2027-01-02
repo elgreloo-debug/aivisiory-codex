@@ -1,0 +1,36 @@
+{
+  "criterion": "imports:real-examples",
+  "status": "COMPLETE_LOCAL",
+  "revision": "75564b7ca1ff49075bfd849a64ffe9c9e7054f50",
+  "reviewed": "2027-01-02",
+  "source": "Owner supplied two original Search Console ZIPs, two link CSVs and four GA4 CSVs. Reduced real desktop Lighthouse JSON for the same authorized public site. No native Google API JSON or live OAuth claimed.",
+  "privacy": "Private inputs excluded from repository and CI. Aggregate checks only, no page, query, account, event or user identifiers.",
+  "checks": [
+    "PASS GA4 empty report",
+    "PASS GSC dimensions and daily totals",
+    "PASS GA4 ga4 2283",
+    "PASS GA4 landing 1275",
+    "PASS GSC dimensions and daily totals",
+    "PASS GA4 landing 1",
+    "links 4512 162 total 10375",
+    "PASS desktop lab JSON, three locales, wrong page rejected"
+  ],
+  "negative": [
+    "wrong project rejected",
+    "wrong Lighthouse URL rejected",
+    "empty landing file identified",
+    "inconsistent unassigned conversions not counted as measured"
+  ],
+  "command": "python3 tests/private_export_review.py BATCH_DIR HOST DESKTOP_JSON",
+  "sources": {
+    "tests/private_export_review.php": "78147e27e05ce91c8f979d02b2d1fb07f48e7645b075c94d322e57baf5c19285",
+    "tests/private_export_review.py": "de7b147e5b280e6265537a451fb26d80044c7ee9be2e6aa724a835d62db7c2ba",
+    "src/Google/StandardExport.php": "156cfaa6e75953adb7c70dff88f1a28a7126d0157151df770b863ffd72fe4d34",
+    "src/Google/LinkingPages.php": "4a27fa26b77e9f6f413a32c89e12d7377fe491eb585ded7e53bd77118ed09b71",
+    "src/ServiceWorkbench/LighthouseImport.php": "b8c6bc16571e30c724ff28677096d8de2b22f0c0961ee28874a3f950c793eb99",
+    "src/ServiceWorkbench/Executor.php": "00986f71314089fa2a9fc2f9ccf37f942e14b39cf0ebb01abf764319e8fe71be",
+    "src/Google/LandingFactors.php": "3afe0f38127da60d0721a5c7893068f251d86f78bc016c8a9173904154ac2224",
+    "src/Google/SearchExportScope.php": "2093466fdf2ad0ffba2385c4e291cc508ed8a100b71afb294d21491cf78bb0d2",
+    "src/ServiceWorkbench/Input.php": "824854db22719870e3a9f47b89de3a76b6ca795604375b7be0f8e188804de19d"
+  }
+}

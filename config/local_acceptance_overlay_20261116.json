@@ -1,5 +1,5 @@
 {
-  "version": "local-acceptance-overlay-20261221-v42",
+  "version": "local-acceptance-overlay-20270102-v43",
   "baseline": "verification/local-completion-matrix-saved-metrics-2026-11-10/matrix.json",
   "baseline_sha256": "8639ed958b68401d77970a6b85a818d07b5229c0f81f4e98251ce707409233ff",
   "overrides": {
@@ -253,6 +253,12 @@
       "execution": "LOCAL",
       "evidence": "verification/import-factors-14f31de3/review.json",
       "next_action": "Для новых измерений повторить сверку обычного и большого отчётов. Проверку дополнительных схем вести отдельно."
+    },
+    "imports:real-examples": {
+      "status": "COMPLETE_LOCAL",
+      "execution": "LOCAL",
+      "evidence": "verification/private-import-75564b7c/review.json",
+      "next_action": "Повторить сверку при изменении структуры выгрузок. OAuth и данные магазина проверяются отдельно."
     }
   },
   "latest_local_scope": "config/local_completion_six_tasks_20261116.json",
